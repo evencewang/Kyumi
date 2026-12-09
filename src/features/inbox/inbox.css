@@ -1,0 +1,327 @@
+/* The Inbox (OpenSpec activity-inbox D8): the filter and Mark all read over
+   the items, in the list's own measure. Every colour, size and space is a
+   design token, so the dark appearance follows from `.dark`. The page that
+   holds the Inbox scrolls it; the Inbox has no scroller of its own. */
+.k-inbox {
+  color: var(--k-text-primary);
+  display: flex;
+  flex-direction: column;
+  font: var(--k-text-ui);
+  gap: var(--k-space-8);
+  max-width: min(100%, var(--k-w-palette));
+  min-width: 0;
+  width: 100%;
+}
+
+.k-inbox-toolbar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-space-8);
+  justify-content: space-between;
+}
+
+/* The segmented filter, on the project group dialog's recipe. */
+.k-inbox-filter {
+  background: var(--k-bg-canvas);
+  border-radius: var(--k-radius-lg);
+  display: inline-flex;
+  flex: none;
+  gap: var(--k-space-4);
+  padding: var(--k-space-4);
+}
+
+.k-inbox-filter button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--k-radius-full);
+  color: var(--k-text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+  gap: var(--k-space-4);
+  height: var(--k-control-sm);
+  padding: 0 var(--k-space-8);
+}
+
+.k-inbox-filter button:hover:not([aria-pressed='true']) {
+  color: var(--k-text-primary);
+}
+
+.k-inbox-filter button[aria-pressed='true'] {
+  background: var(--k-bg-raised);
+  box-shadow: var(--k-elevation-control);
+  color: var(--k-text-primary);
+}
+
+.k-inbox-filter button:focus-visible {
+  box-shadow: 0 0 0 1px var(--k-focus-ring), 0 0 0 4px var(--k-focus-halo);
+  outline: none;
+}
+
+.k-inbox-filter-count {
+  color: var(--k-text-tertiary);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--k-weight-base);
+}
+
+.k-inbox-mark-all {
+  flex: none;
+}
+
+.k-inbox-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-8);
+  min-width: 0;
+}
+
+.k-inbox-list {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+/* The list and its empty line take focus only when the item that held it
+   has left and none stands to take it; they are not controls, so they draw
+   no ring. */
+.k-inbox-list:focus,
+.k-inbox-empty-line:focus {
+  outline: none;
+}
+
+/* One item: the row that opens the Issue and the read toggle beside it share
+   one ground, so the pair hovers and presses as one line. */
+.k-inbox-item {
+  align-items: center;
+  border-radius: var(--k-radius-lg);
+  display: flex;
+  gap: var(--k-space-4);
+  min-width: 0;
+  padding-right: var(--k-space-4);
+}
+
+.k-inbox-item:hover {
+  background: var(--k-state-hover);
+}
+
+.k-inbox-item:has(> .k-inbox-row:active) {
+  background: var(--k-state-selected);
+}
+
+/* An item that has gone while the pointer is over the list keeps its place,
+   drawn at its own height but unseen, so nothing slides under the cursor;
+   the place closes when the pointer leaves. No motion, so nothing to
+   reduce. */
+.k-inbox-item[data-gone] {
+  visibility: hidden;
+}
+
+/* The many-line row on the `k-row` recipe: its own height, and the ground
+   left to the item. */
+.k-inbox-item .k-inbox-row {
+  flex: 1;
+  gap: var(--k-space-12);
+  height: auto;
+  min-height: var(--k-row-list);
+  min-width: 0;
+  padding: var(--k-space-8);
+  text-align: left;
+}
+
+.k-inbox-item .k-inbox-row:hover:not(:disabled),
+.k-inbox-item .k-inbox-row:active:not(:disabled) {
+  background: transparent;
+}
+
+/* The unread mark, in a slot every row holds, read or not. */
+.k-inbox-row-mark {
+  border-radius: var(--k-radius-full);
+  flex: none;
+  height: var(--k-space-8);
+  width: var(--k-space-8);
+}
+
+.k-inbox-item[data-read='false'] .k-inbox-row-mark {
+  background: var(--k-accent);
+}
+
+/* The side card's avatar rung, as the Queue draws it. */
+.k-inbox-row-avatar {
+  align-items: center;
+  background: var(--k-avatar-bg);
+  border-radius: var(--k-radius-full);
+  box-shadow: inset 0 0 0 1px var(--k-avatar-ring);
+  color: var(--k-avatar-text);
+  display: inline-flex;
+  flex: none;
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-heading);
+  height: var(--k-control-md);
+  justify-content: center;
+  width: var(--k-control-md);
+}
+
+.k-inbox-row-lines {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  white-space: normal;
+}
+
+/* The sentence wraps to a second line at most, so a long title still reads
+   at a phone's width; the excerpt and the place keep to one line each. */
+.k-inbox-row-sentence {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--k-text-secondary);
+  display: -webkit-box;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.k-inbox-item[data-read='false'] .k-inbox-row-sentence {
+  color: var(--k-text-primary);
+}
+
+.k-inbox-row-actor {
+  font-weight: var(--k-weight-emphasis);
+}
+
+.k-inbox-item[data-read='false'] .k-inbox-row-issue {
+  font-weight: var(--k-weight-emphasis);
+}
+
+.k-inbox-row-excerpt,
+.k-inbox-row-context {
+  font: var(--k-text-mini);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k-inbox-row-excerpt {
+  color: var(--k-text-secondary);
+}
+
+.k-inbox-row-context {
+  color: var(--k-text-tertiary);
+}
+
+/* The trailing time holds the width of the longest unit it writes ("13mo"),
+   so the toggle column stands still from row to row. */
+.k-inbox-row-time {
+  color: var(--k-text-tertiary);
+  flex: none;
+  font: var(--k-text-mini);
+  font-variant-numeric: tabular-nums;
+  min-width: 4ch;
+  text-align: right;
+}
+
+.k-inbox-row-toggle {
+  color: var(--k-text-tertiary);
+  flex: none;
+}
+
+.k-inbox-item:hover .k-inbox-row-toggle,
+.k-inbox-row-toggle:focus-visible {
+  color: var(--k-text-secondary);
+}
+
+.k-inbox-more {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-space-8);
+  padding: 0 var(--k-space-8);
+}
+
+.k-inbox-end {
+  height: 1px;
+  width: 100%;
+}
+
+.k-inbox-more-failed {
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+  margin: 0;
+}
+
+/* The quiet empty line in the list's own measure. */
+.k-inbox-empty-line {
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+  margin: 0;
+  padding: var(--k-space-24) var(--k-space-16);
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.k-inbox-failed {
+  padding: var(--k-space-24) var(--k-space-16);
+}
+
+/* The item skeleton at the real item's height, its slots where the row's
+   and the toggle's stand, so nothing moves when the items land. */
+.k-inbox-skeleton-item {
+  align-items: center;
+  display: flex;
+  gap: var(--k-space-4);
+  padding-right: var(--k-space-4);
+}
+
+.k-inbox-skeleton-row {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  gap: var(--k-space-12);
+  min-height: var(--k-row-list);
+  min-width: 0;
+  padding: var(--k-space-8);
+}
+
+.k-inbox-skeleton-toggle {
+  flex: none;
+  width: var(--k-control-md);
+}
+
+.k-inbox-skeleton-avatar {
+  border-radius: var(--k-radius-full);
+  flex: none;
+  height: var(--k-control-md);
+  min-height: var(--k-control-md);
+  width: var(--k-control-md);
+}
+
+.k-inbox-skeleton-lines {
+  flex: 1;
+  min-height: var(--k-icon);
+  min-width: 0;
+}
+
+.k-inbox-skeleton-time {
+  flex: none;
+  min-height: var(--k-tag);
+  width: 4ch;
+}
+
+/* At a phone's width the avatar gives its column to the words. */
+@media (max-width: 480px) {
+  .k-inbox-item .k-inbox-row,
+  .k-inbox-skeleton-row {
+    gap: var(--k-space-8);
+  }
+
+  .k-inbox-row-avatar,
+  .k-inbox-skeleton-avatar {
+    display: none;
+  }
+}

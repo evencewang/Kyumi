@@ -1,0 +1,47 @@
+from app.authorization.engine import (
+    AffiliationKind,
+    PlanFacts,
+    PolicyDecision as BackendPolicyDecision,
+    PolicyEvaluator,
+    PolicyOutcome as BackendPolicyOutcome,
+    PolicyRequest as BackendPolicyRequest,
+    PrincipalFacts,
+    ResourceFacts,
+    ResourceKind,
+    RoleFacts,
+    VisibilityScope,
+    visibility_scope_for,
+)
+from app.authorization.projections import build_registry_projection
+from app.authorization.registry import (
+    AssignmentRule,
+    DEFAULT_POLICY_REGISTRY,
+    PolicyConfigurationError,
+    PolicyRegistry,
+    PolicyScope,
+    RoleDefinition,
+    extend_registry_with_role,
+)
+
+__all__ = [
+    "AffiliationKind",
+    "AssignmentRule",
+    "BackendPolicyDecision",
+    "BackendPolicyOutcome",
+    "BackendPolicyRequest",
+    "DEFAULT_POLICY_REGISTRY",
+    "PlanFacts",
+    "PolicyConfigurationError",
+    "PolicyEvaluator",
+    "PolicyRegistry",
+    "PolicyScope",
+    "PrincipalFacts",
+    "ResourceFacts",
+    "ResourceKind",
+    "RoleDefinition",
+    "RoleFacts",
+    "VisibilityScope",
+    "build_registry_projection",
+    "extend_registry_with_role",
+    "visibility_scope_for",
+]

@@ -1,0 +1,21 @@
+services:
+  api:
+    image: ${KYUMI_API_IMAGE:-kyumi-api:local}
+    build:
+      context: ${KYUMI_API_SOURCE:-../backend}
+
+  web:
+    image: ${KYUMI_WEB_IMAGE:-kyumi-web:local}
+    build:
+      context: ..
+      dockerfile: self-host/Dockerfile
+      target: web
+      additional_contexts:
+        gizmo: ${KYUMI_GIZMO_SOURCE:-../packages/three-viewport-gizmo}
+
+  migrate:
+    image: ${KYUMI_MIGRATE_IMAGE:-kyumi-migrate:local}
+    build:
+      context: ..
+      dockerfile: self-host/Dockerfile
+      target: migrate

@@ -1,0 +1,146 @@
+/*
+ * The right-click menu in the 3D viewer's look (01g): the viewer's
+ * `.selection-context-menu` (packages/cad-engine/cad-engine.css: `.panel`,
+ * `.menu`, `.menu-label`, `.row`, `.row-glyph`, `.menu-kbd`, `.kbd`,
+ * `.menu-sep`), ported to the app's `--k` tokens so light and dark both hold.
+ * The layer is set inline (`CONTEXT_MENU_Z`).
+ */
+.k-context-menu {
+  background: var(--k-bg-raised);
+  border: 1px solid var(--k-panel-border);
+  border-radius: var(--k-radius-xl);
+  box-shadow: var(--k-elevation-overlay);
+  box-sizing: border-box;
+  color: var(--k-text-secondary);
+  font: var(--k-text-ui);
+  max-width: min(320px, calc(100vw - 16px));
+  min-width: 230px;
+  padding: var(--k-space-4);
+  text-align: left;
+  width: max-content;
+}
+
+.k-context-menu:focus {
+  outline: none;
+}
+
+.k-context-menu__heading {
+  color: var(--k-text-tertiary);
+  display: block;
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+  overflow: hidden;
+  padding: var(--k-space-6) var(--k-space-10) var(--k-space-4);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A node's heading (9 Oct): its kind glyph in the items' glyph column, then
+   its name in item ink, one line with an ellipsis. */
+.k-context-menu__heading--glyph {
+  align-items: center;
+  display: flex;
+  gap: var(--k-space-8);
+  padding: var(--k-space-6) var(--k-space-8) var(--k-space-4);
+}
+
+.k-context-menu__heading--node {
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-emphasis);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k-context-menu__row {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--k-radius-lg);
+  color: var(--k-text-secondary);
+  cursor: default;
+  display: flex;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-base);
+  gap: var(--k-space-8);
+  height: var(--k-control-md);
+  outline: none;
+  padding: 0 var(--k-space-8);
+  text-align: left;
+  transition: background-color var(--k-speed-quick) var(--k-ease-out-quad);
+  width: 100%;
+}
+
+.k-context-menu__row:hover:not([aria-disabled='true']),
+.k-context-menu__row:focus-visible:not([aria-disabled='true']) {
+  background: var(--k-state-hover);
+}
+
+.k-context-menu__row[aria-disabled='true']:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--k-focus-ring);
+}
+
+.k-context-menu__row[aria-disabled='true'] > * {
+  opacity: 0.5;
+}
+
+.k-context-menu__glyph {
+  align-items: center;
+  color: var(--k-text-tertiary);
+  display: inline-flex;
+  flex: none;
+  height: 16px;
+  justify-content: center;
+  width: 16px;
+}
+
+.k-context-menu__glyph svg {
+  height: 16px;
+  width: 16px;
+}
+
+.k-context-menu__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k-context-menu__keys {
+  display: inline-flex;
+  flex: none;
+  gap: 3px;
+  margin-left: auto;
+  padding-left: var(--k-space-8);
+}
+
+.k-context-menu__kbd {
+  align-items: center;
+  border: 1px solid var(--k-tooltip-border);
+  border-radius: var(--k-radius-xs);
+  box-sizing: border-box;
+  color: var(--k-text-tertiary);
+  display: inline-flex;
+  font-family: var(--k-font-sans);
+  font-size: 11px;
+  font-weight: 450;
+  height: 18px;
+  justify-content: center;
+  line-height: 14px;
+  min-width: 18px;
+  padding: 0 4px;
+}
+
+.k-context-menu__row[data-tone='danger'],
+.k-context-menu__row[data-tone='danger'] .k-context-menu__glyph {
+  color: var(--k-status-error);
+}
+
+.k-context-menu__separator {
+  background: var(--k-border-subtle);
+  height: 1px;
+  margin: var(--k-space-4) var(--k-space-8);
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="48 44 184 184" role="img" aria-labelledby="title desc">
+  <title id="title">Kyumi AI robot icon</title>
+  <desc id="desc">A small teal robot with a square body and two square eyes.</desc>
+  <rect width="280" height="280" fill="transparent"/>
+  <g fill="none" fill-rule="evenodd">
+    <path fill="#C7ECE3" d="M73 70h129v128H73z"/>
+    <path fill="#9DDCCA" d="M85 82h105v104H85z"/>
+    <path fill="#4F9A8B" d="M100 98h75v73h-75z"/>
+    <path fill="#2B6F67" d="M112 110h51v49h-51z"/>
+    <path fill="#FFFFFF" d="M122 124h12v12h-12zM146 124h12v12h-12z"/>
+    <rect width="29" height="35" x="58" y="118" fill="#4F9A8B" rx="8"/>
+    <rect width="29" height="35" x="193" y="118" fill="#4F9A8B" rx="8"/>
+    <rect width="12" height="30" x="133" y="55" fill="#4F9A8B" rx="2"/>
+    <rect width="21" height="11" x="127" y="49" fill="#4F9A8B" rx="5.5"/>
+    <rect width="15" height="15" x="116" y="198" fill="#4F9A8B" rx="4"/>
+    <rect width="15" height="15" x="144" y="198" fill="#4F9A8B" rx="4"/>
+  </g>
+</svg>

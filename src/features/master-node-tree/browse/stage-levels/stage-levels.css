@@ -1,0 +1,888 @@
+/* The stage's levels (R125, R289; the prototype's R53 to R66, which R59's
+   parity makes normative). Level 2 sits beside its card, joined to it by a
+   rule, and draws the same issues the side card's list draws.
+
+   The box IS the sheet's region: `.k-mnt-region` and its head, body and foot
+   carry the 324 by 300 size, the rungs, the type and the body's bottom fade,
+   and this sheet adds only what is this surface's own. That own part is: the
+   absolute placing on the camera's plane, the raised ground and elevation of
+   a thing that floats over the canvas, `overflow: visible` so the join and
+   the port may hang outside the box, the join and the port themselves, the
+   one-row width of 4C-a, and the rows. The join's own length is
+   `--k-mnt-level-join`, which the placement maths sets from its own constant,
+   so the rule the box draws and the gap the surface leaves are one number. */
+
+/* The region recipe clips its own content; this box may not, because the join
+   and the port hang outside it. Written at the recipe's own specificity so it
+   outranks it: the live walk found the port cut in half by the recipe. */
+.k-mnt-v1-9 .k-mnt-stage-issues {
+  background: var(--k-bg-raised);
+  box-shadow: var(--k-elevation-raised);
+  overflow: visible;
+  position: absolute;
+}
+
+/* 4C-a / 3D-e: the box draws itself 300 wide around a single row. */
+.k-mnt-stage-issues[data-one-row='true'] {
+  width: 300px;
+}
+
+.k-mnt-stage-issues:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 2px;
+}
+
+/* The rule from the card's edge to the box, drawn from the card's side so a
+   cut never shows a gap, and grown from that edge over the gesture speed so
+   the blade's turn and the rule's arrival are one movement (the prototype's
+   `u3-join-in`). */
+.k-mnt-stage-issues__join {
+  animation: k-mnt-level-join-in var(--k-speed-gesture) var(--k-ease-out-quad) both;
+  background: var(--k-connector);
+  height: 1px;
+  left: calc(var(--k-mnt-level-join) * -1);
+  position: absolute;
+  top: 50%;
+  transform-origin: 0 50%;
+  width: var(--k-mnt-level-join);
+}
+
+@keyframes k-mnt-level-join-in {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* The port on the join: the way back, and one of the two ways to close the
+   list. Its drawing is the ruled 14px; its target is 8px larger all round,
+   since at the smallest zoom the drawing alone is a few device pixels. */
+.k-mnt-stage-issues__port {
+  background: var(--k-bg-raised);
+  border: 1px solid var(--k-border-strong);
+  border-radius: var(--k-radius-full);
+  cursor: pointer;
+  height: 14px;
+  left: -7px;
+  position: absolute;
+  top: calc(50% - 7px);
+  width: 14px;
+  z-index: 2;
+}
+
+.k-mnt-stage-issues__port::before {
+  content: '';
+  inset: -8px;
+  position: absolute;
+}
+
+.k-mnt-stage-issues__port:hover {
+  background: var(--k-state-hover);
+}
+
+.k-mnt-stage-issues__port:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 2px;
+}
+
+.k-mnt-stage-issues__head {
+  gap: var(--k-space-6);
+}
+
+/* The head's recipe speaks in the group label's own voice; the count and the
+   sides are ordinary words inside it. */
+.k-mnt-stage-issues__count,
+.k-mnt-stage-issues__tab {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.k-mnt-stage-issues__count {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-micro);
+}
+
+.k-mnt-stage-issues__tabs {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.k-mnt-stage-issues__tab {
+  background: none;
+  border: none;
+  border-radius: var(--k-radius-sm);
+  color: var(--k-text-secondary);
+  cursor: pointer;
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-base);
+  padding: 2px var(--k-space-8);
+}
+
+.k-mnt-stage-issues__tab[aria-pressed='true'] {
+  background: var(--k-state-selected);
+  color: var(--k-text-primary);
+}
+
+.k-mnt-stage-issues__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-block: var(--k-space-6);
+}
+
+/* One row owns its open hit, hover verbs, outcome and refusal without nesting
+   buttons. Actions cover the title end only while active, so the resting
+   title keeps the whole available row width. */
+.k-mnt-stage-issues__row-shell {
+  --k-mnt-stage-issue-row-tint: transparent;
+
+  border-radius: var(--k-radius-sm);
+  flex: none;
+  position: relative;
+}
+
+.k-mnt-stage-issues__row-shell:hover {
+  --k-mnt-stage-issue-row-tint: var(--k-state-hover);
+}
+
+.k-mnt-stage-issues__row-shell[data-selected='true'] {
+  --k-mnt-stage-issue-row-tint: var(--k-state-selected);
+}
+
+/* A row: the mark, the title, and the one thing the slot says. */
+.k-mnt-stage-issues__row {
+  align-items: center;
+  background: var(--k-bg-raised);
+  border: none;
+  border-radius: var(--k-radius-sm);
+  box-shadow:
+    var(--k-elevation-control),
+    inset 0 0 0 999px var(--k-mnt-stage-issue-row-tint),
+    inset 0 0 0 1px var(--k-border-subtle);
+  cursor: pointer;
+  display: flex;
+  flex: none;
+  gap: var(--k-space-8);
+  height: var(--k-row-list);
+  padding: 0 var(--k-space-8);
+  text-align: left;
+  width: 100%;
+}
+
+.k-mnt-stage-issues__row-shell[data-closed='true'] .k-mnt-stage-issues__row {
+  height: auto;
+  min-height: var(--k-row-list);
+}
+
+.k-mnt-stage-issues__row:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: -2px;
+}
+
+/* A first read keeps three rows in the space the issues will take. */
+.k-mnt-stage-issues__loading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.k-mnt-stage-issues__row--loading {
+  cursor: default;
+}
+
+.k-mnt-stage-issues__skeleton-mark,
+.k-mnt-stage-issues__skeleton-title,
+.k-mnt-stage-issues__skeleton-slot {
+  min-height: 0;
+}
+
+.k-mnt-stage-issues__skeleton-mark {
+  border-radius: var(--k-radius-full);
+  flex: none;
+  height: 14px;
+  width: 14px;
+}
+
+.k-mnt-stage-issues__skeleton-title {
+  height: var(--k-space-12);
+  width: 55%;
+}
+
+.k-mnt-stage-issues__skeleton-slot {
+  flex: none;
+  height: var(--k-space-8);
+  margin-left: auto;
+  width: 20%;
+}
+
+.k-mnt-stage-issues__mark {
+  align-items: center;
+  color: var(--k-text-secondary);
+  display: inline-flex;
+  flex: none;
+  height: 16px;
+  justify-content: center;
+  width: 16px;
+}
+
+.k-mnt-stage-issues__mark .k-icon {
+  height: 14px;
+  width: 14px;
+}
+
+.k-mnt-stage-issues__ring {
+  height: 13.6px;
+  width: 13.6px;
+}
+
+.k-mnt-stage-issues__ring-track,
+.k-mnt-stage-issues__ring-sweep {
+  fill: none;
+  stroke-linecap: butt;
+  stroke-width: 2.5;
+}
+
+.k-mnt-stage-issues__ring-track {
+  stroke: var(--k-border-strong);
+}
+
+.k-mnt-stage-issues__ring-sweep {
+  stroke: var(--k-text-primary);
+}
+
+.k-mnt-stage-issues__title {
+  color: var(--k-text-secondary);
+  flex: 1;
+  font: var(--k-text-ui);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k-mnt-stage-issues__lines {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.k-mnt-stage-issues__outcome {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  overflow-wrap: anywhere;
+  padding-top: var(--k-space-2);
+  text-wrap: pretty;
+}
+
+.k-mnt-stage-issues__row[aria-pressed='true'] .k-mnt-stage-issues__title {
+  color: var(--k-text-primary);
+  font-weight: var(--k-weight-emphasis);
+}
+
+/* Slot metadata reserves only its own width. A row without metadata gives
+   that width back to its title until the actions cover the title end. */
+.k-mnt-stage-issues__slot {
+  color: var(--k-text-tertiary);
+  flex: none;
+  font: var(--k-text-mini);
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 76px;
+}
+
+.k-mnt-stage-issues__verbs {
+  align-items: center;
+  background: transparent;
+  border-radius: var(--k-radius-sm);
+  box-shadow: none;
+  display: flex;
+  padding-left: var(--k-space-8);
+  pointer-events: none;
+  position: absolute;
+  right: var(--k-space-8);
+  top: calc(var(--k-row-list) / 2 - 12px);
+  z-index: 1;
+}
+
+.k-mnt-stage-issues__row-shell:hover .k-mnt-stage-issues__verbs,
+.k-mnt-stage-issues__row-shell:focus-within .k-mnt-stage-issues__verbs,
+.k-mnt-stage-issues__row-shell[data-action-active='true'] .k-mnt-stage-issues__verbs {
+  background: var(--k-bg-raised);
+  box-shadow: inset 0 0 0 999px var(--k-mnt-stage-issue-row-tint);
+  pointer-events: auto;
+}
+
+.k-mnt-stage-issues__row-shell:hover .k-mnt-stage-issues__slot,
+.k-mnt-stage-issues__row-shell:focus-within .k-mnt-stage-issues__slot,
+.k-mnt-stage-issues__row-shell[data-action-active='true'] .k-mnt-stage-issues__slot {
+  opacity: 0;
+}
+
+.k-mnt-stage-issues__verbs button {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: var(--k-radius-sm);
+  color: var(--k-text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  height: 24px;
+  justify-content: center;
+  opacity: 0;
+  padding: 0;
+  transition: opacity var(--k-speed-quick) var(--k-ease-out-quad);
+  width: 24px;
+}
+
+.k-mnt-stage-issues__row-shell:hover .k-mnt-stage-issues__verbs button,
+.k-mnt-stage-issues__row-shell:focus-within .k-mnt-stage-issues__verbs button,
+.k-mnt-stage-issues__row-shell[data-action-active='true'] .k-mnt-stage-issues__verbs button {
+  opacity: 1;
+}
+
+.k-mnt-stage-issues__verbs button:hover {
+  background: var(--k-state-hover);
+  color: var(--k-text-primary);
+}
+
+.k-mnt-stage-issues__verbs button:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: -2px;
+}
+
+.k-mnt-stage-issues__verbs .k-icon {
+  height: 15px;
+  width: 15px;
+}
+
+.k-mnt-stage-issues__row-refusal {
+  color: var(--k-sev-critical);
+  display: block;
+  font: var(--k-text-mini);
+  padding: var(--k-space-4) var(--k-space-8) var(--k-space-6) 32px;
+}
+
+.k-mnt-stage-issues__note {
+  color: var(--k-text-tertiary);
+  display: flex;
+  flex-direction: column;
+  font: var(--k-text-mini);
+  gap: var(--k-space-4);
+  padding: 22px var(--k-space-12);
+  text-align: center;
+}
+
+.k-mnt-stage-issues__note-title {
+  color: var(--k-text-secondary);
+  font-weight: var(--k-weight-emphasis);
+}
+
+.k-mnt-stage-issues__retry {
+  background: none;
+  border: none;
+  color: var(--k-text-primary);
+  cursor: pointer;
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+  margin-left: var(--k-space-6);
+  padding: 0;
+  text-decoration: underline;
+}
+
+.k-mnt-stage-issues__foot {
+  border-top: 1px solid var(--k-border-subtle);
+}
+
+.k-mnt-stage-issues__add {
+  align-items: center;
+  background: none;
+  border: none;
+  color: var(--k-text-secondary);
+  cursor: pointer;
+  display: flex;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-emphasis);
+  gap: var(--k-space-6);
+  height: var(--k-row-group);
+  padding: 0;
+}
+
+.k-mnt-stage-issues__add .k-icon {
+  height: 14px;
+  width: 14px;
+}
+
+/* Levels 3 and 4 hang from the previous box. They use the same 40px join and
+   the same single grow motion as level 2; no cascade pushes another aside. */
+.k-mnt-v1-9 .k-mnt-stage-work {
+  background: var(--k-bg-raised);
+  box-shadow: var(--k-elevation-raised);
+  left: calc(100% + var(--k-mnt-level-join));
+  overflow: visible;
+  position: absolute;
+  top: 0;
+}
+
+.k-mnt-stage-work__join {
+  animation: k-mnt-level-join-in var(--k-speed-gesture) var(--k-ease-out-quad) both;
+  background: var(--k-connector);
+  height: 1px;
+  left: calc(var(--k-mnt-level-join) * -1);
+  position: absolute;
+  top: 50%;
+  transform-origin: 0 50%;
+  width: var(--k-mnt-level-join);
+}
+
+.k-mnt-stage-work__port {
+  background: var(--k-bg-raised);
+  border: 1px solid var(--k-border-strong);
+  border-radius: var(--k-radius-full);
+  cursor: pointer;
+  height: 14px;
+  left: -7px;
+  position: absolute;
+  top: calc(50% - 7px);
+  width: 14px;
+  z-index: 6;
+}
+
+.k-mnt-stage-work__port::before {
+  content: '';
+  inset: -8px;
+  position: absolute;
+}
+
+.k-mnt-stage-work__port--right {
+  left: auto;
+  right: -7px;
+}
+
+.k-mnt-stage-work__port:hover {
+  background: var(--k-state-hover);
+}
+
+.k-mnt-stage-work__port:focus-visible,
+.k-mnt-stage-work:focus-visible,
+.k-mnt-stage-task:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 2px;
+}
+
+.k-mnt-stage-work__head {
+  align-items: flex-start;
+  padding-block: var(--k-space-6);
+}
+
+.k-mnt-stage-work__heading {
+  color: var(--k-text-primary);
+  flex: 1;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-emphasis);
+  letter-spacing: normal;
+  line-height: 1.3;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-transform: none;
+}
+
+.k-mnt-stage-work__comments {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: var(--k-radius-sm);
+  color: var(--k-text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  font: var(--k-text-mini);
+  gap: var(--k-space-4);
+  height: 24px;
+  padding: 0 var(--k-space-6);
+}
+
+.k-mnt-stage-work__comments:hover {
+  background: var(--k-state-hover);
+  color: var(--k-text-primary);
+}
+
+.k-mnt-stage-work__comments .k-icon {
+  height: 14px;
+  width: 14px;
+}
+
+.k-mnt-stage-work__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-block: var(--k-space-6);
+}
+
+.k-mnt-stage-work__note {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  margin: 0;
+  padding: 22px var(--k-space-12);
+  text-align: center;
+}
+
+.k-mnt-stage-work__task-row {
+  align-items: flex-start;
+  background: var(--k-bg-raised);
+  border: 0;
+  border-radius: var(--k-radius-sm);
+  box-shadow: var(--k-elevation-control), inset 0 0 0 1px var(--k-border-subtle);
+  color: var(--k-text-primary);
+  cursor: pointer;
+  display: flex;
+  gap: var(--k-space-8);
+  min-height: var(--k-row-list);
+  padding: var(--k-space-8);
+  text-align: left;
+  width: 100%;
+}
+
+.k-mnt-stage-work__task-row:hover {
+  background: var(--k-state-hover);
+}
+
+.k-mnt-stage-work__task-row[aria-pressed='true'] {
+  background: var(--k-state-selected);
+}
+
+.k-mnt-stage-work__task-lines {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.k-mnt-stage-work__task-title {
+  color: inherit;
+  font: var(--k-text-ui);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The type's glyph before a task's title (E2). */
+.k-mnt-stage-work__task-title > .k-mnt-side-card__task-type-glyph {
+  margin-right: var(--k-space-6);
+  vertical-align: -2px;
+}
+
+.k-mnt-stage-work__task-row:not([data-state='open']) .k-mnt-stage-work__task-title {
+  color: var(--k-text-secondary);
+}
+
+.k-mnt-stage-work__task-sub,
+.k-mnt-stage-work__task-due {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+}
+
+.k-mnt-stage-work__task-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k-mnt-stage-work__task-due {
+  flex: none;
+  white-space: nowrap;
+}
+
+.k-mnt-stage-work__task-due[data-overdue='true'],
+.k-mnt-stage-task__meta [data-overdue='true'] {
+  color: var(--k-sev-critical);
+}
+
+.k-mnt-stage-work__all-done {
+  align-items: center;
+  color: var(--k-text-secondary);
+  display: flex;
+  font: var(--k-text-mini);
+  gap: var(--k-space-6);
+  padding: var(--k-space-6) var(--k-space-8);
+}
+
+.k-mnt-stage-work__all-done .k-icon {
+  height: 14px;
+  width: 14px;
+}
+
+.k-mnt-stage-work__all-done button {
+  background: none;
+  border: 0;
+  color: var(--k-text-primary);
+  cursor: pointer;
+  font: inherit;
+  font-weight: var(--k-weight-emphasis);
+  padding: 0;
+}
+
+.k-mnt-stage-work__close {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-8);
+  padding: var(--k-space-6) 0 var(--k-space-10);
+}
+
+.k-mnt-stage-work__close-head {
+  align-items: center;
+  color: var(--k-text-primary);
+  display: flex;
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+  gap: var(--k-space-6);
+}
+
+.k-mnt-stage-work__close-head .k-icon {
+  color: var(--k-text-tertiary);
+  height: 14px;
+  width: 14px;
+}
+
+.k-mnt-stage-work__close-tasks {
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+  text-wrap: pretty;
+}
+
+.k-mnt-stage-work__close-actions {
+  display: flex;
+  gap: var(--k-space-6);
+  justify-content: flex-end;
+}
+
+.k-mnt-stage-work__refusal {
+  color: var(--k-sev-critical);
+  font: var(--k-text-mini);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.k-mnt-stage-work__saved {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  margin-left: auto;
+}
+
+.k-mnt-stage-work__foot {
+  position: relative;
+}
+
+.k-mnt-stage-work__add {
+  align-items: center;
+  align-self: stretch;
+  background: none;
+  border: 0;
+  color: var(--k-text-secondary);
+  cursor: pointer;
+  display: flex;
+  flex: 1;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-emphasis);
+  gap: var(--k-space-6);
+  padding: 0;
+}
+
+.k-mnt-stage-work__add .k-icon {
+  height: 14px;
+  width: 14px;
+}
+
+.k-mnt-stage-work__foot-line {
+  background: var(--k-bg-raised);
+  bottom: 100%;
+  color: var(--k-sev-critical);
+  font: var(--k-text-mini);
+  left: 0;
+  margin: 0;
+  padding: var(--k-space-6) var(--k-space-12);
+  position: absolute;
+  right: 0;
+}
+
+.k-mnt-stage-work__read-only,
+.k-mnt-stage-task__read-only {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+}
+
+/* Level 4 is wider than the earlier 296px card and sizes itself around the
+   whole form. It may extend off-screen; the canvas remains its way back. */
+.k-mnt-v1-9 .k-mnt-stage-task {
+  background: var(--k-bg-raised);
+  border: 1px solid var(--k-panel-border);
+  border-radius: var(--k-radius-lg);
+  box-shadow: var(--k-elevation-raised);
+  height: auto;
+  left: calc(100% + var(--k-mnt-level-join));
+  max-height: none;
+  overflow: visible;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 370px;
+  z-index: 4;
+}
+
+.k-mnt-stage-task__head {
+  align-items: center;
+  display: flex;
+  gap: var(--k-space-6);
+  padding: var(--k-space-10) var(--k-space-12) 0;
+}
+
+.k-mnt-stage-task__label {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-micro);
+  font-weight: var(--k-weight-emphasis);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* An editable field's label takes the field family's, as the side card's
+   task form does: 13 at base weight in the primary ink. Only editable
+   fields: their label is a `<label>` or names its picker by id. The head
+   and a read-only label/value pair (Question, Change, Previous finding,
+   Result, Conditions, a field the viewer cannot edit) keep the small
+   uppercase label. */
+.k-mnt-stage-task__field label.k-mnt-stage-task__label,
+.k-mnt-stage-task__field .k-mnt-stage-task__label[id] {
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-base);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.k-mnt-stage-task__state {
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+}
+
+.k-mnt-stage-task__title {
+  align-items: center;
+  color: var(--k-text-primary);
+  display: flex;
+  gap: var(--k-space-6);
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-emphasis);
+  overflow-wrap: anywhere;
+  padding: var(--k-space-2) var(--k-space-12) var(--k-space-8);
+  text-wrap: pretty;
+}
+
+.k-mnt-stage-task__body {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--k-space-10);
+  max-height: none;
+  overflow: visible;
+  padding: var(--k-space-8) var(--k-space-12) var(--k-space-10);
+}
+
+.k-mnt-stage-task__field,
+.k-mnt-stage-task__form {
+  display: flex;
+  flex-direction: column;
+}
+
+.k-mnt-stage-task__field {
+  gap: var(--k-field-label-gap);
+}
+
+.k-mnt-stage-task__field-head,
+.k-mnt-stage-task__meta {
+  align-items: center;
+  display: flex;
+  gap: var(--k-space-8);
+}
+
+.k-mnt-stage-task__meta {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  justify-content: space-between;
+}
+
+.k-mnt-stage-task__read {
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.k-mnt-stage-task__trail {
+  border-top: 1px solid var(--k-border-subtle);
+  color: var(--k-text-tertiary);
+  display: flex;
+  flex-direction: column;
+  font: var(--k-text-mini);
+  gap: var(--k-space-2);
+  padding-top: var(--k-space-8);
+}
+
+.k-mnt-stage-task__foot,
+.k-mnt-stage-task__verbs,
+.k-mnt-stage-task__read-only {
+  border-top: 1px solid var(--k-border-subtle);
+  display: flex;
+  flex: none;
+  gap: var(--k-space-8);
+  padding: var(--k-space-8) var(--k-space-12);
+}
+
+.k-mnt-stage-task__foot {
+  justify-content: flex-end;
+}
+
+.k-mnt-stage-task__verbs > * {
+  flex: 1;
+  justify-content: center;
+}
+
+.k-mnt-stage-task__complete {
+  color: var(--k-text-primary);
+}
+
+.k-mnt-stage-task__scrap:hover:not(:disabled) {
+  background: var(--k-status-error-bg);
+  box-shadow: var(--k-elevation-control);
+  color: var(--k-status-error);
+}
+
+.k-mnt-v1-9.k-mnt-compact-dialog.k-mnt-stage-task-guard.k-dialog {
+  width: calc(370px - (var(--k-space-16) * 2));
+}
+
+.k-mnt-stage-task .k-mnt-side-card__owner-hit {
+  min-height: var(--k-control-form);
+  padding: 0 var(--k-space-8);
+  width: 100%;
+}
+
+.k-mnt-stage-task .k-mnt-side-card__close-ask {
+  max-height: none;
+  overflow: visible;
+}
+
+/* 2a-B12's gate, for the one piece of motion this surface has: the rule still
+   arrives, on the next frame, at its full length. */
+@media (prefers-reduced-motion: reduce) {
+  .k-mnt-stage-issues__join,
+  .k-mnt-stage-work__join {
+    animation-delay: 0.01ms;
+    animation-duration: 0.01ms;
+  }
+}
+

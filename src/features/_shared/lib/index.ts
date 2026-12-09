@@ -1,0 +1,23 @@
+// Shared pure helpers used across workspace feature slices (coordinate utils,
+// framework-free transforms). Part of the shared kernel; consumed via the
+// @/features/_shared barrel. See docs/architecture/workspace-feature-slices.md.
+export * from './annotation-utils'
+export * from './cad-open-marks'
+export * from './cad-open-summary'
+export * from './content-hash'
+export * from './context-menu-entries'
+export * from './deliberate-choice'
+export * from './initial-project-file'
+export * from './issue-severity-options'
+export * from './file-glyph'
+export * from './file-type'
+export * from './file-upload-limits'
+export * from './lineage-lanes'
+export * from './menu-placement'
+export * from './part-fileset'
+export * from './related-classification'
+export * from './revision-tags'
+export * from './stable-command-identity'
+export * from './thread-attachments'
+export * from './thread-limits'
+export * from './version-identity'

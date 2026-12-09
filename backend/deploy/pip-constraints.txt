@@ -1,0 +1,31 @@
+# pip constraints for the prod image's linux/amd64 builds (add-converter-golden-gate, design Decision 22): every
+# Python distribution that conda installs from deploy/conda-linux-64.lock, pinned to the lock's version, so a pip
+# install can never replace one of them (numpy above all) behind the conda records the image fingerprint reads.
+# Regenerate it with the lock: the distributions whose INSTALLER is "conda" inside the locked image.
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.3
+aiosignal==1.4.0
+attrs==26.1.0
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.66.1
+frozenlist==1.8.0
+idna==3.20
+kiwisolver==1.5.1
+matplotlib==3.11.2
+msgpack==1.2.3
+multidict==6.7.1
+numpy==2.5.3
+packaging==26.3
+pillow==12.3.0
+pip==26.2.1
+propcache==0.5.2
+pyparsing==3.3.3
+python-dateutil==2.9.0.post0
+six==1.17.0
+svgwrite==1.4.3
+typing_extensions==4.16.0
+unicodedata2==18.0.0
+vtk==9.6.1
+wslink==2.5.7
+yarl==1.24.5

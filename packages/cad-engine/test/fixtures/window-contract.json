@@ -1,0 +1,5 @@
+{
+  "sidecar": {"file": "deviation.json", "algorithm": "kyumi-deviation-v1", "maxBytes": 1048576, "maxDeviationMm": 50},
+  "onFaceToleranceMm": {"analytic": 0.1, "nonAnalytic": 0.2},
+  "measuredWindow": {"floorMm": 0.1, "factor": 2}
+}

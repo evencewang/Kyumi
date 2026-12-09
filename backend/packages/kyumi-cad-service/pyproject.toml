@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+# No dependencies: the package imports only OCC and the standard library, and the kernel
+# (pythonocc-core and occt, pinned by build) comes from conda, never from pip.
+[project]
+name = "kyumi_cad_service"
+dynamic = ["version"]
+description = "Kyumi's STEP converter and the measuring operations over its bundles."
+requires-python = ">=3.12"
+license = "LicenseRef-Proprietary"
+
+[tool.setuptools]
+packages = ["kyumi_cad_service", "kyumi_cad_service.tests"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+"kyumi_cad_service.tests" = ["fixtures/*.step"]
+
+[tool.setuptools.dynamic]
+# The one version is the literal in kyumi_cad_service/__init__.py. It stays 0.1.0rc1 until restapi
+# decouple-cad-bundle-identity (row 2) is deployed: until then app/services/cad_bundle/identity.py
+# embeds it in every bundle id, so changing it re-keys every bundle.
+version = {attr = "kyumi_cad_service.__version__"}

@@ -1,0 +1,73 @@
+{
+  "description": "Presence room ticket contract (add-live-presence design D3, D4). Canonical copy: kyumi-app packages/realtime-protocol/fixtures/ticket-contract.json; kyumi-restapi-main tests/fixtures/presence/ticket-contract.json must be byte-identical.",
+  "header": {
+    "alg": "ES256",
+    "typ": "kyumi-room+jwt",
+    "requires": [
+      "alg",
+      "typ",
+      "kid"
+    ]
+  },
+  "claims": {
+    "required": [
+      "iss",
+      "aud",
+      "sub",
+      "org",
+      "room",
+      "kind",
+      "caps",
+      "sid",
+      "jti",
+      "iat",
+      "nbf",
+      "exp"
+    ],
+    "forbidden": [
+      "name",
+      "email",
+      "full_name",
+      "label",
+      "avatar_url"
+    ],
+    "issuer": "kyumi-api:{env}",
+    "audience": "kyumi-realtime:{env}",
+    "environments": [
+      "local",
+      "staging",
+      "production"
+    ],
+    "room": "p:{project_id}",
+    "sidPattern": "^[A-Za-z0-9_-]{22}$",
+    "kinds": [
+      "user"
+    ],
+    "caps": [
+      "presence",
+      "cursor"
+    ],
+    "numericDates": "integer",
+    "uuidPattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+    "uuidClaims": [
+      "sub",
+      "org"
+    ],
+    "roomPattern": "^p:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+    "jtiPattern": "^[A-Za-z0-9_-]{1,64}$",
+    "maxLifetimeSeconds": 3600
+  },
+  "lease": {
+    "defaultSeconds": 300,
+    "minSeconds": 30,
+    "maxSeconds": 3600,
+    "renewFraction": 0.4
+  },
+  "relay": {
+    "deadlineGraceSeconds": 5,
+    "leewaySeconds": {
+      "iatNbf": 10,
+      "exp": 5
+    }
+  }
+}

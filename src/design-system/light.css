@@ -1,0 +1,1109 @@
+@import './mnt-v1.9.tokens.css';
+@import './mnt-v1.9.recipes.css';
+
+/* Pinned from Kyumi System v0.23. Namespaced so legacy surfaces remain unchanged. */
+:root,
+.kyumi-light {
+  color-scheme: light;
+  --k-system-version: 'v0.23';
+
+  --k-canvas-grid: rgba(20, 54, 66, 0.11);
+  --k-bg-canvas: #f7fafa;
+  --k-bg-surface: #ffffff;
+  --k-bg-raised: #ffffff;
+  --k-border-subtle: #eef1f2;
+  --k-border-default: #e4e6e8;
+  --k-border-strong: #d4dade;
+  --k-state-hover: rgba(20, 54, 66, 0.05);
+  --k-state-selected: rgba(20, 54, 66, 0.10);
+  --k-ai-selected: rgba(0, 196, 179, 0.22);
+  --k-text-primary: #143642;
+  --k-text-secondary: #35525f;
+  --k-text-tertiary: #4b606c;
+  --k-text-on-fill: #ffffff;
+  --k-accent: #143642;
+  --k-accent-hover: #21525f;
+  --k-accent-active: #0d2530;
+  --k-accent-subtle-bg: #e0f7fa;
+  --k-focus-ring: #143642;
+  --k-focus-halo: rgba(20, 54, 66, 0.22);
+  --k-focus-ring-on-canvas: #dbe9ed;
+  --k-selection-bg: rgba(20, 54, 66, 0.16);
+  --k-teal-bright: #1edbcb;
+  --k-teal-deep: #0b6b63;
+  --k-fill-accepted: #0b6b63;
+  --k-ai-gradient: linear-gradient(150deg, #1edbcb, #1fdad1, #1fd8d7, #20d7dd, #21d6e2, #21d4e8, #22d3ee);
+  --k-ai-gradient-conic: conic-gradient(from 0deg, #1edbcb, #1fd8d7, #21d6e2, #22d3ee, #21d4e8, #1fdad1, #1edbcb);
+  --k-ai-mark-amber: #f9d38b;
+  --k-sev-critical: #a8404f;
+  --k-sev-critical-rim: #a8404f;
+  --k-sev-critical-bg: #fde9e6;
+  --k-sev-major: #cf8a3a;
+  --k-sev-major-rim: #a96414;
+  --k-sev-major-bg: #fdf1dc;
+  --k-sev-minor: #f0d18a;
+  --k-sev-minor-rim: #8f7029;
+  --k-sev-minor-bg: #faf5e2;
+  --k-sev-info: #4f6d80;
+  --k-sev-info-rim: #4f6d80;
+  --k-sev-info-bg: #e7eff4;
+  --k-signal: #ffc2c5;
+  --k-signal-rim: #b3606a;
+  --k-signal-bg: #ffeef0;
+  --k-status-error: #a8404f;
+  --k-status-error-bg: #fde9e6;
+  --k-status-warning-bg: #fdf1dc;
+  --k-status-success: #49c57f;
+  --k-status-success-rim: #247f4c;
+  --k-status-success-bg: #e4f1ea;
+  --k-avatar-bg: #e4eaec;
+  --k-avatar-text: #35525f;
+  --k-avatar-ring: #a8b5bc;
+  --k-fill-subtle: #f0f4f5;
+  --k-canvas-ground: #2b3b42;
+  --k-canvas-part: #8b9199;
+  --k-connector: #6b7a82;
+  --k-connector-on-canvas: #ffffff;
+  --k-tooltip-bg: #ffffff;
+  --k-tooltip-text: #143642;
+  --k-tooltip-border: #e4e6e8;
+  --k-panel-border: #e4e6e8;
+  --k-backdrop-dim: rgba(0, 0, 0, 0.4);
+
+  --k-elevation-control: 0 0 0 1px rgba(27, 27, 27, 0.06), 0 1px 2px rgba(27, 27, 27, 0.05);
+  --k-elevation-raised: 0 6px 16px rgba(27, 27, 27, 0.06), 0 1px 1px rgba(27, 27, 27, 0.04);
+  --k-elevation-overlay: 0 9px 32px rgba(27, 27, 27, 0.12), 0 2px 8px rgba(27, 27, 27, 0.06);
+  --k-elevation-canvas: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 8px 28px rgba(0, 0, 0, 0.45);
+
+  --k-font-sans: 'Geist', 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --k-font-mono: 'Geist Mono', 'SFMono Regular', ui-monospace, Menlo, Consolas, monospace;
+  --k-text-micro: 11px/14px var(--k-font-sans);
+  --k-text-mini: 12px/16px var(--k-font-sans);
+  --k-text-ui: 13px/16px var(--k-font-sans);
+  --k-text-label: 14px/18px var(--k-font-sans);
+  --k-text-body: 15px/24px var(--k-font-sans);
+  --k-text-large: 18px/24px var(--k-font-sans);
+  --k-text-title-2: 20px/28px var(--k-font-sans);
+  --k-text-title-1: 24px/32px var(--k-font-sans);
+  --k-weight-base: 450;
+  --k-weight-emphasis: 500;
+  --k-weight-heading: 600;
+
+  --k-radius-xs: 3px;
+  --k-radius-sm: 5px;
+  --k-radius-lg: 8px;
+  --k-radius-xl: 12px;
+  --k-radius-full: 9999px;
+  --k-space-4: 4px;
+  --k-space-6: 6px;
+  --k-space-8: 8px;
+  --k-space-10: 10px;
+  --k-space-12: 12px;
+  --k-space-16: 16px;
+  --k-space-20: 20px;
+  --k-space-24: 24px;
+
+  --k-icon: 16px;
+  --k-tag: 16px;
+  --k-chip: 20px;
+  --k-control-sm: 24px;
+  --k-control-md: 28px;
+  --k-control-form: 30px;
+  --k-control-lg: 32px;
+  --k-row-group: 36px;
+  --k-row-list: 44px;
+  --k-topbar: 44px;
+
+  --k-w-panel-canvas: 316px;
+  --k-w-sidebar: 220px;
+  --k-w-sidebar-collapsed: 50px;
+  --k-w-palette: 720px;
+  --k-w-dialog: 480px;
+  --k-w-dialog-form: 600px;
+  --k-w-toast: 360px;
+
+  --k-speed-quick: 100ms;
+  --k-speed-slow: 320ms;
+  --k-speed-drag: 450ms;
+  --k-ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --k-ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --k-ease-in-out-quad: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+
+  --k-z-content: 1;
+  --k-z-sticky: 100;
+  --k-z-header: 200;
+  --k-z-backdrop: 500;
+  --k-z-overlay: 600;
+  --k-z-overlay-nested: 650;
+  --k-z-toast: 700;
+  --k-z-tooltip: 800;
+
+  /* One field family (02a, 6 Oct 2026): every text field in the app reads
+     the same. Rest edge about 2.0:1, hover about 4.0:1, focus a 1px ring
+     with a 2px halo hugging the field, errors the same shape in red. */
+  --k-field-height: 32px;
+  --k-field-gap: 16px;
+  --k-field-radius: 8px;
+  --k-field-pad: 10px;
+  --k-field-label-gap: 4px;
+  --k-field-msg-gap: 4px;
+  --k-field-icon: 12px;
+  --k-dialog-pad: 16px;
+  --k-speed-field: 140ms;
+  --k-field-border: #b0b6bc;
+  --k-field-border-hover: #758189;
+  --k-field-bg-muted: #f4f6f7;
+  --k-field-shadow: 0 1px 1px rgba(27, 27, 27, 0.04);
+  --k-field-focus-halo: color-mix(in srgb, var(--k-focus-ring) 25%, transparent);
+  --k-field-focus-shadow: 0 0 0 1px var(--k-focus-ring), 0 0 0 2px var(--k-field-focus-halo);
+  --k-status-error-halo: rgba(168, 64, 79, 0.18);
+  --k-status-warning-halo: rgba(138, 90, 18, 0.22);
+  --k-chip-h: 23px;
+  --k-chip-radius: 5px;
+  --k-key-size: 15px;
+  --k-key-fill: color-mix(in srgb, currentColor 18%, transparent);
+  --k-key-rim: color-mix(in srgb, currentColor 55%, transparent);
+  --k-related-open-h: 100px;
+}
+
+/* Canonical dark values from kyumi/bundle/kyumi.css. Only existing theme-varying
+   Kyumi tokens are overridden here; geometry, motion, AI gradients and backdrop
+   remain shared with Light. */
+.dark {
+  color-scheme: dark;
+  --k-canvas-grid: rgba(255, 255, 255, 0.09);
+  --k-bg-canvas: #0a0a0a;
+  --k-bg-surface: #131313;
+  --k-bg-raised: #1a1a1a;
+  --k-border-subtle: #262626;
+  --k-border-default: #333333;
+  --k-border-strong: #444444;
+  --k-state-hover: rgba(255,255,255,0.05);
+  --k-ai-selected: rgba(30, 219, 203, 0.20);
+  --k-state-selected: rgba(255,255,255,0.11);
+  --k-text-primary: #f2f2f2;
+  --k-text-secondary: #c6c6c6;
+  --k-text-tertiary: #9c9c9c;
+  --k-text-on-fill: #0a0a0a;
+  --k-accent: #f2f2f2;
+  --k-accent-hover: #ffffff;
+  --k-accent-active: #d4d4d4;
+  --k-accent-subtle-bg: #066c6f;
+  --k-focus-ring: #f2f2f2;
+  --k-focus-halo: rgba(242, 242, 242, 0.22);
+  --k-focus-ring-on-canvas: #dbe9ed;
+  --k-selection-bg: rgba(242, 242, 242, 0.16);
+  --k-teal-bright: #1edbcb;
+  --k-teal-deep: #0b6b63;
+  --k-fill-accepted: #1edbcb;
+  --k-sev-critical: #e08a94;
+  --k-sev-critical-rim: #e08a94;
+  --k-sev-critical-bg: #302425;
+  --k-sev-major: #e8b165;
+  --k-sev-major-rim: #e8b165;
+  --k-sev-major-bg: #31291e;
+  --k-sev-minor: #f4dfae;
+  --k-sev-minor-rim: #f4dfae;
+  --k-sev-minor-bg: #323029;
+  --k-sev-info: #93aec2;
+  --k-sev-info-rim: #93aec2;
+  --k-sev-info-bg: #25292c;
+  --k-signal: #f0a8ae;
+  --k-signal-rim: #f0a8ae;
+  --k-signal-bg: #322829;
+  --k-status-error: #e08a94;
+  --k-status-error-bg: #302425;
+  --k-status-warning-bg: #31291e;
+  --k-status-success: #9dc9ad;
+  --k-status-success-rim: #9dc9ad;
+  --k-status-success-bg: #262c29;
+  --k-avatar-bg: #262626;
+  --k-avatar-text: #c6c6c6;
+  --k-avatar-ring: #4a4a4a;
+  --k-fill-subtle: #191919;
+  --k-canvas-ground: #000000;
+  --k-connector: #8a8a8a;
+  --k-connector-on-canvas: #ffffff;
+  --k-tooltip-bg: #1a1a1a;
+  --k-tooltip-text: #f2f2f2;
+  --k-tooltip-border: #333333;
+  --k-elevation-control: 0 0 0 1px rgba(255,255,255,0.10);
+  --k-elevation-raised: 0 0 0 1px rgba(255,255,255,0.08), 0 2px 6px rgba(0,0,0,0.6);
+  --k-elevation-overlay: 0 0 0 1px rgba(255,255,255,0.13), 0 8px 28px rgba(0,0,0,0.75);
+  --k-elevation-canvas: 0 0 0 1px rgba(255,255,255,0.15), 0 8px 28px rgba(0,0,0,0.8);
+  --k-panel-border: #333333;
+
+  /* The field family's dark values (02a). The halo and shadow are said
+     again so a nested dark scope resolves them on its own ring. */
+  --k-field-border: #585858;
+  --k-field-border-hover: #818181;
+  --k-field-bg-muted: #1f1f1f;
+  --k-field-focus-halo: color-mix(in srgb, var(--k-focus-ring) 28%, transparent);
+  --k-field-focus-shadow: 0 0 0 1px var(--k-focus-ring), 0 0 0 2px var(--k-field-focus-halo);
+  --k-status-error-halo: rgba(224, 138, 148, 0.28);
+  --k-status-warning-halo: rgba(232, 177, 101, 0.22);
+}
+
+/* Component recipes */
+.kyumi-light {
+  color-scheme: light;
+  background: var(--k-bg-canvas);
+  color: var(--k-text-primary);
+  font-family: var(--k-font-sans);
+  font-weight: var(--k-weight-base);
+}
+
+.k-surface {
+  background: var(--k-bg-surface);
+  border-color: var(--k-border-default);
+  color: var(--k-text-primary);
+}
+
+.k-focus-ring:focus-visible {
+  box-shadow: 0 0 0 1px var(--k-focus-ring), 0 0 0 4px var(--k-focus-halo);
+  outline: none;
+}
+
+.k-button {
+  align-items: center;
+  border: none;
+  border-radius: var(--k-radius-full);
+  display: inline-flex;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-emphasis);
+  gap: var(--k-space-6);
+  height: var(--k-control-md);
+  justify-content: center;
+  padding: 0 var(--k-space-16);
+  white-space: nowrap;
+  transition-duration: var(--k-speed-quick);
+  transition-property: background-color, box-shadow, color;
+  transition-timing-function: var(--k-ease-out-quad);
+}
+
+.k-button:focus-visible {
+  box-shadow: 0 0 0 3px var(--k-focus-halo);
+  outline: none;
+}
+
+.k-row:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: -2px;
+}
+
+.k-button:disabled,
+.k-row:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.k-button--primary {
+  background: var(--k-accent);
+  color: var(--k-text-on-fill);
+}
+
+.k-button--primary:hover:not(:disabled) {
+  background: var(--k-accent-hover);
+}
+
+.k-button--primary:active:not(:disabled) {
+  background: var(--k-accent-active);
+}
+
+.k-button--secondary {
+  background: var(--k-bg-raised);
+  box-shadow: var(--k-elevation-control);
+  color: var(--k-text-secondary);
+}
+
+.k-button--secondary:hover:not(:disabled) {
+  background: var(--k-bg-raised);
+  box-shadow: var(--k-elevation-control), inset 0 0 0 999px var(--k-state-hover);
+}
+
+.k-button--secondary:active:not(:disabled) {
+  box-shadow: var(--k-elevation-control), inset 0 0 0 999px var(--k-state-selected);
+}
+
+.k-button--ghost {
+  background: transparent;
+  box-shadow: none;
+  color: var(--k-text-secondary);
+}
+
+.k-button--ghost:hover:not(:disabled) {
+  background: var(--k-state-hover);
+}
+
+.k-button--ghost:active:not(:disabled) {
+  background: var(--k-state-selected);
+}
+
+.k-button--danger {
+  background: var(--k-status-error);
+  color: var(--k-text-on-fill);
+}
+
+.k-button--danger:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 999px var(--k-state-hover);
+}
+
+.k-button--danger:active:not(:disabled) {
+  box-shadow: inset 0 0 0 999px var(--k-state-selected);
+}
+
+.k-button--md {
+  height: var(--k-control-md);
+}
+
+.k-button--form {
+  height: var(--k-control-form);
+}
+
+.k-button--lg {
+  height: var(--k-control-lg);
+}
+
+.k-icon-button {
+  height: var(--k-control-md);
+  padding: 0;
+  width: var(--k-control-md);
+}
+
+.k-icon {
+  flex: none;
+  height: var(--k-icon);
+  width: var(--k-icon);
+}
+
+.k-icon-button svg {
+  height: var(--k-icon);
+  width: var(--k-icon);
+}
+
+.k-row {
+  align-items: center;
+  border-radius: var(--k-radius-lg);
+  color: var(--k-text-secondary);
+  display: flex;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-base);
+  gap: var(--k-space-8);
+  height: var(--k-control-md);
+  justify-content: flex-start;
+  padding: 0 var(--k-space-8);
+  width: 100%;
+}
+
+.k-row:hover:not(:disabled) {
+  background: var(--k-state-hover);
+}
+
+.k-row:active:not(:disabled) {
+  background: var(--k-state-selected);
+}
+
+.k-row[data-selected='true'] {
+  background: var(--k-state-selected);
+  color: var(--k-text-primary);
+  font-weight: var(--k-weight-emphasis);
+}
+
+.k-row[data-selected='true']:hover:not(:disabled) {
+  background: var(--k-state-selected);
+}
+
+.k-status {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--k-space-8);
+}
+
+.k-status__mark {
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+  height: var(--k-icon);
+  justify-content: center;
+  width: var(--k-icon);
+}
+
+.k-status__mark .k-icon {
+  height: 13px;
+  width: 13px;
+}
+
+.k-status__label {
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+}
+
+.k-status--review .k-status__mark {
+  color: var(--k-sev-info);
+}
+
+.k-status--changes .k-status__mark {
+  color: var(--k-sev-major);
+}
+
+.k-status--approved .k-status__mark {
+  color: var(--k-status-success-rim);
+}
+
+.k-status--none .k-status__label {
+  color: var(--k-text-tertiary);
+}
+
+/* One field family (02a, 6 Oct 2026; 02-forms pick: G1B G2A G4A, h32 r8
+   pad10 lg4 rim50 hs85 halo2 t140). Every text field in the app takes these
+   rules: `.k-input` (KyumiInput, KyumiField), the up-rev sheet's input and
+   textarea, and the New part window's parent trigger. A real 1px edge at rest
+   that reaches 3:1 on hover; focus a 1px ring with a 2px halo hugging the
+   field; an error the same shape in red, keyed on aria-invalid (`.s-error`
+   kept until every form has moved); a warning the same in amber; locked
+   fields on a muted fill at full opacity. Feature sheets add layout only. */
+.k-input,
+.k-mnt-v1-9 .k-mnt-uprev-dialog__input,
+.k-mnt-v1-9 .k-mnt-uprev-dialog__textarea,
+.k-mnt-v1-9 .k-create-window__parent-trigger {
+  background: var(--k-bg-surface);
+  border: 1px solid var(--k-field-border);
+  border-radius: var(--k-field-radius);
+  box-shadow: var(--k-field-shadow);
+  box-sizing: border-box;
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  outline: 2px solid transparent; /* forced colours draw this */
+  padding-inline: var(--k-field-pad);
+  transition: border-color var(--k-speed-field) var(--k-ease-out-quad),
+    box-shadow var(--k-speed-field) var(--k-ease-out-quad),
+    background-color var(--k-speed-field) var(--k-ease-out-quad),
+    outline-color var(--k-speed-field) var(--k-ease-out-quad);
+}
+
+.k-input {
+  height: var(--k-field-height);
+}
+
+.k-mnt-v1-9 .k-mnt-uprev-dialog__input,
+.k-mnt-v1-9 .k-create-window__parent-trigger {
+  min-height: var(--k-field-height);
+  padding-block: 0;
+}
+
+.k-mnt-v1-9 .k-mnt-uprev-dialog__textarea {
+  line-height: var(--k-space-20);
+  min-height: 64px;
+  padding-block: var(--k-space-8);
+  resize: vertical;
+}
+
+.k-input::placeholder,
+.k-mnt-v1-9 .k-mnt-uprev-dialog__input::placeholder,
+.k-mnt-v1-9 .k-mnt-uprev-dialog__textarea::placeholder {
+  color: var(--k-text-placeholder, var(--k-text-tertiary));
+}
+
+.k-input:hover:not(:focus-visible, :disabled, [readonly], [aria-invalid='true'], .s-error, [data-warn], .s-warn),
+.k-mnt-v1-9 .k-mnt-uprev-dialog__input:hover:not(:focus-visible, :disabled, [readonly], [aria-invalid='true'], .s-error, [data-warn], .s-warn),
+.k-mnt-v1-9 .k-mnt-uprev-dialog__textarea:hover:not(:focus-visible, :disabled, [readonly], [aria-invalid='true'], .s-error, [data-warn], .s-warn),
+.k-mnt-v1-9 .k-create-window__parent-trigger:hover:not(:focus-visible, :disabled, [readonly], [aria-invalid='true'], .s-error, [data-warn], .s-warn) {
+  border-color: var(--k-field-border-hover);
+}
+
+.k-input:focus-visible,
+.k-mnt-v1-9 .k-mnt-uprev-dialog__input:focus-visible,
+.k-mnt-v1-9 .k-mnt-uprev-dialog__textarea:focus-visible,
+.k-mnt-v1-9 .k-create-window__parent-trigger:focus-visible {
+  border-color: var(--k-focus-ring);
+  box-shadow: var(--k-field-focus-shadow);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.k-input:is([aria-invalid='true'], .s-error),
+.k-mnt-v1-9 .k-mnt-uprev-dialog__input:is([aria-invalid='true'], .s-error),
+.k-mnt-v1-9 .k-mnt-uprev-dialog__textarea:is([aria-invalid='true'], .s-error),
+.k-mnt-v1-9 .k-create-window__parent-trigger:is([aria-invalid='true'], .s-error) {
+  border-color: var(--k-status-error);
+}
+
+.k-input:is([aria-invalid='true'], .s-error):focus-visible,
+.k-mnt-v1-9 .k-mnt-uprev-dialog__input:is([aria-invalid='true'], .s-error):focus-visible,
+.k-mnt-v1-9 .k-mnt-uprev-dialog__textarea:is([aria-invalid='true'], .s-error):focus-visible,
+.k-mnt-v1-9 .k-create-window__parent-trigger:is([aria-invalid='true'], .s-error):focus-visible {
+  border-color: var(--k-status-error);
+  box-shadow: 0 0 0 1px var(--k-status-error), 0 0 0 2px var(--k-status-error-halo);
+}
+
+.k-input:is([data-warn], .s-warn):not([aria-invalid='true'], .s-error),
+.k-mnt-v1-9 .k-mnt-uprev-dialog__input:is([data-warn], .s-warn):not([aria-invalid='true'], .s-error),
+.k-mnt-v1-9 .k-mnt-uprev-dialog__textarea:is([data-warn], .s-warn):not([aria-invalid='true'], .s-error),
+.k-mnt-v1-9 .k-create-window__parent-trigger:is([data-warn], .s-warn):not([aria-invalid='true'], .s-error) {
+  border-color: var(--k-status-warning, var(--k-sev-major-rim));
+}
+
+.k-input:is([data-warn], .s-warn):not([aria-invalid='true'], .s-error):focus-visible,
+.k-mnt-v1-9 .k-mnt-uprev-dialog__input:is([data-warn], .s-warn):not([aria-invalid='true'], .s-error):focus-visible,
+.k-mnt-v1-9 .k-mnt-uprev-dialog__textarea:is([data-warn], .s-warn):not([aria-invalid='true'], .s-error):focus-visible,
+.k-mnt-v1-9 .k-create-window__parent-trigger:is([data-warn], .s-warn):not([aria-invalid='true'], .s-error):focus-visible {
+  box-shadow: 0 0 0 1px var(--k-status-warning, var(--k-sev-major-rim)), 0 0 0 2px var(--k-status-warning-halo);
+}
+
+/* Locked: filled, not faded. A read-only field keeps its focus ring. */
+.k-input:disabled,
+.k-mnt-v1-9 .k-mnt-uprev-dialog__input:disabled,
+.k-mnt-v1-9 .k-mnt-uprev-dialog__textarea:disabled,
+.k-mnt-v1-9 .k-create-window__parent-trigger:disabled {
+  background: var(--k-field-bg-muted);
+  border-color: var(--k-border-default);
+  box-shadow: none;
+  color: var(--k-text-tertiary);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.k-input[readonly],
+.k-mnt-v1-9 .k-mnt-uprev-dialog__input[readonly],
+.k-mnt-v1-9 .k-mnt-uprev-dialog__textarea[readonly],
+.k-mnt-v1-9 .k-create-window__parent-trigger[readonly] {
+  background: var(--k-field-bg-muted);
+  color: var(--k-text-secondary);
+}
+
+.k-input[readonly]:not(:focus-visible),
+.k-mnt-v1-9 .k-mnt-uprev-dialog__input[readonly]:not(:focus-visible),
+.k-mnt-v1-9 .k-mnt-uprev-dialog__textarea[readonly]:not(:focus-visible),
+.k-mnt-v1-9 .k-create-window__parent-trigger[readonly]:not(:focus-visible) {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+.k-input,
+.k-mnt-v1-9 .k-mnt-uprev-dialog__input,
+.k-mnt-v1-9 .k-mnt-uprev-dialog__textarea,
+.k-mnt-v1-9 .k-create-window__parent-trigger {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+.k-input:focus-visible,
+.k-mnt-v1-9 .k-mnt-uprev-dialog__input:focus-visible,
+.k-mnt-v1-9 .k-mnt-uprev-dialog__textarea:focus-visible,
+.k-mnt-v1-9 .k-create-window__parent-trigger:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* A framed field (02b-5): a search or small field whose box is a wrapper
+   around a bare input (a glyph or key inside it). The frame wears the family:
+   edge at rest, hover step, focus ring and halo while anything inside has
+   focus, the red shape when the input is refused, the muted fill when it is
+   locked. Each feature sets the frame's size and inner layout only. */
+.k-field-frame {
+  background: var(--k-bg-surface);
+  border: 1px solid var(--k-field-border);
+  border-radius: var(--k-field-radius);
+  box-shadow: var(--k-field-shadow);
+  box-sizing: border-box;
+  outline: 2px solid transparent; /* forced colours draw this */
+  transition: border-color var(--k-speed-field) var(--k-ease-out-quad),
+    box-shadow var(--k-speed-field) var(--k-ease-out-quad),
+    background-color var(--k-speed-field) var(--k-ease-out-quad),
+    outline-color var(--k-speed-field) var(--k-ease-out-quad);
+}
+
+.k-field-frame :is(input, textarea) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--k-text-primary);
+  min-width: 0;
+  outline: none;
+}
+
+.k-field-frame :is(input, textarea)::placeholder {
+  color: var(--k-text-placeholder, var(--k-text-tertiary));
+}
+
+.k-field-frame:hover:not(:focus-within, :has(:is(input, textarea):disabled, [aria-invalid='true'])) {
+  border-color: var(--k-field-border-hover);
+}
+
+.k-field-frame:focus-within {
+  border-color: var(--k-focus-ring);
+  box-shadow: var(--k-field-focus-shadow);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.k-field-frame:has([aria-invalid='true']) {
+  border-color: var(--k-status-error);
+}
+
+.k-field-frame:has([aria-invalid='true']):focus-within {
+  box-shadow: 0 0 0 1px var(--k-status-error), 0 0 0 2px var(--k-status-error-halo);
+}
+
+.k-field-frame:has(:is(input, textarea):disabled) {
+  background: var(--k-field-bg-muted);
+  border-color: var(--k-border-default);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.k-field-frame :is(input, textarea):disabled {
+  color: var(--k-text-tertiary);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-field-frame {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .k-field-frame:focus-within {
+    outline-color: Highlight;
+  }
+}
+
+/* A field: the label over the control, 4 apart; labels 13 at base weight in
+   the primary ink, "(optional)" quiet after the name. */
+.k-field,
+.k-mnt-v1-9 .k-mnt-uprev-dialog__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-field-label-gap);
+  min-width: 0;
+}
+
+.k-field__label,
+.k-mnt-v1-9 .k-mnt-uprev-dialog__label {
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-base);
+}
+
+.k-field__optional {
+  color: var(--k-text-secondary);
+}
+
+/* The message slot under the control: the hint, or the error in its place.
+   It opens in 140ms and closes at once; closed, it cancels the field's gap. */
+.k-field__slot {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: calc(-1 * var(--k-field-label-gap));
+  transition: grid-template-rows var(--k-speed-field) var(--k-ease-out-quad);
+}
+
+.k-field__slot.is-open {
+  grid-template-rows: 1fr;
+}
+
+.k-field__slot:not(.is-open) {
+  transition: none;
+}
+
+.k-field__slot > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.k-field__message {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-base);
+  margin: 0;
+}
+
+.k-field__slot .k-field__message {
+  padding-top: var(--k-field-msg-gap);
+}
+
+.k-field__message--error,
+.k-mnt-v1-9 .k-mnt-uprev-dialog__field-error {
+  align-items: flex-start;
+  color: var(--k-status-error);
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-base);
+  gap: var(--k-space-4);
+  margin: 0;
+}
+
+.k-field__message--error,
+.k-mnt-v1-9 .k-mnt-uprev-dialog__field-error:has(> svg) {
+  display: flex;
+}
+
+.k-field__message--warning {
+  color: var(--k-status-warning, var(--k-sev-major-rim));
+}
+
+/* A warning line takes the error's shape in amber, mark included; it never
+   blocks (the New project wizard's held project number). */
+.k-field__slot .k-field__message--warning {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--k-space-4);
+}
+
+.k-field__message--warning > svg {
+  flex: none;
+  height: var(--k-field-icon);
+  margin-top: 2px;
+  width: var(--k-field-icon);
+}
+
+.k-field__message--error > svg,
+.k-mnt-v1-9 .k-mnt-uprev-dialog__field-error > svg {
+  flex: none;
+  height: var(--k-field-icon);
+  margin-top: 2px;
+  width: var(--k-field-icon);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-field__slot {
+    transition: none;
+  }
+}
+
+/* G3A: the "Use 'Bracket'" suggestion under a field. Nothing fills by
+   itself; the chip fills and selects its field, and hides once it has text. */
+.k-field__suggestion {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-space-4);
+  min-width: 0;
+}
+
+.k-suggestion-chip {
+  align-items: center;
+  align-self: flex-start;
+  background: var(--k-bg-surface);
+  border: 1px solid var(--k-border-default);
+  border-radius: var(--k-chip-radius);
+  color: var(--k-text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  font: var(--k-text-mini);
+  gap: var(--k-space-4);
+  height: var(--k-chip-h);
+  max-width: 100%;
+  min-width: 0;
+  outline: 2px solid transparent;
+  padding: 0 var(--k-space-10) 0 var(--k-space-8);
+  transition: background-color var(--k-speed-field) var(--k-ease-out-quad),
+    border-color var(--k-speed-field) var(--k-ease-out-quad),
+    box-shadow var(--k-speed-field) var(--k-ease-out-quad);
+}
+
+.k-suggestion-chip > svg {
+  color: var(--k-text-tertiary);
+  flex: none;
+  height: var(--k-field-icon);
+  width: var(--k-field-icon);
+}
+
+.k-suggestion-chip__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k-suggestion-chip__text b {
+  color: var(--k-text-primary);
+  font-weight: var(--k-weight-emphasis);
+}
+
+.k-suggestion-chip:hover {
+  background: var(--k-state-hover);
+  border-color: var(--k-border-strong);
+}
+
+.k-suggestion-chip:active {
+  background: var(--k-state-selected);
+}
+
+.k-suggestion-chip:focus-visible {
+  border-color: var(--k-focus-ring);
+  box-shadow: var(--k-field-focus-shadow);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-suggestion-chip {
+    transition: none;
+  }
+}
+
+/* EKB: the Enter key after a primary button's label, an outlined key at 15
+   (1px --k-key-rim, no fill) holding the drawn 9px return arrow. The button
+   carries aria-keyshortcuts="Enter". */
+.k-button .k-button-key {
+  align-items: center;
+  background: transparent;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--k-key-rim);
+  box-sizing: border-box;
+  color: inherit;
+  display: inline-flex;
+  flex: none;
+  font: var(--k-text-micro);
+  font-size: 10px;
+  font-weight: var(--k-weight-emphasis);
+  height: var(--k-key-size);
+  justify-content: center;
+  line-height: 1;
+  margin-left: 2px;
+  margin-right: -4px;
+  min-width: var(--k-key-size);
+  padding: 0 4px;
+}
+
+.k-button:disabled .k-button-key {
+  background: transparent;
+}
+
+.k-button .k-button-key svg {
+  height: 9px;
+  width: 9px;
+}
+
+.k-checkbox-label {
+  align-items: center;
+  color: var(--k-text-primary);
+  cursor: pointer;
+  display: inline-flex;
+  font: var(--k-text-ui);
+  gap: var(--k-space-8);
+}
+
+.k-checkbox-label--disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.k-checkbox-hit {
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+  height: var(--k-control-sm);
+  justify-content: center;
+  width: var(--k-control-sm);
+}
+
+.k-checkbox {
+  align-items: center;
+  background: var(--k-bg-surface);
+  border: 1px solid var(--k-border-strong);
+  border-radius: var(--k-radius-xs);
+  display: inline-flex;
+  height: var(--k-icon);
+  justify-content: center;
+  width: var(--k-icon);
+}
+
+.k-checkbox:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 2px;
+}
+
+.k-checkbox[data-checked] {
+  background: var(--k-accent);
+  border-color: var(--k-accent);
+  color: var(--k-text-on-fill);
+}
+
+.k-checkbox__indicator svg {
+  height: var(--k-space-12);
+  width: var(--k-space-12);
+}
+
+.k-menu {
+  background: var(--k-bg-raised);
+  border: 1px solid var(--k-border-default);
+  border-radius: var(--k-radius-xl);
+  box-shadow: var(--k-elevation-overlay);
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  min-width: 220px;
+  padding: var(--k-space-4);
+}
+
+.k-menu__item {
+  align-items: center;
+  border-radius: var(--k-radius-lg);
+  color: var(--k-text-secondary);
+  display: flex;
+  font: var(--k-text-ui);
+  gap: var(--k-space-8);
+  height: var(--k-control-lg);
+  padding: 0 var(--k-space-8);
+}
+
+.k-menu__item[data-highlighted] {
+  background: var(--k-state-hover);
+  color: var(--k-text-primary);
+}
+
+.k-dialog-overlay {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.k-dialog-overlay--destructive {
+  background: var(--k-backdrop-dim);
+}
+
+.k-dialog {
+  background: var(--k-bg-raised);
+  border: 1px solid var(--k-border-default);
+  border-radius: var(--k-radius-xl);
+  box-shadow: var(--k-elevation-overlay);
+  color: var(--k-text-primary);
+  display: flex;
+  flex-direction: column;
+  font: var(--k-text-ui);
+  gap: var(--k-space-12);
+  max-width: min(var(--k-w-dialog), calc(100% - var(--k-space-24)));
+  padding: var(--k-space-16);
+}
+
+.k-dialog__title {
+  color: var(--k-text-primary);
+  font: var(--k-text-large);
+  font-weight: var(--k-weight-heading);
+}
+
+.k-dialog__description {
+  color: var(--k-text-secondary);
+  font: var(--k-text-ui);
+}
+
+.k-tooltip {
+  background: var(--k-tooltip-bg);
+  border-radius: var(--k-radius-sm);
+  box-shadow: 0 0 0 1px var(--k-tooltip-border), 0 4px 14px color-mix(in srgb, var(--k-text-primary) 10%, transparent);
+  color: var(--k-tooltip-text);
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+  padding: var(--k-space-4) var(--k-space-8);
+}
+
+.k-tooltip > :last-child {
+  background: var(--k-tooltip-bg);
+  fill: var(--k-tooltip-bg);
+}
+
+.k-table {
+  border-collapse: collapse;
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  width: 100%;
+}
+
+.k-table__header {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+  text-align: left;
+}
+
+.k-table__row {
+  border-bottom: 1px solid var(--k-border-subtle);
+  height: var(--k-row-list);
+}
+
+.k-table__body .k-table__row:hover {
+  background: var(--k-state-hover);
+}
+
+.k-table__head,
+.k-table__cell {
+  padding-inline: var(--k-space-12);
+}
+
+.k-list {
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.k-list__item {
+  align-items: center;
+  border-bottom: 1px solid var(--k-border-subtle);
+  display: flex;
+  min-height: var(--k-row-list);
+  padding-inline: var(--k-space-12);
+}
+
+.k-skeleton {
+  animation: k-skeleton-pulse 1.6s var(--k-ease-out-quad) infinite;
+  background: var(--k-state-hover);
+  border-radius: var(--k-radius-xs);
+  min-height: var(--k-control-md);
+}
+
+@keyframes k-skeleton-pulse {
+  50% { opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-skeleton {
+    animation: none;
+  }
+}
+
+.k-empty-state {
+  align-items: center;
+  color: var(--k-text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-8);
+  justify-content: center;
+  min-height: calc(var(--k-row-list) * 4);
+  padding: var(--k-space-24);
+  text-align: center;
+}
+
+.k-empty-state__icon {
+  color: var(--k-text-tertiary);
+}
+
+.k-empty-state__title {
+  color: var(--k-text-primary);
+  font: var(--k-text-large);
+  font-weight: var(--k-weight-heading);
+  margin: 0;
+}
+
+.k-empty-state__description {
+  font: var(--k-text-ui);
+  margin: 0;
+  max-width: var(--k-w-panel-canvas);
+}
+
+.k-empty-state__action {
+  margin-top: var(--k-space-8);
+}
+
+.k-toaster [data-sonner-toast] {
+  background: var(--k-bg-raised);
+  border: 1px solid var(--k-border-default);
+  border-radius: var(--k-radius-xl);
+  box-shadow: var(--k-elevation-overlay);
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  width: min(var(--k-w-toast), calc(100vw - var(--k-space-24)));
+}

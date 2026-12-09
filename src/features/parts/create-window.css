@@ -1,0 +1,73 @@
+/* The add part / add sub-assembly window (R333, R338), on the up-rev frame and
+   its CSS: this file carries only what the frame does not give, from the looks
+   table of runs/visual/rulings/add-component-window/DIFF.md. The v1.9 sheet is
+   locked, so every rule here is feature-local and scoped to this window. */
+
+/* A step fills the body's column, so the read-back and the fields start at the
+   left of the 558 and a foot-bound child has the height to reach. */
+.k-mnt-v1-9 .k-create-window__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-field-gap);
+  min-height: 100%;
+  min-width: 0;
+}
+
+/* The canvas's fields: 512 wide, left aligned in the body's column. */
+.k-mnt-v1-9.k-create-window .k-mnt-uprev-dialog__field {
+  max-width: 512px;
+}
+
+/* The rail and the step's first line start on one top line (02a). */
+.k-mnt-v1-9.k-uprev-window.k-create-window .k-mnt-uprev-dialog__steps {
+  padding-top: 0;
+}
+
+/* The inputs, their focus and their refused look are the field family's
+   (light.css, 02a); nothing is said again here. */
+
+/* The Create step's read-back (5E-a): Identity and Parent in two columns, each
+   its label over one line. */
+.k-mnt-v1-9 .k-create-window__readback {
+  display: grid;
+  gap: var(--k-space-12);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin: 0;
+  max-width: 512px;
+}
+
+.k-mnt-v1-9 .k-create-window__readback-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-4);
+  min-width: 0;
+}
+
+/* A model left for later reads as a filled row (5D-f), so the Model region
+   keeps the shape it has when a file is there. */
+.k-mnt-v1-9 .k-create-window__readback-none {
+  align-items: center;
+  background: var(--k-fill-subtle);
+  border-radius: var(--k-radius-lg);
+  color: var(--k-text-tertiary);
+  display: flex;
+  font: var(--k-text-ui);
+  margin: 0;
+  max-width: 512px;
+  min-height: 26px;
+  padding: var(--k-space-4) var(--k-space-8);
+}
+
+.k-mnt-v1-9 .k-create-window__readback-item dd {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The head's subtitle carries the part number, which never truncates (5C-j);
+   the title above it still does. */
+.k-mnt-v1-9.k-create-window .k-mnt-uprev-dialog__part-number {
+  overflow: visible;
+  text-overflow: clip;
+}

@@ -1,0 +1,15 @@
+{
+  "description": "A room ticket minted by the API's PresenceTicketSigner (PyJWT, ES256) for environment staging at `now` with a 300 s lease. The throwaway private key was discarded; only the public JWK is kept. kyumi-restapi-main tests/fixtures/presence/pyjwt-golden.json is the source; the app package mirrors it.",
+  "publicJwk": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "Z61iWi3cd7JfacaiRHzulxd31wgEfRHGJw2lhFr9NLE",
+    "y": "5IhcCOfBUp6bujc1NCSlYkL_Ph-De1oIWsUK2Qmm6fI",
+    "kid": "16dda357c936e09e",
+    "alg": "ES256",
+    "use": "sig"
+  },
+  "kid": "16dda357c936e09e",
+  "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6IjE2ZGRhMzU3YzkzNmUwOWUiLCJ0eXAiOiJreXVtaS1yb29tK2p3dCJ9.eyJpc3MiOiJreXVtaS1hcGk6c3RhZ2luZyIsImF1ZCI6Imt5dW1pLXJlYWx0aW1lOnN0YWdpbmciLCJzdWIiOiI2ZjFjMmE1ZS00ZDNiLTRjMmEtOWUxZi0wYTFiMmMzZDRlNWYiLCJvcmciOiIwYjdlOWMxZC0yZjNhLTRiNWMtOGQ5ZS0xZjJhM2I0YzVkNmUiLCJyb29tIjoicDozYzRkNWU2Zi03YThiLTRjOWQtOGUwZi0xYTJiM2M0ZDVlNmYiLCJraW5kIjoidXNlciIsImNhcHMiOlsicHJlc2VuY2UiLCJjdXJzb3IiXSwic2lkIjoiQWJDZEVmR2hJaktsTW5PcFFyU3RVdiIsImp0aSI6IjdkMWUyZjNhNGI1YzRkNmU4ZjcwODE5MjAzYTRiNWM2IiwiaWF0IjoxODAwMDAwMDAwLCJuYmYiOjE4MDAwMDAwMDAsImV4cCI6MTgwMDAwMDMwMH0.r0USOHr6lb80Ykk5zERCl9h33xct37jlngOtqImta9XWORu3VMik10iibK4oc2f1YeyqZKKYBns49Ja190GBkA",
+  "now": 1800000000
+}

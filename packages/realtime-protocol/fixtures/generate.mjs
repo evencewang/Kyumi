@@ -1,0 +1,89 @@
+#!/usr/bin/env node
+/**
+ * Writes fixtures/tickets.json: room tickets signed with a throwaway P-256 key whose private half is discarded
+ * when this script exits (only the public JWK is written). Run it only when the cases change:
+ *
+ *   node packages/realtime-protocol/fixtures/generate.mjs
+ *
+ * The key id starts with "test-", which a deployed relay refuses.
+ */
+import { webcrypto as crypto } from 'node:crypto'
+import { writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const here = dirname(fileURLToPath(import.meta.url))
+const NOW = 1_800_000_000
+const KID = 'test-1'
+const ISSUER = 'kyumi-api:test'
+const AUDIENCE = 'kyumi-realtime:test'
+
+const b64url = (bytes) => Buffer.from(bytes).toString('base64url')
+const encodeJson = (value) => b64url(Buffer.from(JSON.stringify(value)))
+
+const keyPair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify'])
+const publicJwk = await crypto.subtle.exportKey('jwk', keyPair.publicKey)
+const otherPair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign'])
+
+async function sign(header, payload, privateKey = keyPair.privateKey) {
+  const head = `${encodeJson(header)}.${encodeJson(payload)}`
+  const signature = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, privateKey, Buffer.from(head))
+  return `${head}.${b64url(new Uint8Array(signature))}`
+}
+
+const header = { alg: 'ES256', typ: 'kyumi-room+jwt', kid: KID }
+const claims = {
+  iss: ISSUER,
+  aud: AUDIENCE,
+  sub: '6f1c2a5e-4d3b-4c2a-9e1f-0a1b2c3d4e5f',
+  org: '0b7e9c1d-2f3a-4b5c-8d9e-1f2a3b4c5d6e',
+  room: 'p:3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f',
+  kind: 'user',
+  caps: ['presence', 'cursor'],
+  sid: 'AbCdEfGhIjKlMnOpQrStUv',
+  jti: 'k5Jx0YbQ2mVt8wZr4cNe1A',
+  iat: NOW - 10,
+  nbf: NOW - 10,
+  exp: NOW + 290,
+}
+
+const valid = await sign(header, claims)
+const [vh, vp, vs] = valid.split('.')
+const flipped = vs.slice(0, 10) + (vs[10] === 'A' ? 'B' : 'A') + vs.slice(11)
+
+const cases = [
+  { name: 'valid', token: valid, expect: 'ok' },
+  { name: 'expired within leeway still valid', token: await sign(header, { ...claims, iat: NOW - 303, nbf: NOW - 303, exp: NOW - 3 }), expect: 'ok' },
+  { name: 'unknown capability grants nothing', token: await sign(header, { ...claims, caps: ['presence', 'cursor', 'sketch'] }), expect: 'ok', caps: ['presence', 'cursor'] },
+  { name: 'expired', token: await sign(header, { ...claims, iat: NOW - 306, nbf: NOW - 306, exp: NOW - 6 }), expect: 'expired', reason: 'expired' },
+  { name: 'not yet valid', token: await sign(header, { ...claims, iat: NOW + 30, nbf: NOW + 30, exp: NOW + 330 }), expect: 'expired', reason: 'not_yet_valid' },
+  { name: 'wrong audience', token: await sign(header, { ...claims, aud: 'kyumi-realtime:production' }), expect: 'rejected', reason: 'bad_audience' },
+  { name: 'wrong issuer', token: await sign(header, { ...claims, iss: 'supabase' }), expect: 'rejected', reason: 'bad_issuer' },
+  { name: 'wrong type', token: await sign({ ...header, typ: 'JWT' }, claims), expect: 'rejected', reason: 'unsupported_header' },
+  { name: 'alg none', token: `${encodeJson({ alg: 'none', typ: 'kyumi-room+jwt', kid: KID })}.${vp}.`, expect: 'rejected', reason: 'malformed' },
+  { name: 'alg HS256', token: `${encodeJson({ alg: 'HS256', typ: 'kyumi-room+jwt', kid: KID })}.${vp}.${vs}`, expect: 'rejected', reason: 'unsupported_header' },
+  { name: 'critical header', token: await sign({ ...header, crit: ['exp'] }, claims), expect: 'rejected', reason: 'unsupported_header' },
+  { name: 'unknown key id', token: await sign({ ...header, kid: 'test-unknown' }, claims), expect: 'rejected', reason: 'unknown_key' },
+  { name: 'signed by another key', token: await sign(header, claims, otherPair.privateKey), expect: 'rejected', reason: 'bad_signature' },
+  { name: 'flipped signature', token: `${vh}.${vp}.${flipped}`, expect: 'rejected', reason: 'bad_signature' },
+  { name: 'tampered payload', token: `${vh}.${encodeJson({ ...claims, room: 'p:99999999-9999-4999-8999-999999999999' })}.${vs}`, expect: 'rejected', reason: 'bad_signature' },
+  { name: 'agent kind refused in v1', token: await sign(header, { ...claims, kind: 'agent' }), expect: 'rejected', reason: 'bad_claims' },
+  { name: 'bad room', token: await sign(header, { ...claims, room: 'project-1' }), expect: 'rejected', reason: 'bad_claims' },
+  { name: 'bad sid', token: await sign(header, { ...claims, sid: 'short' }), expect: 'rejected', reason: 'bad_claims' },
+  { name: 'missing sub', token: await sign(header, { ...claims, sub: undefined }), expect: 'rejected', reason: 'bad_claims' },
+  { name: 'lease too long', token: await sign(header, { ...claims, exp: NOW - 10 + 7200 }), expect: 'rejected', reason: 'bad_claims' },
+  { name: 'not three segments', token: `${vh}.${vp}`, expect: 'rejected', reason: 'malformed' },
+]
+
+const fixture = {
+  description: 'Room tickets for relay tests. Generated by fixtures/generate.mjs; the private key was discarded. The test- key id is refused outside tests.',
+  issuer: ISSUER,
+  audience: AUDIENCE,
+  now: NOW,
+  keys: { [KID]: { kty: publicJwk.kty, crv: publicJwk.crv, x: publicJwk.x, y: publicJwk.y } },
+  claims,
+  cases,
+}
+
+writeFileSync(join(here, 'tickets.json'), `${JSON.stringify(fixture, null, 2)}\n`)
+console.log(`wrote ${cases.length} ticket cases`)

@@ -1,0 +1,58 @@
+{
+  "systemVersion": "v1.9",
+  "scopeClass": "k-mnt-v1-9",
+  "upstream": {
+    "sourcePath": "/Users/evencewang/projects/kyumi/mockups/mnt-plus-more/kyumi.css",
+    "sha256": "65bad3db404d561264fc8a7d7aefe7dbf5fbcc8fb1c46dcd39ac2eeadc65d24e"
+  },
+  "tokens": [
+    "progress-ground",
+    "status-warning",
+    "text-placeholder",
+    "w-rail",
+    "w-node",
+    "w-region",
+    "h-region",
+    "w-menu-max",
+    "w-dialog-scoped",
+    "space-2",
+    "soft-blur",
+    "soft-opacity",
+    "speed-gesture",
+    "speed-camera",
+    "ease-settle",
+    "z-overlay-nested"
+  ],
+  "glyphs": [
+    "thread",
+    "share",
+    "view-options",
+    "up-rev",
+    "view-3d",
+    "viewer-orbit",
+    "viewer-pan",
+    "viewer-comment",
+    "move",
+    "path",
+    "fit",
+    "reset",
+    "locate",
+    "arrange"
+  ],
+  "recipes": [
+    "header",
+    "breadcrumb",
+    "rail",
+    "stage",
+    "card",
+    "connector",
+    "list-node",
+    "region",
+    "takeover",
+    "nested-overlay",
+    "viewer-frame",
+    "loading",
+    "empty",
+    "responsive"
+  ]
+}

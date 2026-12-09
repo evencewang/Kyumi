@@ -1,0 +1,208 @@
+/* The blade (MNT Node Cards 2a-B2 to 2a-B11): the flap on a parent card's
+   right edge that expands and retracts its branch. It lives inside the card
+   article so card and blade are one hover region, and behind the card's face.
+   This sheet is imported after browse-stage.css and never edits it; where a
+   stage rule must yield, it is overridden from here. */
+
+/* The face wraps the card's rows above the blade (z-index 1 over the blade's
+   0) and carries the card's ground and hairline so the blade is truly under
+   it. It is drawn at the article's own border box: the 1px negative margin
+   gives back the article's border, the face's border sits exactly on it (the
+   article's colour, inherited, so a selected card's strong hairline shows
+   through), and the rows inside keep the article's flex column, so nothing in
+   the face moves. */
+.k-mnt-browse-card__face {
+  background: var(--k-bg-raised);
+  border: 1px solid;
+  border-color: inherit;
+  border-radius: inherit;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  margin: -1px;
+  position: relative;
+  z-index: 1;
+}
+
+/* 2a-B2, rest. The lift's rung: a 30px flap, 6px in from the card's top and
+   bottom, its left edge at card width minus 12px, right corners at the card's
+   radius, on the raised ground with a hairline and the raised elevation. The
+   flap is positioned from the article's padding box, 1px inside the hairline,
+   so each inset is written 1px short of the ruled number to land on it. At
+   rest it is tucked a further 8px under the card, invisible and not a target;
+   pressing or clicking it never reaches the card (the component stops both). */
+.k-mnt-browse-blade {
+  align-items: center;
+  background: var(--k-bg-raised);
+  border: 1px solid var(--k-border-default);
+  border-radius: 0 var(--k-radius-lg) var(--k-radius-lg) 0;
+  bottom: 5px;
+  box-shadow: var(--k-elevation-raised);
+  box-sizing: border-box;
+  color: var(--k-text-tertiary);
+  cursor: pointer;
+  display: flex;
+  justify-content: flex-end;
+  left: calc(100% - 11px);
+  margin: 0;
+  opacity: 0;
+  padding: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 5px;
+  transform: translateX(-8px);
+  transition: border-color var(--k-speed-quick) var(--k-ease-out-quad),
+    box-shadow var(--k-speed-quick) var(--k-ease-out-quad),
+    color var(--k-speed-quick) var(--k-ease-out-quad),
+    opacity var(--k-speed-gesture) var(--k-ease-out-cubic),
+    transform var(--k-speed-gesture) var(--k-ease-out-cubic);
+  width: 30px;
+  z-index: 0;
+}
+
+/* The 18px disclosure slot with the 12px chevron, pointing right, in the
+   blade's ink. The chevron turns over the gesture speed when it reverses. */
+.k-mnt-browse-blade__disclosure {
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+  height: 18px;
+  justify-content: center;
+  width: 18px;
+}
+
+.k-mnt-browse-blade__disclosure .k-icon {
+  height: 12px;
+  transition: transform var(--k-speed-gesture) var(--k-ease-out-cubic);
+  width: 12px;
+}
+
+/* 2a-B3, card hover. The article is the hover region: the recipe lifts card
+   and blade together 2px with the overlay shadow, and over the same gesture
+   speed the blade fades in and slides its 8px out to an 18px lip. Only now,
+   and on keyboard focus within the card, is it a target. The keyboard door is
+   :has(:focus-visible) only: a pointer press inside the card leaves focus on
+   the pressed control, and plain focus-within would hold the flap out after
+   the pointer had gone. */
+/* 01g review: the card whose right-click menu is open wears the same hover
+   look, blade included (its own attribute, as browse-stage.css gives it). */
+.k-mnt-browse-card:hover .k-mnt-browse-blade,
+.k-mnt-browse-card:has(:focus-visible) .k-mnt-browse-blade,
+.k-mnt-browse-card[data-menu-target='true'] .k-mnt-browse-blade {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+/* 2a-B4, blade hover. The blade alone takes the hover tint as an inset ground
+   over its raised elevation, the strong hairline, secondary ink, and a further
+   2px pull; its silhouette stays 30px and the card does not change. */
+.k-mnt-browse-card .k-mnt-browse-blade:hover {
+  border-color: var(--k-border-strong);
+  box-shadow: var(--k-elevation-raised), inset 0 0 0 999px var(--k-state-hover);
+  color: var(--k-text-secondary);
+  transform: translateX(2px);
+}
+
+/* 3B-b, the keyboard's mark. Tabbing to the blade brings it out (the reveal
+   above reads :has(:focus-visible)) and rings it with the sheet's focus
+   device, the one .hit.is-verb.s-selected wears: a 2px ring drawn inside the
+   flap, so the ring never spills over the card the blade is tucked under. */
+.k-mnt-browse-blade:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: -2px;
+}
+
+/* 2a-B5a and 2a-B5b, press. From pointerdown the inset ground deepens to the
+   selected tint and nothing else moves; the component holds data-pressed
+   until the pointer is released anywhere. Only a release on the blade (the
+   click) toggles the branch; a release elsewhere drops the tint and leaves
+   the blade on its hover look, with nothing expanded or retracted. */
+.k-mnt-browse-card .k-mnt-browse-blade[data-pressed='true'] {
+  box-shadow: var(--k-elevation-raised), inset 0 0 0 999px var(--k-state-selected);
+}
+
+/* 2a-B7, the expanded card. While its branch is open the article holds the
+   control elevation, the strong hairline and a 1px rise, and the recipe's
+   hover lift yields: an open node does not rise again under the pointer. A
+   selected card keeps its ring (browse-stage.css) and a card in flight keeps
+   its drag lift, so both are left to their own rules. The expanded look
+   resolves over the gesture speed: the recipe already carries box-shadow and
+   transform at that speed, and the hairline is named here with them so the
+   whole look lands together. */
+.k-mnt-v1-9 .k-mnt-browse-card[data-expanded='true']:not([data-dragging='true']),
+.k-mnt-v1-9 .k-mnt-browse-card[data-expanded='true']:not([data-dragging='true']):hover:not(:disabled) {
+  transform: translateY(-1px);
+  transition: border-color var(--k-speed-gesture) var(--k-ease-out-cubic),
+    box-shadow var(--k-speed-gesture) var(--k-ease-out-cubic),
+    transform var(--k-speed-gesture) var(--k-ease-out-cubic);
+}
+
+.k-mnt-v1-9 .k-mnt-browse-card[data-expanded='true']:not([data-dragging='true']):not([data-selected='true']),
+.k-mnt-v1-9 .k-mnt-browse-card[data-expanded='true']:not([data-dragging='true']):not([data-selected='true']):hover:not(:disabled) {
+  border-color: var(--k-border-strong);
+  box-shadow: var(--k-elevation-control);
+}
+
+/* The blade of an open node is parked 18px back, fully behind the face, at
+   opacity 1 and not a target, its chevron reversed to point left: the way
+   back. 2a-B8, the collapse affordance: under the pointer, or with keyboard
+   focus within the card, the card-hover rule above slides it out to the same
+   18px lip, chevron still pointing left, while the card keeps its expanded
+   look. 2a-B10 and 2a-B11: the click retracts the branch, data-expanded
+   goes, and the node lands on its hovered look for as long as the pointer
+   stays; only its leaving returns the node to rest. */
+.k-mnt-browse-card[data-expanded='true']:not(:hover):not(:has(:focus-visible)):not([data-menu-target='true']) .k-mnt-browse-blade,
+.k-mnt-browse-card[data-levels-open='true']:not(:hover):not(:has(:focus-visible)):not([data-menu-target='true']) .k-mnt-browse-blade {
+  opacity: 1;
+  pointer-events: none;
+  transform: translateX(-18px);
+}
+
+.k-mnt-browse-card[data-expanded='true'] .k-mnt-browse-blade__disclosure .k-icon {
+  transform: rotate(180deg);
+}
+
+/* R125: a card whose levels are open wears exactly the expanded branch's
+   look, parked by the rule above, and its chevron turns the same way. The
+   card-hover rule slides it back out, which is the way back: unlike a branch,
+   a cascade is closed from its own blade or from the box's port. */
+.k-mnt-browse-card[data-levels-open='true'] .k-mnt-browse-blade__disclosure .k-icon {
+  transform: rotate(180deg);
+}
+
+/* 2a-B2 and 2a-B8, the output port. browse-stage.css draws it on
+   data-port-out; here it is scaled to 0 while the branch is closed and
+   emerges over the gesture speed when the branch opens. Under the pointer or
+   keyboard focus an open node offers the way back instead, and the port
+   scales down again while the blade is out. */
+.k-mnt-browse-card[data-port-out='true']::after {
+  transition: opacity var(--k-speed-gesture) var(--k-ease-out-cubic),
+    transform var(--k-speed-gesture) var(--k-ease-out-cubic);
+}
+
+.k-mnt-browse-card[data-port-out='true']:not([data-expanded='true']):not([data-levels-open='true'])::after,
+.k-mnt-browse-card[data-port-out='true'][data-expanded='true']:hover::after,
+.k-mnt-browse-card[data-port-out='true'][data-levels-open='true']:hover::after,
+.k-mnt-browse-card[data-port-out='true'][data-expanded='true']:has(:focus-visible)::after,
+.k-mnt-browse-card[data-port-out='true'][data-levels-open='true']:has(:focus-visible)::after {
+  opacity: 0;
+  transform: translateY(-50%) scale(0);
+}
+
+/* One gate for the whole capability (2a-B12): the blade's reveal, park and
+   hover ground, its chevron's turn, the port's scale and the expanded look
+   run at 0.01ms, which resolves them on the next frame and still lands the
+   same end states. Branches themselves have no motion to gate: they appear
+   and leave on the same frame. The block is last in the sheet, so it
+   outranks the rules above at equal specificity. */
+@media (prefers-reduced-motion: reduce) {
+  .k-mnt-browse-blade,
+  .k-mnt-browse-blade__disclosure .k-icon,
+  .k-mnt-browse-card[data-port-out='true']::after,
+  .k-mnt-v1-9 .k-mnt-browse-card[data-expanded='true']:not([data-dragging='true']) {
+    animation-delay: 0.01ms;
+    animation-duration: 0.01ms;
+    transition-duration: 0.01ms;
+  }
+}

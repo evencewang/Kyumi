@@ -1,0 +1,535 @@
+  <div class="lab-body" id="lab-body">
+    <div class="lab-column">
+      <!-- Card UX2: the tool row R1 (36). Left: Section, Explode, Snap (split buttons: the main half runs the tool as its key
+           does, the tail opens its menu), then Selection Mode as one button that opens the modes (card UX3 took View out).
+           Then More, which holds what does not fit (labels drop first, one at a time from the right, then items move into
+           More from the right; Section never leaves). Right, icons only: Undo, Redo, a separator, then Display and
+           Properties, which open their menus, and UX1's gear (card UX3 moved See-through into the view pill).
+           row.js fills every [data-glyph] and [data-keys]; tooltip.js reads every [data-tip]. -->
+      <div class="tool-row" id="tool-row">
+        <nav class="tool-row-tools" id="tool-row-tools" aria-label="CAD tools">
+          <span class="x-split" data-tool="section"><button class="btn btn-secondary is-frame tool-button split-main" id="tool-section" type="button" aria-pressed="false" aria-label="Section" data-tip="Section" data-tip-keys="S" data-tip-pos="below"><span class="split-glyph" data-glyph="section20"></span><span class="split-label">Section</span></button><button class="btn btn-secondary is-frame split-clear" id="disable-cuts" type="button" aria-label="Turn cuts off" data-tip="Turn cuts off" data-tip-pos="below" hidden><span data-glyph="close12"></span></button><button class="btn btn-secondary is-frame split-tail" id="tool-section-settings" type="button" aria-label="Section settings" aria-expanded="false" aria-controls="section-settings" data-tip="Section settings" data-tip-pos="below"><span class="disclosure is-down" data-glyph="chev12"></span></button></span>
+          <span class="x-split" data-tool="explode"><button class="btn btn-secondary is-frame tool-button split-main" id="tool-explode" type="button" aria-pressed="false" aria-label="Explode" data-tip="Explode" data-tip-keys="Shift+E" data-tip-pos="below"><span class="split-glyph" data-glyph="explode20"></span><span class="split-label">Explode</span></button><button class="btn btn-secondary is-frame split-tail" id="tool-explode-settings" type="button" aria-label="Explode settings" aria-expanded="false" aria-controls="explode-settings" data-tip="Explode settings" data-tip-pos="below"><span class="disclosure is-down" data-glyph="chev12"></span></button></span>
+          <!-- Card AN1: the Annotate split between Explode and Snap (round 1): the main half arms Annotate (pressed while armed;
+               pressing it again disarms), the tail opens the Annotate dropdown. Hidden on phones (11A). -->
+          <span class="x-split" data-tool="annotate"><button class="btn btn-secondary is-frame tool-button split-main" id="tool-annotate" type="button" aria-pressed="false" aria-label="Annotate" aria-keyshortcuts="A" data-tip="Annotate" data-tip-keys="A" data-tip-pos="below"><span class="split-glyph" data-glyph="pen20"></span><span class="split-label">Annotate</span></button><button class="btn btn-secondary is-frame split-tail" id="tool-annotate-settings" type="button" aria-label="Annotate settings" aria-expanded="false" aria-controls="annotate-settings" data-tip="Annotate settings" data-tip-pos="below"><span class="disclosure is-down" data-glyph="chev12"></span></button></span>
+          <!-- GT1a: the GD&T split after Annotate (G1): the main half shows the current type (GD&T by default) and arms its placing
+               (pressing it again disarms); the tail opens the GD&T dropdown. Hidden on phones. -->
+          <span class="x-split" data-tool="gdt"><button class="btn btn-secondary is-frame tool-button split-main" id="tool-gdt" type="button" aria-pressed="false" aria-label="GD&amp;T" aria-keyshortcuts="G" data-tip="GD&amp;T" data-tip-keys="G" data-tip-pos="below"><span class="split-glyph" data-glyph="typeGdt20" id="tool-gdt-glyph"></span><span class="split-label">GD&amp;T</span></button><button class="btn btn-secondary is-frame split-tail" id="tool-gdt-settings" type="button" aria-label="GD&amp;T settings" aria-expanded="false" aria-controls="gdt-settings" data-tip="GD&amp;T settings" data-tip-pos="below"><span class="disclosure is-down" data-glyph="chev12"></span></button></span>
+          <span class="x-split" data-tool="snap"><button class="btn btn-secondary is-frame tool-button split-main" id="tool-snap" type="button" aria-pressed="true" aria-label="Snap" data-tip="Snap" data-tip-keys="Shift+S" data-tip-pos="below"><span class="split-glyph" data-glyph="snap20"></span><span class="split-label">Snap</span></button><button class="btn btn-secondary is-frame split-tail" id="tool-snap-settings" type="button" aria-label="Snap settings" aria-haspopup="menu" aria-expanded="false" aria-controls="snap-settings" data-tip="Snap settings" data-tip-pos="below"><span class="disclosure is-down" data-glyph="chev12"></span></button></span>
+          <button class="btn btn-secondary is-frame row-mode" id="selection-mode-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="selection-settings" aria-label="Selection Mode" data-tip="Selection Mode" data-tip-pos="below"><span class="split-glyph" data-glyph="auto20" id="selection-mode-glyph"></span><span class="row-mode-word split-label" id="selection-mode-word">Auto</span><span class="disclosure is-down" data-glyph="chev12"></span></button>
+        </nav>
+        <button class="btn btn-secondary is-frame row-more" id="tool-row-more" type="button" aria-label="More tools" aria-haspopup="menu" aria-expanded="false" aria-controls="row-more-menu" data-tip="More tools" data-tip-pos="below" hidden><span data-glyph="more20"></span><span class="count" id="tool-row-more-count">0</span></button>
+        <span class="row-spacer"></span>
+        <button class="btn btn-secondary icon-btn is-frame row-icon" id="undo" type="button" aria-label="Undo" data-tip="Undo" data-tip-keys="Cmd+Z" data-tip-pos="below" disabled><span data-glyph="undo20"></span></button>
+        <button class="btn btn-secondary icon-btn is-frame row-icon" id="redo" type="button" aria-label="Redo" data-tip="Redo" data-tip-keys="Cmd+Shift+Z" data-tip-pos="below" disabled><span data-glyph="redo20"></span></button>
+        <span class="x-sep" aria-hidden="true"></span>
+        <!-- GT1a (N4B): the Annotations list icon; it opens the pinnable Annotations window (key Shift+G). -->
+        <button class="btn btn-secondary icon-btn is-frame row-icon" id="tool-annots" type="button" aria-label="Annotations" aria-haspopup="true" aria-expanded="false" aria-controls="annotations-panel" data-tip="Annotations" data-tip-keys="Shift+G" data-tip-pos="below"><span data-glyph="list20"></span></button>
+        <button class="btn btn-secondary icon-btn is-frame row-icon" id="tool-display" type="button" aria-label="Display" aria-haspopup="true" aria-expanded="false" aria-controls="appearance-settings" aria-keyshortcuts="D" data-tip="Display" data-tip-keys="D" data-tip-pos="below"><span data-glyph="display20"></span></button>
+        <button class="btn btn-secondary icon-btn is-frame row-icon" id="tool-properties" type="button" aria-label="Properties" aria-haspopup="true" aria-expanded="false" aria-controls="properties-settings" data-tip="Properties" data-tip-keys="P" data-tip-pos="below"><span data-glyph="properties20"></span></button>
+        <!-- Card UX1: the Settings gear; card UX2 puts it last in the right group. -->
+        <button class="btn btn-secondary icon-btn is-frame row-icon" id="tool-settings" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="settings-panel" aria-label="Settings" data-tip="Settings" data-tip-pos="below"><span data-glyph="settings20"></span></button>
+        <!-- The Selection Mode choice the lab reads and writes; the button above and the modes menus drive it. -->
+        <select class="select sr-only" id="selection-filter" aria-label="Selection Mode" tabindex="-1" data-lab-shortcuts><option value="auto">Auto (V)</option><option value="component">Component (Shift+C)</option><option value="face">Face (X)</option><option value="edge">Edge (E)</option><option value="vertex">Vertex (Shift+V)</option></select>
+        <strong id="selection-mode-label" class="sr-only" role="status" hidden></strong>
+        <span class="sr-only" id="active-features" role="status"></span>
+      </div>
+
+      <main class="lab-stage" aria-label="CAD viewport" tabindex="0">
+        <div id="viewer" aria-busy="true"></div>
+
+        <!-- Marks on the model (scene layer 1): selection dots, point marks, pins, section labels, bounds and centroid. -->
+        <svg id="selection-marks" class="selection-marks" hidden aria-hidden="true"></svg>
+        <!-- Card UI1 item B2: the hovered vertex's orange dot (vertex-mark.js). -->
+        <svg id="vertex-hover-mark" class="selection-marks vertex-hover-mark" hidden aria-hidden="true"></svg>
+        <div id="measure-point-marks" class="measure-point-marks" hidden><svg aria-hidden="true"></svg></div>
+        <!-- Card 2.55: the ring on a live single point or vertex pick, which draws no tag (mark-shapes.js PICK_RING). -->
+        <svg id="measure-pick-ring" class="measure-pick-ring" hidden aria-hidden="true"><g class="mark-ring"><path class="mark-ring-halo"></path><path class="mark-ring-ink"></path></g></svg>
+        <!-- Card MX1: the Measure cursor (a point and crosshair, the A or B badge) and the trace line; mouse and pen only. MX3b: the
+             trace line's halo first, so it draws under the line; data-colour is the chosen colour. -->
+        <div id="measure-cursor" class="measure-cursor" hidden aria-hidden="true"><svg><line class="measure-trace-halo"></line><line class="measure-trace"></line><g class="measure-cursor-point"><path class="measure-cursor-halo" d="M-6 0H-2.5M2.5 0H6M0 -6V-2.5M0 2.5V6"></path><circle class="measure-cursor-halo" r="1.75"></circle><path class="measure-cursor-ink" d="M-6 0H-2.5M2.5 0H6M0 -6V-2.5M0 2.5V6"></path><circle class="measure-cursor-dot" r="1.75"></circle></g></svg><span class="measure-cursor-badge" hidden></span></div>
+        <!-- GT1a: the GD&T boxes and their leaders, on the marks' tier under the pin heads and Measure tags. -->
+        <div id="annotation-overlay" class="annotation-overlay" aria-label="GD&amp;T and callouts"></div>
+        <div id="pin-overlay" class="pin-overlay" aria-label="Pins"></div>
+        <div class="section-helper-overlay" aria-hidden="true">
+          <span class="section-helper-label" data-section-helper-label="X" hidden>X</span>
+          <span class="section-helper-label" data-section-helper-label="Y" hidden>Y</span>
+          <span class="section-helper-label" data-section-helper-label="Z" hidden>Z</span>
+        </div>
+        <div id="properties-overlay" aria-hidden="true" hidden><svg aria-hidden="true"></svg></div>
+
+        <!-- Tags and marks above them (layer 2): the measure lines and tags, then the hover chip, the snap mark, the
+             section drag handle, the refusal note beside a tag and the hidden-tags line, in their earlier paint order. -->
+        <div id="dimension-overlay" class="dimension-overlay" hidden aria-live="polite">
+          <svg class="dimension-lines" aria-hidden="true">
+            <line class="dimension-span"></line>
+            <line class="mark-leader dimension-leader"></line>
+            <circle class="mark-end-dot dimension-end-a" r="3"></circle><circle class="mark-end-dot dimension-end-b" r="3"></circle>
+            <g class="mark-tag-end dimension-tag-end"><path class="mark-end-halo"></path><path class="mark-end-ink"></path></g>
+            <circle class="mark-end-dot dimension-anchor" r="3"></circle>
+          </svg>
+          <div class="measure-legs" hidden><svg aria-hidden="true"></svg></div>
+          <svg id="kept-dimension-lines" aria-hidden="true"></svg>
+          <div class="measure-leg-tags" hidden></div>
+          <div id="dimension-label" class="measure-tag" hidden></div>
+          <div id="kept-dimensions"></div>
+        </div>
+        <div id="candidate-preview" class="candidate-preview" hidden aria-hidden="true"></div>
+        <div id="pivot-dot" class="pivot-dot" hidden aria-hidden="true"></div>
+        <div id="snap-mark" class="snap-mark" hidden aria-hidden="true"><svg viewBox="-12.5 -12.5 25 25" width="25" height="25"><path data-halo d=""></path><path data-mark d=""></path></svg></div>
+        <button id="section-drag-handle" type="button" hidden></button>
+        <span id="dimension-overflow" class="dimension-overflow" role="status" hidden></span>
+        <div id="measure-tag-notice" class="measure-tag-notice" role="status" hidden></div>
+
+        <!-- Top-left: the tree slot (3), with the dock slot (4) under it. -->
+        <div class="stage-left" id="stage-left">
+          <div class="tree-slot" id="tree-slot">
+            <!-- Card U2: the parts tree (tree.js draws it here). Card TX1: the import notes moved to Properties' last row. -->
+            <div class="x-tree-host" id="tree-host"></div>
+          </div>
+          <div class="dock-slot" id="dock-slot"></div>
+        </div>
+
+        <!-- Dropdowns (5), card U1: every tool's settings drop under its row button, 300 wide, one at a time. The pushpin
+             in a header docks that card under the tree (#dock-slot); row.js moves it there and back. -->
+        <div class="dropdown-slot" id="dropdown-slot">
+          <section class="tool-settings panel-canvas" id="appearance-settings" aria-label="Display settings" hidden>
+            <div class="settings-head dd-head"><span class="dd-glyph" data-glyph="display"></span><strong>Display settings</strong><button class="hit is-verb dd-pin" type="button" data-dd-pin="appearance" aria-label="Pin Display settings" aria-pressed="false" data-tip="Pin to the side" data-tip-pos="below"><span data-glyph="pushOpen"></span></button><button class="hit is-verb inspector-close dd-close" type="button" data-dd-close="appearance" aria-label="Close Display" data-tip="Close Display" data-tip-pos="below"><span data-glyph="close12"></span></button></div>
+            <span class="dd-label">Mode</span>
+            <div class="segmented dd-seg" role="group" aria-label="Display mode">
+              <button class="tab is-sm" type="button" data-display-choice="shaded" aria-pressed="false">Shaded</button>
+              <button class="tab is-sm" type="button" data-display-choice="shaded-with-edges" aria-pressed="true">With edges</button>
+              <button class="tab is-sm" type="button" data-display-choice="wireframe" aria-pressed="false">Wireframe</button>
+            </div>
+            <select class="select sr-only" id="display-mode" tabindex="-1" aria-hidden="true"><option value="shaded-with-edges">Shaded with edges</option><option value="shaded">Shaded</option><option value="wireframe">Wireframe</option></select>
+            <label class="menu-check"><input id="show-axes" type="checkbox"> Show axes</label>
+            <!-- Card UX4, M1 with E1 and Pick B: Original | Custom with colour dots; Custom shows its panel (a dot, the hex
+                 field and Pick); Pick opens the lab's own picker (a shade square over a hue bar). The two hidden inputs
+                 hold the state the inspection snapshot reads (uniform on, its colour); no browser picker ever opens. -->
+            <span class="dd-label" id="model-colour-label">Model colour</span>
+            <div class="segmented dd-seg x-colour-seg" role="group" aria-labelledby="model-colour-label">
+              <button class="tab is-sm" type="button" data-swatch="original" aria-pressed="true"><span class="x-segdot"><span class="x-chipsw x-chipsw-original" aria-hidden="true"></span>Original</span></button>
+              <button class="tab is-sm" type="button" data-swatch="custom" aria-pressed="false"><span class="x-segdot"><span class="x-chipsw x-chipsw-custom" id="custom-colour-chip" aria-hidden="true"></span>Custom</span></button>
+            </div>
+            <div class="x-cust" id="custom-colour-panel" hidden>
+              <div class="x-cust-line">
+                <span class="x-chipsw x-cust-dot" id="custom-colour-dot" aria-hidden="true"></span>
+                <input class="x-hex" id="custom-colour-hex" type="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Hex colour" value="#8B9199">
+                <button class="btn btn-ghost is-frame x-pickbtn" type="button" id="custom-colour-pick" aria-pressed="false" aria-controls="custom-colour-picker">Pick</button>
+              </div>
+              <div class="x-picker" id="custom-colour-picker" hidden>
+                <div class="x-sv" id="custom-colour-sv" role="slider" tabindex="0" aria-label="Shade: saturation and brightness" aria-valuemin="0" aria-valuemax="100"><span class="x-dot" aria-hidden="true"></span></div>
+                <div class="x-hue" id="custom-colour-hue" role="slider" tabindex="0" aria-label="Hue" aria-valuemin="0" aria-valuemax="360"><i aria-hidden="true"></i></div>
+              </div>
+            </div>
+            <input class="sr-only" id="uniform-colour" type="checkbox" tabindex="-1" aria-hidden="true">
+            <input id="uniform-colour-value" type="hidden" value="#8b9199">
+            <!-- Card TR1 (28 Sep, DECISIONS "Tree background switch"): the parts tree's look, Transparent (default) | Background
+                 (TX1 item 9's card); it covers the file header box too (tree-ground.js). -->
+            <div class="x-dd-row" id="tree-ground-row"><span class="x-dd-row-label" id="tree-ground-label">Tree</span>
+              <div class="segmented dd-seg" role="group" aria-labelledby="tree-ground-label">
+                <button class="tab is-sm s-active" type="button" data-tree-ground-choice="transparent" aria-pressed="true">Transparent</button>
+                <button class="tab is-sm" type="button" data-tree-ground-choice="background" aria-pressed="false">Background</button>
+              </div>
+            </div>
+            <!-- Card AN1 (V1, GT1 G6 DA): the Annotations heading and its Drawings row, With pin | All | None. GT1 adds its rows. -->
+            <div class="x-dd-heading" id="annotations-heading">Annotations</div>
+            <div class="x-dd-row" id="drawings-row"><span class="x-dd-row-label" id="drawings-label">Drawings</span>
+              <div class="segmented dd-seg" role="group" aria-labelledby="drawings-label">
+                <button class="tab is-sm" type="button" data-drawings-choice="with-pin" aria-pressed="true">With pin</button>
+                <button class="tab is-sm" type="button" data-drawings-choice="all" aria-pressed="false">All</button>
+                <button class="tab is-sm" type="button" data-drawings-choice="none" aria-pressed="false">None</button>
+              </div>
+            </div>
+            <!-- GT1a (G6 DA): GD&T (frames and datums) and Callouts (text; GT1b adds surface finish and weld), Show | Hide. -->
+            <div class="x-dd-row" id="gdt-row"><span class="x-dd-row-label" id="gdt-row-label">GD&amp;T</span>
+              <div class="segmented dd-seg" role="group" aria-labelledby="gdt-row-label">
+                <button class="tab is-sm" type="button" data-gdt-choice="show" aria-pressed="true">Show</button>
+                <button class="tab is-sm" type="button" data-gdt-choice="hide" aria-pressed="false">Hide</button>
+              </div>
+            </div>
+            <div class="x-dd-row" id="callouts-row"><span class="x-dd-row-label" id="callouts-row-label">Callouts</span>
+              <div class="segmented dd-seg" role="group" aria-labelledby="callouts-row-label">
+                <button class="tab is-sm" type="button" data-callouts-choice="show" aria-pressed="true">Show</button>
+                <button class="tab is-sm" type="button" data-callouts-choice="hide" aria-pressed="false">Hide</button>
+              </div>
+            </div>
+            <!-- Card TX1 item 15 (27 Sep, row 66): every menu has its foot again, Display included (reverses UX4 D1). Card 2.67
+                 (R5-3): a foot names its action; row.js reads the key from the shortcut table (D since 2.54, never A again). -->
+            <p class="dd-foot">Display <span data-keys-action="appearance"></span></p>
+          </section>
+          <!-- Card AN1 (D1 with W1 and C1, the Eraser row, H2's Arrow style row): the Annotate dropdown, 272 px, under the
+               split's left edge. annotate-bar.js draws its body. -->
+          <section class="tool-settings panel-canvas x-annotate-dd" id="annotate-settings" aria-label="Annotate" hidden>
+            <div class="settings-head dd-head"><span class="dd-glyph" data-glyph="pen"></span><strong>Annotate</strong><button class="hit is-verb inspector-close dd-close" type="button" data-dd-close="annotate" aria-label="Close Annotate" data-tip="Close Annotate" data-tip-pos="below"><span data-glyph="close12"></span></button></div>
+            <div class="x-annotate-body" id="annotate-settings-body"></div>
+          </section>
+          <!-- GT1a (G1): the GD&T dropdown, 256 px under the split's left edge: the head, Type, Standard (hidden with Weld), Show
+               list. gdt-controller.js and main.js draw its body. -->
+          <section class="tool-settings panel-canvas x-gdt-dd" id="gdt-settings" aria-label="GD&amp;T settings" hidden>
+            <div class="settings-head dd-head"><span class="dd-glyph" id="gdt-settings-glyph" data-glyph="typeGdt"></span><strong id="gdt-settings-name">GD&amp;T</strong><button class="hit is-verb inspector-close dd-close" type="button" data-dd-close="gdt" aria-label="Close GD&amp;T settings" data-tip="Close" data-tip-pos="below"><span data-glyph="close12"></span></button></div>
+            <div class="x-gdt-body" id="gdt-settings-body"></div>
+          </section>
+          <!-- GT1a (G6): the Annotations window, 320 px, right-aligned under the list icon, with the pushpin dock; its list
+               scrolls inside. -->
+          <section class="tool-settings panel-canvas x-annots" id="annotations-panel" aria-label="Annotations" hidden>
+            <div class="settings-head dd-head"><strong>Annotations</strong><button class="hit is-verb dd-pin" type="button" data-dd-pin="annots" aria-label="Pin Annotations" aria-pressed="false" data-tip="Pin to the side" data-tip-pos="below"><span data-glyph="pushOpen"></span></button><button class="hit is-verb inspector-close dd-close" type="button" data-dd-close="annots" aria-label="Close Annotations" data-tip="Close Annotations" data-tip-pos="below"><span data-glyph="close12"></span></button></div>
+            <div class="gt-lsc" id="annotations-list"></div>
+          </section>
+          <section class="tool-settings panel-canvas" id="properties-settings" aria-label="Properties settings" hidden>
+            <div class="settings-head dd-head"><span class="dd-glyph" data-glyph="properties"></span><strong>Properties settings</strong><button class="hit is-verb dd-pin" type="button" data-dd-pin="properties" aria-label="Pin Properties settings" aria-pressed="false" data-tip="Pin to the side" data-tip-pos="below"><span data-glyph="pushOpen"></span></button><button class="hit is-verb inspector-close dd-close" type="button" data-dd-close="properties" aria-label="Close Properties" data-tip="Close Properties" data-tip-pos="below"><span data-glyph="close12"></span></button></div>
+            <p id="properties-status" role="status">Open a model to see its properties.</p>
+            <p id="properties-scope">Scope: whole model</p>
+            <p id="properties-count">Parts: unavailable, sum without union</p>
+            <label class="dd-field">Density <span class="x-input-unit property-density-field"><input class="input" id="properties-density" type="number" min="0" step="any" placeholder="Optional"><span class="x-unit">kg/m³</span></span></label>
+            <label class="menu-check"><input id="properties-show-bounds" type="checkbox"> Show bounds</label>
+            <label class="menu-check"><input id="properties-show-centroid" type="checkbox"> Show centroid</label>
+            <div id="properties-results" aria-live="polite"></div>
+            <details id="properties-details"><summary>Result Details</summary><div id="properties-details-content"></div></details>
+            <!-- Card TX1 (27 Sep ruling 4): the file's import notes, folded, grey, the last row; only when the file has notes. -->
+            <details id="import-notes" class="import-notes" hidden><summary>Import notes (<span id="import-notes-count">0</span>)</summary><ul></ul></details>
+            <p class="dd-foot">Properties <span data-keys-action="properties"></span></p>
+          </section>
+          <section class="tool-settings panel-canvas" id="measure-settings" aria-label="Measure settings" hidden>
+            <div class="settings-head dd-head"><span class="dd-glyph" data-glyph="measure"></span><strong>Measure</strong><button class="hit is-verb dd-pin" type="button" data-dd-pin="measure" aria-label="Pin Measure settings" aria-pressed="false" data-tip="Pin to the side" data-tip-pos="below"><span data-glyph="pushOpen"></span></button><button class="hit is-verb inspector-close dd-close" type="button" data-dd-close="measure" aria-label="Close Measure settings" data-tip="Close Measure settings" data-tip-pos="below"><span data-glyph="close12"></span></button></div>
+            <!-- Card TX1 (8B): Picks, Coordinates, then the folded Details (reference geometry, the source and result lines)
+                 and History; the A and B chips live on the Measure card. Item 15 (27 Sep): the first-use line, Point to point's
+                 mode line and the foot come back. Card MX3a item 6 (N2, 16A): Mode leaves Details for a one-line row under the
+                 first-use line, and Coordinates becomes the same row; each opens the lab's own menu under its button. Their
+                 selects stay sr-only for the harness (the port drops them). -->
+            <p id="measure-intro">Pick a vertex, edge or face.</p>
+            <div class="measure-line" id="measure-mode-row"><span class="measure-line-label" id="measure-mode-label">Mode</span><span class="measure-line-control"><button class="btn btn-secondary is-frame measure-line-button" id="measure-mode-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="measure-mode-menu" aria-labelledby="measure-mode-label measure-mode-button">Inspect A/B</button><div class="panel menu x-mode-menu x-choice-menu measure-line-menu" id="measure-mode-menu" role="menu" aria-labelledby="measure-mode-label" hidden></div><select class="select sr-only" id="measure-mode" aria-hidden="true" tabindex="-1"><option value="inspect">Inspect A/B</option><option value="aggregate_length">Total edge length</option><option value="aggregate_area">Total face area</option></select></span></div>
+            <span class="dd-label">Picks</span>
+            <div class="measure-switches" role="group" aria-label="Measure picks and legs">
+              <div class="dd-switch"><label class="menu-check"><input class="x-switch" id="measure-point-to-point" type="checkbox"> Point to point</label><span class="row-sub">Picks points, not whole edges or faces.</span></div>
+              <p class="measure-switch-reason" id="measure-point-to-point-reason" hidden>This service cannot measure from points.</p>
+              <div class="dd-switch"><label class="menu-check"><input class="x-switch" id="measure-legs" type="checkbox"> X, Y, Z legs</label></div>
+              <div class="dd-switch"><label class="menu-check"><input class="x-switch" id="measure-running-distance" type="checkbox"> Running distance</label></div>
+              <div class="dd-switch"><label class="menu-check"><input class="x-switch" id="measure-trace-line" type="checkbox"> Trace line</label></div>
+              <!-- MX3b: Line colour row -->
+              <div class="measure-line measure-trace-colour" id="measure-trace-colour" hidden><span class="measure-trace-colour-label" id="measure-trace-colour-label">Line colour</span><span class="measure-swatches" role="radiogroup" aria-labelledby="measure-trace-colour-label"><button class="measure-swatch" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="Ink" data-trace-colour="ink" data-tip="Ink" data-tip-pos="below"></button><button class="measure-swatch" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="Teal" data-trace-colour="teal" data-tip="Teal" data-tip-pos="below"></button><span class="measure-swatch-sep" aria-hidden="true"></span><button class="measure-swatch" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="Orange" data-trace-colour="orange" data-tip="Orange" data-tip-pos="below"></button><button class="measure-swatch" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="Magenta" data-trace-colour="magenta" data-tip="Magenta" data-tip-pos="below"></button><button class="measure-swatch" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="Yellow" data-trace-colour="yellow" data-tip="Yellow" data-tip-pos="below"></button></span></div>
+            </div>
+            <!-- MX3b: Tag shows row -->
+            <div class="measure-line measure-tag-shows" role="group" aria-labelledby="measure-tag-shows-label"><span class="measure-line-label measure-tag-shows-label" id="measure-tag-shows-label">Tag shows</span><span class="measure-tag-chips"><button class="measure-tag-chip" id="measure-tag-pick-names" type="button" aria-pressed="false" data-tip="Pick names" data-tip-pos="below">Pick names</button><button class="measure-tag-chip" id="measure-tag-part-names" type="button" aria-pressed="false" data-tip="Part names" data-tip-pos="below">Part names</button></span></div>
+            <div class="measure-line" id="measure-coordinates-row"><span class="measure-line-label" id="measure-coordinates-label">Coordinates</span><span class="measure-line-control"><button class="btn btn-secondary is-frame measure-line-button" id="measure-coordinates-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="measure-coordinates-menu" aria-labelledby="measure-coordinates-label measure-coordinates-button">World</button><div class="panel menu x-mode-menu x-choice-menu measure-line-menu" id="measure-coordinates-menu" role="menu" aria-labelledby="measure-coordinates-label" hidden></div><select class="select sr-only" id="measure-coordinates" aria-hidden="true" tabindex="-1"><option value="world">World</option><option value="local">Local</option></select></span></div>
+            <div class="measure-frame">
+              <div class="measure-frame-pickers" role="group" aria-label="Local frame">
+                <div class="measure-frame-row"><span class="measure-frame-name">Origin</span><span class="measure-frame-ref" id="frame-origin-ref"></span><button class="btn btn-secondary is-frame measure-frame-pick" id="frame-origin" type="button" aria-label="Pick origin" data-tip="Pick a vertex" data-tip-pos="below">Pick</button></div>
+                <div class="measure-frame-row"><span class="measure-frame-name">Normal</span><span class="measure-frame-ref" id="frame-normal-ref"></span><button class="btn btn-secondary is-frame measure-frame-pick" id="frame-normal" type="button" aria-label="Pick normal" data-tip="Pick a planar face" data-tip-pos="below">Pick</button></div>
+                <div class="measure-frame-row"><span class="measure-frame-name">X direction</span><span class="measure-frame-ref" id="frame-xDirection-ref"></span><button class="btn btn-secondary is-frame measure-frame-pick" id="frame-xDirection" type="button" aria-label="Pick X direction" data-tip="Pick a straight edge" data-tip-pos="below">Pick</button></div>
+                <button class="btn btn-ghost is-frame measure-frame-clear" id="frame-clear" type="button" disabled>Clear frame</button>
+              </div>
+              <p id="frame-status" role="status"></p><div id="measure-local-results"></div>
+            </div>
+            <div class="menu-sep" role="separator"></div>
+            <details id="measure-details" class="measure-fold"><summary>Details</summary>
+              <div class="measure-fold-body">
+                <span class="dd-label" id="measure-reference-label" hidden>Reference geometry</span>
+                <div id="measure-reference-status"></div><div id="measure-reference-list"></div>
+                <span class="dd-label" id="measurement-details-label" hidden>Result</span>
+                <div id="measurement-details-content"></div>
+              </div>
+            </details>
+            <details id="measurement-history" class="measure-fold"><summary>History <span id="measurement-history-count">0/50</span></summary>
+              <!-- Card U3: Save result moved here from the Measure strip; the card's Keep saves and keeps in one step. -->
+              <div class="history-actions"><button class="btn btn-ghost" id="save-measurement" type="button" disabled>Save result</button><button class="btn btn-ghost" id="clear-measurement-history" type="button">Clear history</button></div>
+              <div id="measurement-history-list"></div>
+              <div id="measurement-history-preview" hidden></div>
+            </details>
+            <p class="dd-foot">Measure <span data-keys-action="measure"></span></p>
+          </section>
+          <section class="tool-settings panel-canvas" id="explode-settings" aria-label="Explode settings" hidden>
+            <div class="settings-head dd-head"><span class="dd-glyph" data-glyph="explode"></span><strong>Explode settings</strong><button class="hit is-verb dd-pin" type="button" data-dd-pin="explode" aria-label="Pin Explode settings" aria-pressed="false" data-tip="Pin to the side" data-tip-pos="below"><span data-glyph="pushOpen"></span></button><button class="hit is-verb inspector-close dd-close" type="button" data-dd-close="explode" aria-label="Close Explode" data-tip="Close Explode" data-tip-pos="below"><span data-glyph="close12"></span></button></div>
+            <label class="x-slider">Amount <input id="explode-range" type="range" min="0" max="100" value="0"> <output id="explode-value">0%</output></label>
+            <p class="row-sub dd-reason" id="explode-reason"></p>
+            <p>Automatic spread, not the assembly order.</p>
+            <div class="dd-foot-row"><button class="btn btn-secondary is-frame" id="explode-reset" type="button">Reset</button><p class="dd-foot">Explode <span data-keys-action="explode"></span></p></div>
+          </section>
+          <section class="tool-settings panel-canvas" id="section-settings" aria-label="Section settings" hidden>
+            <div class="settings-head dd-head"><span class="dd-glyph" data-glyph="section"></span><strong>Section<span class="section-title-tail"> settings</span></strong><button class="hit is-verb dd-pin" type="button" data-dd-pin="section" aria-label="Pin Section settings" aria-pressed="false" data-tip="Pin to the side" data-tip-pos="below"><span data-glyph="pushOpen"></span></button><button class="hit is-verb inspector-close dd-close" type="button" data-dd-close="section" aria-label="Close Section" data-tip="Close Section" data-tip-pos="below"><span data-glyph="close12"></span></button></div>
+            <div class="section-mode segmented dd-seg" role="group" aria-label="Section source">
+              <button class="tab is-sm s-active" data-section-source="xyz" type="button" aria-pressed="true">XYZ planes</button>
+              <button class="tab is-sm" data-section-source="face" type="button" aria-pressed="false">From face</button>
+            </div>
+            <div id="section-face-controls" hidden>
+              <p id="section-face-status" role="status"></p>
+              <div class="view-command-row"><button class="btn btn-secondary is-frame" id="section-from-selected" type="button">From selected face</button><button class="btn btn-secondary is-frame" id="section-pick-face" type="button">Pick face</button></div>
+              <label class="dd-field">Offset <span class="x-input-unit"><input class="input" id="section-face-offset" type="number" step="any" value="0"><span class="x-unit" id="section-face-unit">mm</span></span></label>
+              <label class="menu-check"><input id="section-face-flip" type="checkbox"> Flip kept side</label>
+            </div>
+            <div id="section-xyz-controls">
+              <div class="section-planes">
+              <div class="section-plane" data-section-row="X">
+                <div class="section-plane-row">
+                  <input data-section-enabled type="checkbox" aria-label="Cut with the X plane">
+                  <button class="section-dot" data-section-dot type="button" aria-expanded="false" aria-label="X plane colour"></button>
+                  <button class="section-plane-name" data-section-active type="button" aria-pressed="false">X plane</button>
+                  <span class="x-input-unit"><input class="input" data-section-number type="number" step="any" aria-label="X plane position"><span class="x-unit" data-section-unit>mm</span></span>
+                </div>
+                <div class="x-swatches section-swatches" data-section-swatches role="group" aria-label="X plane colour" hidden><button class="x-swatch" type="button" data-section-swatch="blue" aria-pressed="false"><span class="x-swatch-disc"></span><span class="x-swatch-name">Blue</span></button><button class="x-swatch" type="button" data-section-swatch="green" aria-pressed="false"><span class="x-swatch-disc"></span><span class="x-swatch-name">Green</span></button><button class="x-swatch" type="button" data-section-swatch="red" aria-pressed="false"><span class="x-swatch-disc"></span><span class="x-swatch-name">Red</span></button><button class="x-swatch" type="button" data-section-swatch="amber" aria-pressed="false"><span class="x-swatch-disc"></span><span class="x-swatch-name">Amber</span></button><button class="x-swatch" type="button" data-section-swatch="purple" aria-pressed="false"><span class="x-swatch-disc"></span><span class="x-swatch-name">Purple</span></button></div>
+              </div>
+              <div class="section-plane" data-section-row="Y">
+                <div class="section-plane-row">
+                  <input data-section-enabled type="checkbox" aria-label="Cut with the Y plane">
+                  <button class="section-dot" data-section-dot type="button" aria-expanded="false" aria-label="Y plane colour"></button>
+                  <button class="section-plane-name" data-section-active type="button" aria-pressed="false">Y plane</button>
+                  <span class="x-input-unit"><input class="input" data-section-number type="number" step="any" aria-label="Y plane position"><span class="x-unit" data-section-unit>mm</span></span>
+                </div>
+                <div class="x-swatches section-swatches" data-section-swatches role="group" aria-label="Y plane colour" hidden><button class="x-swatch" type="button" data-section-swatch="blue" aria-pressed="false"><span class="x-swatch-disc"></span><span class="x-swatch-name">Blue</span></button><button class="x-swatch" type="button" data-section-swatch="green" aria-pressed="false"><span class="x-swatch-disc"></span><span class="x-swatch-name">Green</span></button><button class="x-swatch" type="button" data-section-swatch="red" aria-pressed="false"><span class="x-swatch-disc"></span><span class="x-swatch-name">Red</span></button><button class="x-swatch" type="button" data-section-swatch="amber" aria-pressed="false"><span class="x-swatch-disc"></span><span class="x-swatch-name">Amber</span></button><button class="x-swatch" type="button" data-section-swatch="purple" aria-pressed="false"><span class="x-swatch-disc"></span><span class="x-swatch-name">Purple</span></button></div>
+              </div>
+              <div class="section-plane" data-section-row="Z">
+                <div class="section-plane-row">
+                  <input data-section-enabled type="checkbox" aria-label="Cut with the Z plane">
+                  <button class="section-dot" data-section-dot type="button" aria-expanded="false" aria-label="Z plane colour"></button>
+                  <button class="section-plane-name" data-section-active type="button" aria-pressed="false">Z plane</button>
+                  <span class="x-input-unit"><input class="input" data-section-number type="number" step="any" aria-label="Z plane position"><span class="x-unit" data-section-unit>mm</span></span>
+                </div>
+                <div class="x-swatches section-swatches" data-section-swatches role="group" aria-label="Z plane colour" hidden><button class="x-swatch" type="button" data-section-swatch="blue" aria-pressed="false"><span class="x-swatch-disc"></span><span class="x-swatch-name">Blue</span></button><button class="x-swatch" type="button" data-section-swatch="green" aria-pressed="false"><span class="x-swatch-disc"></span><span class="x-swatch-name">Green</span></button><button class="x-swatch" type="button" data-section-swatch="red" aria-pressed="false"><span class="x-swatch-disc"></span><span class="x-swatch-name">Red</span></button><button class="x-swatch" type="button" data-section-swatch="amber" aria-pressed="false"><span class="x-swatch-disc"></span><span class="x-swatch-name">Amber</span></button><button class="x-swatch" type="button" data-section-swatch="purple" aria-pressed="false"><span class="x-swatch-disc"></span><span class="x-swatch-name">Purple</span></button></div>
+              </div>
+              </div>
+              <!-- Card UI1: Overlap opens the lab's own menu (select-menu.js); its select stays sr-only for the harness. -->
+              <div class="section-combine">
+                <span class="dd-label section-overlap-label" id="section-overlap-label">Overlap</span>
+                <span class="x-select-control is-field section-overlap-control"><button class="select x-select-button" id="section-overlap-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="section-overlap-menu" aria-labelledby="section-overlap-label section-overlap-button" aria-describedby="section-overlap-help" title="Independent cuts retain all chosen sides. Overlap region removes only the area shared by every enabled cut."><span class="select-value">Independent cuts</span><span class="x-select-chev" data-glyph="chevDown12"></span></button><div class="panel menu x-mode-menu x-choice-menu x-select-menu is-field" id="section-overlap-menu" role="menu" aria-labelledby="section-overlap-label" hidden></div><select class="select sr-only" id="section-overlap" aria-hidden="true" tabindex="-1"><option value="independent">Independent cuts</option><option value="overlap">Overlap region</option></select></span>
+                <button class="btn btn-secondary is-frame section-flip" id="section-flip" type="button" aria-pressed="false"><span data-glyph="flip"></span><span id="section-flip-label">Flip X</span></button>
+                <span class="sr-only" id="section-overlap-help">Independent cuts retain all chosen sides. Overlap region removes only the area shared by every enabled cut.</span>
+              </div>
+            </div>
+            <label class="menu-check section-show"><input id="section-show-planes" type="checkbox" checked> Show plane helpers</label>
+            <label class="section-disable" id="section-disable-row"><span class="row-glyph" data-glyph="cutsOff"></span><span class="row-label">Disable cuts</span><input class="x-switch" id="section-clear" type="checkbox" role="switch" aria-describedby="section-disable-reason"></label>
+            <span class="row-sub dd-reason section-disable-reason" id="section-disable-reason"></span>
+            <p class="section-note" id="section-note">Click a plane colour to change it.</p>
+            <p class="dd-foot section-foot">Section <span data-keys-action="section"></span></p>
+            <p id="section-hidden-count" class="section-hidden-count" role="status" hidden></p>
+          </section>
+          <!-- Card UX2: Selection Mode's menu (6A, S1): a plain menu 230 wide under the button, five modes with their keys.
+               row.js draws the rows (MODE_ROWS), here and in the pill's menu below. -->
+          <div class="panel menu x-mode-menu" id="selection-settings" role="menu" aria-label="Selection Mode" hidden>
+            <div class="menu-label" id="selection-mode-for">Selection Mode</div>
+          </div>
+          <!-- Card UX2: the Snap menu (round 4 1A, group 2 accepted, gaps 3B): 200 wide under the Snap split. row.js draws the
+               kinds from snap-menu.js. -->
+          <div class="panel menu x-snap-menu" id="snap-settings" role="menu" aria-label="Snap" hidden>
+            <div class="row x-snap-head"><span class="row-label" id="snap-switch-label">Snap</span><span class="x-snap-end"><span class="x-kb" id="snap-hold-key">Hold Alt</span><button class="switch x-snap-switch" id="snap-switch" type="button" role="menuitemcheckbox" aria-checked="true" aria-labelledby="snap-switch-label"></button></span></div>
+            <div class="menu-sep"></div>
+            <div class="row x-snap-to"><span class="menu-label">Snap to</span><button class="x-link" id="snap-all" type="button" role="menuitem">All off</button></div>
+            <div class="x-snap-kinds" id="snap-kinds" role="group" aria-label="Snap to"></div>
+          </div>
+          <!-- Card UX1: Settings (SR1), the one home for the viewer's preferences. 280 wide (--x-settings-w), right-aligned under
+               the gear, no pushpin; one row per setting, label left and control right, no help text. Card UI1: Mouse, Decimals
+               and Kept tags open the lab's own menu (select-menu.js); their selects stay sr-only for the harness. -->
+          <section class="tool-settings panel-canvas settings-panel" id="settings-panel" aria-label="Settings" hidden>
+            <div class="settings-head dd-head"><span class="dd-glyph" data-glyph="settings"></span><strong>Settings</strong><button class="hit is-verb inspector-close dd-close" type="button" data-dd-close="settings" aria-label="Close Settings"><span data-glyph="close12"></span></button></div>
+            <div class="settings-group is-first" role="heading" aria-level="3">Navigation</div>
+            <div class="settings-line"><span class="settings-label" id="setting-mouse-label">Mouse</span><span class="x-select-control is-row"><button class="select settings-select x-select-button" id="setting-mouse-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="setting-mouse-menu" aria-labelledby="setting-mouse-label setting-mouse-button"><span class="select-value">Onshape</span><span class="x-select-chev" data-glyph="chevDown12"></span></button><div class="panel menu x-mode-menu x-choice-menu x-select-menu is-row" id="setting-mouse-menu" role="menu" aria-labelledby="setting-mouse-label" hidden></div><select class="select sr-only" id="setting-mouse" aria-hidden="true" tabindex="-1"><option value="onshape">Onshape</option><option value="solidworks">SolidWorks</option><option value="fusion">Fusion</option><option value="creo">Creo</option></select></span></div>
+            <div class="settings-line"><span class="settings-label">Input</span><div class="segmented dd-seg settings-seg" role="group" aria-label="Input" data-setting="inputDevice"><button class="tab is-sm" type="button" data-value="auto" aria-pressed="false">Auto</button><button class="tab is-sm" type="button" data-value="mouse" aria-pressed="false">Mouse</button><button class="tab is-sm" type="button" data-value="trackpad" aria-pressed="false">Trackpad</button></div></div>
+            <div class="settings-line"><span class="settings-label">Zoom towards</span><div class="segmented dd-seg settings-seg" role="group" aria-label="Zoom towards" data-setting="pivotChoice"><button class="tab is-sm" type="button" data-value="cursor" aria-pressed="false">Cursor</button><button class="tab is-sm" type="button" data-value="fit-target" aria-pressed="false">Centre</button></div></div>
+            <!-- Card TX1 item 13: Orbit speed and Zoom speed, five steps each (0.5x, 0.71x, 1x, 1.41x, 2x), Slow to Fast. -->
+            <div class="settings-line"><span class="settings-label">Orbit speed</span><span class="x-speed"><span class="x-speed-end" aria-hidden="true">Slow</span><input id="setting-orbit-speed" type="range" min="0" max="4" step="1" value="2" aria-label="Orbit speed"><span class="x-speed-end" aria-hidden="true">Fast</span></span></div>
+            <div class="settings-line"><span class="settings-label">Zoom speed</span><span class="x-speed"><span class="x-speed-end" aria-hidden="true">Slow</span><input id="setting-zoom-speed" type="range" min="0" max="4" step="1" value="2" aria-label="Zoom speed"><span class="x-speed-end" aria-hidden="true">Fast</span></span></div>
+            <div class="settings-line"><span class="settings-label">Rotate style</span><div class="segmented dd-seg settings-seg" role="group" aria-label="Rotate style" data-setting="rotateStyle"><button class="tab is-sm" type="button" data-value="orbit" aria-pressed="false">Orbit</button><button class="tab is-sm" type="button" data-value="trackball" aria-pressed="false">Trackball</button></div></div>
+            <label class="settings-line"><span class="settings-label">Reverse zoom</span><input class="x-switch" id="setting-reverse-zoom" type="checkbox" role="switch"></label>
+            <label class="settings-line"><span class="settings-label">Pick see-through parts</span><input class="x-switch" id="setting-pick-see-through" type="checkbox" role="switch"></label>
+            <!-- view-cube-axes G2b (design.md 2; KYU-302, S1A): Model between Navigation and Units. Up axis (all six) and Front
+                 (the four square to Up) are the file revision's, shared by everyone on the file (commands.orientation); their
+                 choice menus are the lab's own (select-menu.js), greyed while the orientation is not known to be editable. -->
+            <div class="settings-group" role="heading" aria-level="3">Model</div>
+            <div class="settings-line" id="setting-up-axis-line"><span class="settings-label" id="setting-up-axis-label">Up axis</span><span class="x-select-control is-row"><button class="select settings-select x-select-button" id="setting-up-axis-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="setting-up-axis-menu" aria-labelledby="setting-up-axis-label setting-up-axis-button"><span class="select-value">+Z</span><span class="x-select-chev" data-glyph="chevDown12"></span></button><div class="panel menu x-mode-menu x-choice-menu x-select-menu is-row" id="setting-up-axis-menu" role="menu" aria-labelledby="setting-up-axis-label" hidden></div><select class="select sr-only" id="setting-up-axis" aria-hidden="true" tabindex="-1"><option value="+X">+X</option><option value="-X">−X</option><option value="+Y">+Y</option><option value="-Y">−Y</option><option value="+Z">+Z</option><option value="-Z">−Z</option></select></span></div>
+            <div class="settings-line" id="setting-front-line"><span class="settings-label" id="setting-front-label">Front</span><span class="x-select-control is-row"><button class="select settings-select x-select-button" id="setting-front-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="setting-front-menu" aria-labelledby="setting-front-label setting-front-button"><span class="select-value">−Y</span><span class="x-select-chev" data-glyph="chevDown12"></span></button><div class="panel menu x-mode-menu x-choice-menu x-select-menu is-row" id="setting-front-menu" role="menu" aria-labelledby="setting-front-label" hidden></div><select class="select sr-only" id="setting-front" aria-hidden="true" tabindex="-1"><option value="+X">+X</option><option value="-X">−X</option><option value="+Y">+Y</option><option value="-Y">−Y</option></select></span></div>
+            <!-- view-cube-axes checkpoint 3 fix (cells/302-settings-view-only-*): why Up axis and Front are greyed for a person who
+                 cannot edit the file (not while the orientation could not be read: that state stays greyed without it). -->
+            <p class="x-note-line" id="setting-orientation-reason" hidden>Only people who can edit this file can change Up axis and Front.</p>
+            <div class="settings-line"><span class="settings-label">Open in</span><div class="segmented dd-seg settings-seg" role="group" aria-label="Open in" data-setting="openIn"><button class="tab is-sm" type="button" data-value="ortho" aria-pressed="false">Ortho</button><button class="tab is-sm" type="button" data-value="perspective" aria-pressed="false">Persp.</button></div></div>
+            <p class="x-note-line" id="setting-model-note">For everyone on this file.</p>
+            <div class="settings-group" role="heading" aria-level="3">Units</div>
+            <div class="settings-line"><span class="settings-label">Length</span><div class="segmented dd-seg settings-seg" role="group" aria-label="Length" data-setting="units"><button class="tab is-sm" type="button" data-value="mm" aria-pressed="false">mm</button><button class="tab is-sm" type="button" data-value="cm" aria-pressed="false">cm</button><button class="tab is-sm" type="button" data-value="m" aria-pressed="false">m</button><button class="tab is-sm" type="button" data-value="in" aria-pressed="false">in</button></div></div>
+            <div class="settings-line"><span class="settings-label" id="setting-decimals-label">Decimals</span><span class="x-select-control is-row"><button class="select settings-select x-select-button" id="setting-decimals-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="setting-decimals-menu" aria-labelledby="setting-decimals-label setting-decimals-button"><span class="select-value">Auto</span><span class="x-select-chev" data-glyph="chevDown12"></span></button><div class="panel menu x-mode-menu x-choice-menu x-select-menu is-row" id="setting-decimals-menu" role="menu" aria-labelledby="setting-decimals-label" hidden></div><select class="select sr-only" id="setting-decimals" aria-hidden="true" tabindex="-1"><option value="auto">Auto</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="6">6</option></select></span></div>
+            <!-- Card TX1 item 14: how many Measure tags can be kept. -->
+            <div class="settings-group" role="heading" aria-level="3">Measure</div>
+            <div class="settings-line"><span class="settings-label" id="setting-kept-limit-label">Kept tags</span><span class="x-select-control is-row"><button class="select settings-select x-select-button" id="setting-kept-limit-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="setting-kept-limit-menu" aria-labelledby="setting-kept-limit-label setting-kept-limit-button"><span class="select-value">1</span><span class="x-select-chev" data-glyph="chevDown12"></span></button><div class="panel menu x-mode-menu x-choice-menu x-select-menu is-row" id="setting-kept-limit-menu" role="menu" aria-labelledby="setting-kept-limit-label" hidden></div><select class="select sr-only" id="setting-kept-limit" aria-hidden="true" tabindex="-1"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></span></div>
+            <div class="settings-group" role="heading" aria-level="3">Look</div>
+            <div class="settings-line"><span class="settings-label">Theme</span><div class="segmented dd-seg settings-seg" role="group" aria-label="Theme" data-setting="theme"><button class="tab is-sm" type="button" data-value="light" aria-pressed="false">Light</button><button class="tab is-sm" type="button" data-value="dark" aria-pressed="false">Dark</button><button class="tab is-sm" type="button" data-value="system" aria-pressed="false">System</button></div></div>
+            <div class="settings-group" role="heading" aria-level="3">Motion</div>
+            <label class="settings-line"><span class="settings-label">Smooth camera moves</span><input class="x-switch" id="setting-smooth-camera" type="checkbox" role="switch"></label>
+            <!-- Card 2.62 (batch-2 R3 6, R4 2A, 3A, MC 2): Keyboard, Mac | Windows, built as the Rotate style line; while the setting is
+                 'auto' the detected system's segment is pressed (main.js syncSettings). -->
+            <div class="settings-line"><span class="settings-label">Keyboard</span><div class="segmented dd-seg settings-seg" role="group" aria-label="Keyboard" data-setting="keyboard"><button class="tab is-sm" type="button" data-value="mac" aria-pressed="false">Mac</button><button class="tab is-sm" type="button" data-value="windows" aria-pressed="false">Windows</button></div></div>
+            <div class="menu-sep" role="separator"></div>
+            <button class="btn btn-ghost settings-reset" id="settings-reset" type="button">Reset to defaults</button>
+          </section>
+          <div class="panel menu row-more-menu" id="row-more-menu" role="menu" aria-label="More tools" hidden></div>
+        </div>
+
+        <!-- Bottom-centre (7): the Measure card slot over the pill slot. Card U3: the compact Measure card (it keeps the
+             strip's id, #measurement-strip) above the pill (turn 4 1J-a, 1E-a). -->
+        <div class="bottom-slot" id="bottom-slot">
+          <!-- show-cad-indexing-progress (contracts Part C, C6): the status strip slot, first in the column, so above the
+               bars, the Measure card and the pill. The host draws one strip into it (slots.statusStrip) while a model's
+               index of faces and edges is being made; the engine writes nothing here. Empty, it has no box
+               (cad-engine-additions.css), so it must hold no white space. -->
+          <div class="status-strip-slot" id="status-strip-slot"></div>
+          <!-- Card AN1: the bars slot, above the Measure card and the pill: its notice row, then one bar at a time (the
+               drawing bar; GT1 adds its bars). Hidden while empty and on phones. -->
+          <div class="bars-slot" id="bars-slot" hidden>
+            <div class="xa-notice-row" id="bars-notice" hidden></div>
+            <div class="x-bar xa-tbar" id="annotate-bar" role="toolbar" aria-label="Drawing" hidden></div>
+            <!-- GT1a: the GD&T, datum and text bars (one per frame row, row 2 above row 1). -->
+            <div class="gt-bars" id="gdt-bars" hidden></div>
+          </div>
+          <div class="measure-card-slot" id="measure-card-slot">
+            <section id="measurement-strip" class="measurement-strip measure-card panel" aria-label="Measure" hidden>
+              <div class="measure-card-head">
+                <div class="measure-card-chips" role="group" aria-label="Measurement references">
+                  <span class="ref-chip" id="measure-card-chip-a" data-slot="A" data-state="empty"><button class="ref-chip-main" id="measure-card-a" type="button" aria-pressed="false"><span class="ref-chip-tab" aria-hidden="true">A</span><span class="ref-chip-old" id="measure-card-a-old" hidden></span><span class="ref-chip-short" id="measure-card-a-short" aria-hidden="true">Pick A</span><span class="ref-chip-name" id="measure-card-a-name">Pick a vertex, edge or face</span><span class="ref-chip-entity" id="measure-card-a-entity" hidden></span><span class="ref-chip-part" id="measure-card-a-part" hidden></span></button><button class="ref-chip-clear hit is-verb" id="measure-card-clear-a" type="button" aria-label="Clear A" hidden></button></span>
+                  <span class="ref-chip" id="measure-card-chip-b" data-slot="B" data-state="empty"><button class="ref-chip-main" id="measure-card-b" type="button" aria-pressed="false" disabled><span class="ref-chip-tab" aria-hidden="true">B</span><span class="ref-chip-old" id="measure-card-b-old" hidden></span><span class="ref-chip-short" id="measure-card-b-short" aria-hidden="true">Pick B</span><span class="ref-chip-name" id="measure-card-b-name">Pick B</span><span class="ref-chip-entity" id="measure-card-b-entity" hidden></span><span class="ref-chip-part" id="measure-card-b-part" hidden></span></button><button class="ref-chip-clear hit is-verb" id="measure-card-clear-b" type="button" aria-label="Clear B" hidden></button></span>
+                </div>
+              </div>
+              <div class="measure-card-middle">
+                <div class="measurement-selection sr-only" id="measurement-selection" role="status">Select an original vertex, edge or face.</div>
+                <p class="measure-card-status" id="measure-card-status" hidden></p>
+                <!-- Card MX3a item 2: the chosen result for screen readers, and the old chooser kept sr-only for the harness (the
+                     port drops both); the tiles, or one line for a single result, show it. -->
+                <div class="measure-card-line sr-only" id="measure-card-line" role="status" hidden>
+                  <span class="measure-card-caption" id="measure-card-caption"></span>
+                  <select class="measure-card-choice" id="measure-card-choice" aria-label="Result shown" aria-hidden="true" tabindex="-1" hidden></select>
+                  <span class="measure-card-value" id="measure-card-value"></span>
+                </div>
+                <div class="measure-card-tiles" id="measure-card-tiles" role="group" aria-label="Results" hidden></div>
+                <!-- Card MX3a item 8 (T4 with L4): a Total mode's line, then its hint or its count with Remove last. -->
+                <div class="measure-card-total" id="measure-card-total" hidden>
+                  <div class="measure-card-sum"><span class="measure-card-sum-caption" id="measure-card-total-caption"></span><span class="measure-card-sum-value" id="measure-card-total-value"></span></div>
+                  <div class="measure-card-total-sub"><span id="measure-card-total-count"></span><button class="measure-card-remove-last" id="measure-card-remove-last" type="button" hidden>Remove last</button></div>
+                </div>
+                <div class="measure-card-sum is-one" id="measure-card-one" hidden><span class="measure-card-sum-caption" id="measure-card-one-caption"></span><span class="measure-card-sum-value" id="measure-card-one-value"></span></div>
+                <!-- Card MX3a item 3: the X, Y, Z row, plain text with one label ("X 27.7, Y 23.08, Z 0 mm"); the card's legs switch
+                     went (the Measure menu's X, Y, Z legs turns the row and the legs on together). -->
+                <div class="measure-card-axes" id="measure-card-axes" role="img" hidden>
+                  <div class="measurement-results" id="measurement-results"></div>
+                </div>
+              </div>
+              <div class="measure-card-actions">
+                <button class="btn btn-ghost is-frame" id="copy-measurement" type="button" disabled>Copy</button>
+                <button class="btn btn-ghost is-frame" id="measure-card-keep" type="button" aria-pressed="false" aria-keyshortcuts="K" disabled>Keep</button>
+                <!-- Card MX3a item 5 (13A, M4): Mode after Keep, opening the lab's own menu upward (measure-mode-menu.js). -->
+                <span class="measure-card-mode"><button class="btn btn-ghost is-frame" id="measure-card-mode" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="measure-card-mode-menu" aria-label="Mode: Inspect A/B">Inspect A/B</button><div class="panel menu x-mode-menu x-choice-menu measure-card-mode-menu" id="measure-card-mode-menu" role="menu" aria-label="Mode" hidden></div></span>
+                <span class="measure-card-gap"></span>
+                <button class="btn btn-ghost is-frame" id="clear-measurement" type="button">Clear</button>
+              </div>
+            </section>
+          </div>
+          <div class="pill-slot" id="pill-slot">
+            <!-- Card UX2: Select, Orbit, Pan | Measure and Place Pin, each with its chevron | Normal to | the shortcuts button. -->
+            <nav class="pill panel" id="pill" role="toolbar" aria-label="Viewer navigation">
+              <button class="btn btn-ghost icon-btn is-frame pill-nav" id="pill-select" type="button" aria-pressed="true" aria-label="Select" aria-keyshortcuts="V" aria-haspopup="menu" aria-controls="selection-pill-menu" data-tip="Select (V). Right-click for Selection Mode" data-tip-pos="above"></button>
+              <button class="btn btn-ghost icon-btn is-frame pill-nav" id="pill-orbit" type="button" aria-pressed="false" aria-label="Orbit" data-tip="Orbit" data-tip-pos="above"></button>
+              <button class="btn btn-ghost icon-btn is-frame pill-nav" id="pill-pan" type="button" aria-pressed="false" aria-label="Pan" data-tip="Pan" data-tip-pos="above"></button>
+              <span class="pill-sep approval-sep" aria-hidden="true"></span>
+              <span class="pill-split" id="pill-measure-split"><button class="btn btn-ghost is-frame pill-tool" id="pill-measure" type="button" aria-pressed="false" aria-keyshortcuts="M" data-tip="Measure" data-tip-keys="M" data-tip-pos="above"><span class="pill-label">Measure</span></button><button class="btn btn-ghost is-frame pill-chevron" id="pill-measure-menu" type="button" aria-label="Measure settings" aria-haspopup="true" aria-expanded="false" aria-controls="measure-settings" data-tip="Measure settings" data-tip-pos="above"></button></span>
+              <span class="pill-split" id="pill-place-split"><button class="btn btn-ghost is-frame pill-tool" id="pill-place" type="button" aria-pressed="false" aria-keyshortcuts="C" data-tip="Place Pin" data-tip-keys="C" data-tip-pos="above"><span class="pill-label">Place Pin</span></button><button class="btn btn-ghost is-frame pill-chevron" id="pill-place-menu" type="button" aria-label="Place Pin menu" aria-haspopup="true" aria-expanded="false" aria-disabled="true" data-tip="Place Pin menu" data-tip-pos="above"></button></span>
+              <span class="pill-sep" aria-hidden="true"></span>
+              <button class="btn btn-ghost is-frame pill-tool" id="pill-normal" type="button" aria-keyshortcuts="N" data-tip="Normal to" data-tip-keys="N" data-tip-pos="above"><span class="pill-label">Normal to</span></button>
+              <span class="pill-sep pill-keys-sep" aria-hidden="true"></span>
+              <button class="btn btn-ghost icon-btn is-frame pill-nav pill-keys" id="pill-keys" type="button" aria-label="Keyboard shortcuts" aria-keyshortcuts="?" data-tip="Keyboard shortcuts (?)" data-tip-pos="above"></button>
+            </nav>
+          </div>
+        </div>
+
+        <!-- Card UX3: the view pill V1, bottom right (view-pill.js fills it): the list (Names; the six views; Default, Normal,
+             Fit all, Fit selected, Reset, Full screen; Persp. or Ortho, See-through) grows upward out of the cluster (zoom
+             in, zoom out, View). Persistent: not on the close layer. -->
+        <div class="x-view-pill" id="view-pill" role="toolbar" aria-label="View" aria-orientation="vertical">
+          <div class="x-vlist" id="view-list"><div class="x-vlist-in" id="view-list-in"></div></div>
+          <div class="x-vzoom-group" id="view-zoom"></div>
+          <span class="x-vsep x-zsep" aria-hidden="true"></span>
+          <button class="btn btn-ghost icon-btn is-frame x-vtoggle" id="view-pill-toggle" type="button" aria-expanded="false" aria-controls="view-list" aria-label="View" data-tip="View" data-tip-pos="left"></button>
+        </div>
+        <!-- Card UX3: the phone view sheet (760 px and below since PL1), opened by View; it stays open until collapsed. -->
+        <section class="x-vsheet" id="view-sheet" aria-label="View" aria-hidden="true">
+          <div class="x-vsheet-head"><strong>View</strong><button class="btn btn-ghost icon-btn is-frame" id="view-sheet-close" type="button" aria-label="Collapse"></button></div>
+          <div class="x-vsheet-grid" id="view-sheet-grid" role="group" aria-label="View commands"></div>
+        </section>
+
+        <!-- Placing chrome and the armed border (20). Card U3: a dashed accent ring while Measure is armed, the
+             nothing while placing a pin (W7FIX2 4, DECISIONS "No placing border"; turn 4 1K-a, 1W-a x-armed-border). -->
+        <div class="armed-slot" id="armed-slot" aria-hidden="true">
+          <div class="armed-border" id="armed-border" data-armed="" hidden><span class="armed-edge is-top"></span><span class="armed-edge is-right"></span><span class="armed-edge is-bottom"></span><span class="armed-edge is-left"></span></div>
+        </div>
+
+        <!-- The notice lane, top centre (21). Card U3: #status is the polite live region with the whole line; the x-notice
+             draws it (one line, at most two actions; the placing toast). -->
+        <div class="notice-lane" id="notice-lane"><span id="status" class="sr-only" role="status" aria-live="polite">Starting local viewer…</span><div class="x-notice" id="notice" data-kind="busy" hidden><span class="x-notice-icon" aria-hidden="true" hidden></span><span class="x-notice-text" aria-hidden="true"><span class="x-notice-main"></span><span class="x-notice-second" hidden></span></span><span class="x-notice-actions" hidden></span></div><div class="x-toast-lane" id="toast-lane"></div></div>
+
+        <!-- Menus (40). No card owns it yet; the right-click menu is still fixed on body, above everything. -->
+        <div class="menu-slot" id="menu-slot">
+          <!-- Card UX2 (S3): the same five modes from the pill's Select (right-click, Ctrl+click on a Mac, or a 500 ms press),
+               above the pill. -->
+          <div class="panel menu x-mode-menu" id="selection-pill-menu" role="menu" aria-label="Selection Mode" hidden></div>
+        </div>
+
+        <!-- The nav cube, bottom-left, under the dropdowns and menus. Card U3: the lab's cube styled to the canvas (turn 4
+             1E-b; port round 7, 15A): 90 px, Top, Front and Right on its faces. Card UX3: its clicks glide like the view pill's;
+             Shift+7 and the view pill's Default give the iso view fitted to the model. view-cube-axes G3: view-cube.js draws
+             the cube here (.vc, aria-hidden, out of the tab order); the box is --x-cube-w by --x-cube-h, set on .kcv. -->
+        <div class="cube-slot" id="cube-slot">
+          <!-- Review fix 7 (C5): the cube is pointer-only and aria-hidden, so its aside is no empty landmark. -->
+          <aside id="cube" aria-hidden="true"></aside>
+        </div>
+        <!-- Card UX5 (2A): phones only, the floating Issues button above the bottom pill (frame.js shows it and fills it). -->
+        <button class="side-card-fab" id="side-card-fab" type="button" aria-controls="side-card" aria-expanded="false" aria-label="Issues, 0" hidden><span data-side-glyph="pin"></span><span class="side-card-fab-label">Issues</span><span class="side-card-fab-count" hidden></span><span class="side-card-draft-dot" aria-hidden="true" hidden></span></button>
+      </main>
+    </div>
+
+    <!-- The side card column (card U0: docked at 1280 px and wider, an overlay (30) under that). Card U4 fills it: the lab's
+         stand-in issues in one Comments panel with three faces (data-face): the list of issue tiles, the opened issue, and
+         the New issue composer while a draft is placed. The panel shows whenever the card does. -->
+    <aside class="side-card" id="side-card" aria-label="Side card">
+      <!-- Card UX5 (T2, 1C, 19A): collapsed, the card is this 40 px rail: the panel glyph opens it, then the pin with the
+           issue count and the draft dot (frame.js fills them), which opens it too. -->
+      <nav class="side-card-rail" id="side-card-rail" aria-label="Side card">
+        <button class="side-card-rail-button" id="side-card-rail-open" type="button" aria-controls="side-card" aria-expanded="true" aria-label="Open the side card" data-tip="Open the side card" data-tip-keys="I" data-tip-pos="left"><span data-side-glyph="panel"></span></button>
+        <button class="side-card-rail-button side-card-rail-pin" id="side-card-rail-pin" type="button" aria-controls="side-card" aria-expanded="true" aria-label="Issues" data-tip="Issues" data-tip-pos="left"><span data-side-glyph="pin"></span><span class="side-card-bubble" id="side-card-bubble" aria-hidden="true" hidden></span><span class="side-card-draft-dot" id="side-card-draft-dot" aria-hidden="true" hidden></span></button>
+      </nav>
+      <section class="tool-settings side-issues" id="comments-settings" aria-label="Issues" data-face="list">
+        <div class="settings-head side-card-head">
+          <button class="btn btn-ghost side-card-back" id="side-card-back" type="button" hidden><svg class="side-card-glyph" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 4.5 6.5 8l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Issues</span></button>
+          <strong class="side-card-title" id="side-card-title">Issues</strong>
+          <span class="side-card-count" id="side-card-count" hidden></span>
+          <button class="btn btn-ghost side-card-collapse" id="side-card-collapse" type="button" aria-controls="side-card" aria-expanded="true" aria-label="Collapse the side card" data-tip="Collapse the side card" data-tip-keys="I" data-tip-pos="below"><span data-side-glyph="panel"></span></button>
+        </div>
+        <p id="pin-storage-note" class="pin-storage-note" hidden>Browser storage is unavailable: pins are kept for this session only.</p>
+        <form id="pin-compose" class="pin-compose" aria-label="New issue" data-escape-cancels-draft hidden novalidate>
+          <!-- Card S1 (DECISIONS "Six open calls" 5A, canvas 3F-c): title first, then Kind, Severity and description. Card UI1:
+               Kind and Severity open the lab's own menu (select-menu.js); their selects stay sr-only for the harness. -->
+          <label class="pin-compose-title"><span class="sr-only">Title</span><input class="input" id="pin-title" type="text" maxlength="120" autocomplete="off" required placeholder="Issue title"></label>
+          <div class="pin-compose-field"><span id="pin-kind-label">Kind</span><span class="x-select-control is-field"><button class="select x-select-button is-placeholder" id="pin-kind-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="pin-kind-menu" aria-labelledby="pin-kind-label pin-kind-button"><span class="select-value">Choose a kind</span><span class="x-select-chev" data-glyph="chevDown12"></span></button><div class="panel menu x-mode-menu x-choice-menu x-select-menu is-field" id="pin-kind-menu" role="menu" aria-labelledby="pin-kind-label" hidden></div><select class="select sr-only" id="pin-kind" aria-hidden="true" tabindex="-1"></select></span></div>
+          <div class="pin-compose-field"><span id="pin-severity-label">Severity</span><span class="x-select-control is-field"><button class="select x-select-button is-placeholder" id="pin-severity-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="pin-severity-menu" aria-labelledby="pin-severity-label pin-severity-button"><span class="select-value">Choose a severity</span><span class="x-select-chev" data-glyph="chevDown12"></span></button><div class="panel menu x-mode-menu x-choice-menu x-select-menu is-field" id="pin-severity-menu" role="menu" aria-labelledby="pin-severity-label" hidden></div><select class="select sr-only" id="pin-severity" aria-hidden="true" tabindex="-1"></select></span></div>
+          <label class="pin-compose-description"><span class="sr-only">Description</span><textarea class="input" id="pin-description" rows="5" placeholder="Describe what you found…"></textarea></label>
+          <div class="pin-compose-where"><span id="pin-raiser-preview" class="pin-raiser-preview"></span><p id="pin-compose-target"></p></div>
+          <div class="pin-raiser" role="group" aria-label="Raised as">
+            <label>Raised as <input class="input" id="pin-raiser-name" type="text" maxlength="60" autocomplete="off" placeholder="Jimmy K"></label>
+          </div>
+          <div class="pin-compose-actions"><button class="btn btn-ghost" id="pin-cancel" type="button">Cancel</button><button class="btn btn-primary" id="pin-save" type="submit" aria-keyshortcuts="Enter">Save issue</button></div>
+        </form>
+        <div id="pin-list" class="pin-list" role="list" aria-label="Pins on this model"></div>
+        <section id="pin-detail" class="pin-detail" aria-label="Opened issue" hidden></section>
+      </section>
+    </aside>
+  </div>
+
+  <div id="selection-context-menu" class="selection-context-menu panel menu" role="menu" aria-label="CAD context actions" hidden></div>
+  <div id="pin-discard-backdrop" class="pin-discard-backdrop" hidden></div>
+  <!-- Card U3: the discard question is drawn as the notice lane's line (bottom.css, notice-view.js places it there). -->
+  <section id="pin-discard" class="pin-discard panel" role="alertdialog" aria-modal="true" aria-labelledby="pin-discard-title" hidden>
+    <strong id="pin-discard-title">Discard this pin draft?</strong>
+    <div class="view-command-row"><button class="btn btn-ghost is-frame" id="pin-discard-keep" type="button">Keep editing</button><button class="btn btn-secondary is-frame" id="pin-discard-confirm" type="button">Discard</button></div>
+  </section>
+  <!-- Card UX5: the keyboard shortcuts overlay O1 (shortcuts-overlay.js fills the columns from the keymap). A scrim above the
+       menus; the dialog keeps its top while the search filters. -->
+  <div class="x-scrim" id="shortcut-scrim" hidden>
+    <section id="shortcut-sheet" class="x-ov" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" hidden>
+      <div class="x-ov-head"><strong class="x-ov-title">Keyboard shortcuts</strong><input class="x-search" id="shortcut-search" type="search" placeholder="Search shortcuts" aria-label="Search shortcuts" autocomplete="off" spellcheck="false"><button class="btn btn-ghost icon-btn is-frame x-ov-close" id="shortcut-sheet-close" type="button" aria-label="Close"><span data-glyph="close16"></span></button></div>
+      <div class="x-cols" id="shortcut-columns"></div>
+      <p class="x-knone" id="shortcut-none" hidden>No shortcut matches.</p>
+    </section>
+  </div>

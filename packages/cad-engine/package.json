@@ -1,0 +1,35 @@
+{
+  "name": "@kyumi-ai/cad-engine",
+  "version": "0.1.0-rc.1",
+  "private": true,
+  "description": "The Kyumi CAD viewer engine, first-party source compiled by the app's Vite; contract v1 in index.d.ts.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./indexing-reasons": {
+      "types": "./indexing-reasons.d.ts",
+      "import": "./src/indexing-reasons.js"
+    },
+    "./cad-engine.css": "./cad-engine.css",
+    "./cad-engine-additions.css": "./cad-engine-additions.css",
+    "./restyle-a.css": "./restyle-a.css",
+    "./vite": {
+      "types": "./vite-plugin.d.ts",
+      "default": "./vite-plugin.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./index.d.ts",
+  "sideEffects": [
+    "*.css"
+  ],
+  "dependencies": {
+    "three-cad-viewer": "5.0.7"
+  },
+  "peerDependencies": {
+    "three": "~0.184.0"
+  }
+}

@@ -1,0 +1,178 @@
+/* The create windows' field pieces (03b, moved unchanged from
+   parts/create-window.css): the number + revision row and the Parent
+   assembly trigger and menu. New part / New sub-assembly and the New draft
+   window's Based on stand on them; the selectors are the same, so New part
+   does not move. The v1.9 sheet is locked, so every rule here is scoped. */
+
+/* The number and the starting revision share one row (5B-a): the number
+   flexes, the revision stands at 140. */
+.k-mnt-v1-9 .k-create-window__number-row {
+  display: flex;
+  gap: var(--k-space-12);
+  max-width: 512px;
+  min-width: 0;
+}
+
+.k-mnt-v1-9 .k-create-window__number {
+  flex: 1;
+  min-width: 0;
+}
+
+.k-mnt-v1-9 .k-create-window__revision {
+  flex: none;
+  width: 140px;
+}
+
+/* The parent field's trigger: the field family's look (light.css, 02a) with
+   the assembly glyph, the picked label and the chevron laid in a row (6A-a). */
+.k-mnt-v1-9 .k-create-window__parent-trigger {
+  align-items: center;
+  display: flex;
+  gap: var(--k-space-6);
+  min-width: 0;
+  padding-right: var(--k-space-8);
+  text-align: left;
+  width: 100%;
+}
+
+.k-mnt-v1-9 .k-create-window__parent-glyph {
+  color: var(--k-text-tertiary);
+  flex: none;
+}
+
+.k-mnt-v1-9 .k-create-window__parent-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Nothing picked yet: the prompt reads in the tone the glyph beside it wears. */
+.k-mnt-v1-9 .k-create-window__parent-value.is-empty {
+  color: var(--k-text-tertiary);
+}
+
+.k-mnt-v1-9 .k-create-window__parent-chevron {
+  color: var(--k-text-tertiary);
+  flex: none;
+  height: 12px;
+  transform: rotate(90deg);
+  width: 12px;
+}
+
+/* The menu under the trigger (6A-a): the box's rim and shadow, the search on
+   top, the tree scrolling under it. The menu is the popover's own popup, and
+   the locked sheet dresses that popup through its positioner, so this selector
+   carries the positioner and the slot to outrank it and keep the ruled 12. */
+.k-mnt-v1-9.k-mnt-uprev-popover .k-create-window__parent-menu[data-slot='popover-content'] {
+  background: var(--k-bg-surface);
+  border: 1px solid var(--k-border-default);
+  border-radius: var(--k-radius-xl);
+  box-shadow: var(--k-elevation-overlay);
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-6);
+  padding: var(--k-space-4);
+  width: 380px;
+}
+
+/* The search and its glyph (5C-d, 6A-a): the glyph sits inside the field at
+   its left, and the field keeps room for it. */
+.k-mnt-v1-9 .k-create-window__parent-find {
+  align-items: center;
+  display: flex;
+  position: relative;
+}
+
+.k-mnt-v1-9 .k-create-window__parent-find-glyph {
+  color: var(--k-text-tertiary);
+  height: var(--k-icon);
+  left: var(--k-space-10);
+  pointer-events: none;
+  position: absolute;
+  width: var(--k-icon);
+}
+
+/* The menu's search is a field of the family (light.css, 02a); it keeps room
+   for the glyph at its left. */
+.k-mnt-v1-9 .k-create-window__parent-search {
+  flex: 1;
+  min-width: 0;
+  padding-left: calc(var(--k-field-pad) + var(--k-icon) + var(--k-space-6));
+}
+
+.k-mnt-v1-9 .k-create-window__parent-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 216px;
+  overflow-y: auto;
+}
+
+/* Depth reads as indentation alone, 14 per level as 6A-c draws it. */
+.k-mnt-v1-9 .k-create-window__parent-row {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: var(--k-radius-lg);
+  color: var(--k-text-primary);
+  display: flex;
+  font: var(--k-text-ui);
+  gap: var(--k-space-8);
+  min-height: 30px;
+  padding: 0 var(--k-space-8) 0 calc(var(--k-space-8) + var(--k-parent-depth, 0) * 14px);
+  text-align: left;
+  width: 100%;
+}
+
+.k-mnt-v1-9 .k-create-window__parent-row:hover:not(:disabled),
+.k-mnt-v1-9 .k-create-window__parent-row:focus-visible {
+  background: var(--k-state-hover);
+}
+
+.k-mnt-v1-9 .k-create-window__parent-row.is-selected {
+  background: var(--k-state-selected);
+}
+
+.k-mnt-v1-9 .k-create-window__parent-row:disabled {
+  color: var(--k-text-tertiary);
+  opacity: var(--k-soft-opacity);
+}
+
+.k-mnt-v1-9 .k-create-window__parent-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.k-mnt-v1-9 .k-create-window__parent-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k-mnt-v1-9 .k-create-window__parent-number {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+}
+
+.k-mnt-v1-9 .k-create-window__parent-count {
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+  margin: 0;
+  padding: var(--k-space-4) var(--k-space-10) var(--k-space-6);
+}
+
+/* No match (6A-b): the line and the button centred in the list area, on the
+   canvas's 12 of padding. */
+.k-mnt-v1-9 .k-create-window__parent-empty {
+  align-items: center;
+  color: var(--k-text-secondary);
+  display: flex;
+  flex-direction: column;
+  font: var(--k-text-ui);
+  gap: var(--k-space-8);
+  padding: var(--k-space-12);
+  text-align: center;
+}
+

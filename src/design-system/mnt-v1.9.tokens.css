@@ -1,0 +1,27 @@
+.k-mnt-v1-9 {
+  --k-system-version: 'v1.9';
+  --k-progress-ground: rgba(20, 54, 66, 0.05);
+  --k-status-warning: #8a5a12;
+  --k-text-placeholder: #657782;
+  --k-w-rail: 300px;
+  --k-w-side-card: 360px;
+  --k-w-node: 296px;
+  --k-w-region: 324px;
+  --k-h-region: 300px;
+  --k-w-menu-max: 320px;
+  --k-w-dialog-scoped: 290px;
+  --k-space-2: 2px;
+  --k-soft-blur: 1.6px;
+  --k-soft-opacity: 0.45;
+  --k-speed-gesture: 290ms;
+  --k-speed-camera: 450ms;
+  --k-ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --k-z-overlay-nested: 650;
+}
+
+/* The v1.9 sheet's dark values; the app marks dark mode with the dark class on <html>. */
+.dark .k-mnt-v1-9 {
+  --k-progress-ground: rgba(255, 255, 255, 0.05);
+  --k-status-warning: #e8b165;
+  --k-text-placeholder: #848484;
+}

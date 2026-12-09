@@ -1,0 +1,33 @@
+{$KYUMI_PUBLIC_URL} {
+	handle_path /auth/v1/* {
+		request_body {
+			max_size 32KB
+		}
+		reverse_proxy auth:9999 {
+			header_up X-Kyumi-Client-IP {http.request.remote.host}
+		}
+	}
+
+	handle_path /storage/v1/* {
+		reverse_proxy storage:5000 {
+			header_up X-Forwarded-Prefix /storage/v1
+		}
+	}
+
+	handle /v1/* {
+		reverse_proxy 127.0.0.1:10000
+	}
+
+	handle {
+		root * /srv
+		@appShell path / /index.html
+		route {
+			try_files {path} /index.html
+			header @appShell Cache-Control no-store
+			templates @appShell {
+				mime text/html
+			}
+			file_server
+		}
+	}
+}

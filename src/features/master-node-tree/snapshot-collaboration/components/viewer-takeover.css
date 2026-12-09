@@ -1,0 +1,1655 @@
+.mnt-viewer-takeover {
+  background: var(--k-bg-canvas);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.mnt-viewer-takeover__header {
+  align-items: center;
+  background: var(--k-bg-surface);
+  border-bottom: 1px solid var(--k-border-subtle);
+  display: flex;
+  flex: none;
+  gap: var(--k-space-8);
+  height: var(--k-topbar);
+  min-width: 0;
+  padding-inline: var(--k-space-12);
+}
+
+.mnt-viewer-takeover__breadcrumb {
+  align-items: center;
+  color: var(--k-text-tertiary);
+  display: flex;
+  font: var(--k-text-mini);
+  gap: var(--k-space-4);
+  min-width: 0;
+}
+
+.mnt-viewer-takeover__breadcrumb button {
+  background: transparent;
+  border: 0;
+  color: var(--k-text-secondary);
+  font: inherit;
+  min-width: 0;
+  overflow: hidden;
+  padding: var(--k-space-4);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mnt-viewer-takeover__breadcrumb button:last-child {
+  color: var(--k-text-primary);
+  font-weight: var(--k-weight-emphasis);
+}
+
+.mnt-viewer-takeover__breadcrumb button:hover {
+  text-decoration: underline;
+  text-underline-offset: var(--k-space-2);
+}
+
+.mnt-viewer-takeover__breadcrumb button:focus-visible {
+  border-radius: var(--k-radius-xs);
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: var(--k-space-2);
+}
+
+.mnt-viewer-takeover__revision {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  white-space: nowrap;
+}
+
+.mnt-viewer-takeover__mode {
+  background: var(--k-fill-subtle);
+  border: 1px solid var(--k-border-default);
+  border-radius: var(--k-radius-sm);
+  color: var(--k-text-primary);
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+  margin-left: auto;
+  padding: var(--k-space-4) var(--k-space-8);
+}
+
+/* The side card preview's 3D | 2D pill, in the head's row where the single
+   label stands (R326): the head places it, so the preview's corner offset
+   goes. */
+.mnt-viewer-takeover__mode-toggle.k-mnt-side-card__preview-switcher {
+  flex: none;
+  left: auto;
+  margin-left: auto;
+  position: static;
+  top: auto;
+}
+
+.mnt-viewer-takeover__separator {
+  background: var(--k-border-default);
+  height: var(--k-control-sm);
+  width: 1px;
+}
+
+.mnt-viewer-takeover__close {
+  gap: var(--k-space-6);
+}
+
+.mnt-viewer-takeover__close kbd {
+  background: var(--k-bg-raised);
+  border: 1px solid var(--k-border-default);
+  border-radius: var(--k-radius-xs);
+  color: var(--k-text-tertiary);
+  font: var(--k-text-micro);
+  padding-inline: var(--k-space-4);
+}
+
+.mnt-viewer-takeover__body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.mnt-viewer-takeover__body > * {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.mnt-viewer-takeover__body > .mnt-viewer-issue-host {
+  flex: 0 0 var(--k-w-side-card);
+}
+
+/* The sidecard header: "Issues", or an open Issue's back at the left and its
+   details and "…" at the right; the phone overlay's collapse at the far
+   right. One height for both, so the header does not jump between them. */
+.mnt-viewer-issue-host__header {
+  align-items: center;
+  border-bottom: 1px solid var(--k-border-subtle);
+  display: flex;
+  flex: none;
+  gap: var(--k-space-8);
+  min-height: var(--k-topbar);
+  padding: 0 var(--k-space-12) 0 var(--k-space-16);
+}
+
+.mnt-viewer-issue-host__header h2 {
+  flex: 1;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-emphasis);
+  margin: 0;
+  min-width: 0;
+}
+
+.mnt-viewer-issue-host__header-slot {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.mnt-viewer-issue-host__header-slot:empty {
+  display: none;
+}
+
+/* An open Issue's header controls, in the slot (or at the view's top when
+   it stands on its own). */
+.mnt-viewer-issue-list__header {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  gap: var(--k-space-8);
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.mnt-viewer-issue-list__header-verbs {
+  align-items: center;
+  display: flex;
+  flex: none;
+  gap: var(--k-space-4);
+}
+
+/* The Issue's "…" ends on the 16px content edge the title and Close issue
+   end on, when nothing follows it in the sidecard header (DF9); the phone
+   overlay's collapse keeps its place at the far right. */
+.mnt-viewer-issue-host__header-slot:last-child .mnt-viewer-issue-list__header-verbs {
+  margin-right: var(--k-space-4);
+}
+
+/* A lucide glyph at the icon rung, as the camera controls draw theirs. */
+.mnt-viewer-issue-list__glyph {
+  flex: none;
+  height: var(--k-icon);
+  width: var(--k-icon);
+}
+
+.mnt-viewer-issue-host > [role='status'],
+.mnt-viewer-issue-host > [role='alert'] {
+  padding: var(--k-space-16);
+}
+
+.mnt-viewer-issue-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--k-space-12);
+  min-height: 0;
+  overflow: auto;
+  padding: var(--k-space-16);
+}
+
+.mnt-viewer-issue-list__chips {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-space-8);
+}
+
+/* The viewer list's head row: Open · Closed at the left, the Archived glyph
+   at the right (E1), as on the canvas head. */
+.mnt-viewer-issue-list__head {
+  align-items: center;
+  display: flex;
+  flex: none;
+  gap: var(--k-space-8);
+  min-width: 0;
+}
+
+/* The head's verbs at the right end: the Archived glyph, then the host's
+   own ("New issue with a pin" on the canvas). */
+.mnt-viewer-issue-list__head-verbs {
+  gap: var(--k-space-4);
+}
+
+/* On the 3D screen the list sits in the lab's side card, whose `.kcv *`
+   reset takes region-meta's auto margin away; scoped here so the glyph
+   keeps the row's right end (5.23). */
+.mnt-viewer-issue-list__head > .mnt-viewer-issue-list__head-verbs {
+  margin-left: auto;
+}
+
+/* Archived, pressed: the app's plain pressed look, no teal, no label. */
+.mnt-viewer-issue-list__archived[aria-pressed='true'],
+.mnt-viewer-issue-list__archived[aria-pressed='true']:hover:not(:disabled) {
+  background: var(--k-state-selected);
+  color: var(--k-text-primary);
+}
+
+/* Under the pointer the pressed fill stays, the hover layer over it (EF-E10). */
+.mnt-viewer-issue-list__archived[aria-pressed='true']:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 999px var(--k-state-hover);
+}
+
+/* Open · Closed on the segmented rung, the canvas head's radios; the
+   checked one wears the rung's raised look (side-card.css). */
+.mnt-viewer-issue-list__buckets.k-mnt-side-card__preview-switcher {
+  align-self: flex-start;
+  flex: none;
+}
+
+/* Search with Sort beside it, on one row on both cards (LIST-02): the field
+   takes the room, Sort its own width. */
+.mnt-viewer-issue-list__search-row {
+  align-items: center;
+  display: flex;
+  flex: none;
+  gap: var(--k-space-8);
+  min-width: 0;
+}
+
+/* Search: the app field with the search glyph inside its left edge. */
+.mnt-viewer-issue-list__search {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+.mnt-viewer-issue-list__search-glyph {
+  color: var(--k-text-tertiary);
+  left: var(--k-space-10);
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.mnt-viewer-issue-list__search .k-input {
+  padding-left: calc(var(--k-space-10) + var(--k-icon) + var(--k-space-6));
+  width: 100%;
+}
+
+/* One Filter button beside the search, at the field's height (E1): the
+   sliders glyph and the word. Kind, Severity or Pins turns it teal: the
+   deep teal border and text in light, the bright teal in dark, over the
+   teal tint the unread tiles use. Sort alone leaves it plain. */
+.mnt-viewer-issue-list__filter {
+  flex: none;
+  gap: var(--k-space-6);
+  height: var(--k-field-height);
+  padding: 0 var(--k-space-12) 0 var(--k-space-10);
+  user-select: none;
+}
+
+.mnt-viewer-issue-list__filter-glyph {
+  flex: none;
+  height: var(--k-icon);
+  width: var(--k-icon);
+}
+
+.mnt-viewer-issue-list__filter[data-popup-open] {
+  box-shadow: var(--k-elevation-control), inset 0 0 0 999px var(--k-state-selected);
+  color: var(--k-text-primary);
+}
+
+.mnt-viewer-issue-list__filter[data-on='true'] {
+  background: var(--k-ai-selected);
+  box-shadow: inset 0 0 0 1px currentColor;
+  color: var(--k-teal-deep);
+}
+
+.dark .mnt-viewer-issue-list__filter[data-on='true'] {
+  color: var(--k-teal-bright);
+}
+
+/* While on, Filter keeps its teal through hover, press and an open menu,
+   with the app's hover and pressed layers over it (EF-E5), and its focus
+   ring beside the teal border (EF-E4). The border is the text's teal. */
+.mnt-viewer-issue-list__filter[data-on='true']:not(:disabled):hover {
+  background: var(--k-ai-selected);
+  box-shadow: inset 0 0 0 1px currentColor, inset 0 0 0 999px var(--k-state-hover);
+}
+
+.mnt-viewer-issue-list__filter[data-on='true']:not(:disabled):active,
+.mnt-viewer-issue-list__filter[data-on='true']:not(:disabled)[data-popup-open] {
+  background: var(--k-ai-selected);
+  box-shadow: inset 0 0 0 1px currentColor, inset 0 0 0 999px var(--k-state-selected);
+}
+
+.mnt-viewer-issue-list__filter[data-on='true']:not(:disabled):focus-visible {
+  box-shadow: inset 0 0 0 1px currentColor, 0 0 0 3px var(--k-focus-halo);
+  outline: none;
+}
+
+/* The menu under Filter, right-aligned, never wider than the search row it
+   belongs to, so at narrow widths it spans the card. A page opened from a
+   row takes the same width. Nothing in it is selectable text: a press on a
+   row never starts a selection (E1 known crash). */
+.mnt-viewer-issue-list__filter-menu {
+  min-width: 0;
+  user-select: none;
+  width: min(15rem, var(--available-width, 15rem));
+  -webkit-user-select: none;
+}
+
+.mnt-viewer-issue-list__filter-menu .mnt-viewer-issue-list__filter-item {
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  gap: var(--k-space-8);
+  min-height: var(--k-control-md);
+  padding: 0 var(--k-space-8);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mnt-viewer-issue-list__filter-menu .mnt-viewer-issue-list__filter-item[data-highlighted] {
+  background: var(--k-state-hover);
+  color: var(--k-text-primary);
+}
+
+.mnt-viewer-issue-list__filter-sep {
+  background: var(--k-border-subtle);
+  margin: var(--k-space-2) var(--k-space-2);
+}
+
+/* A row's value at its right, then the chevron; a set value is teal. */
+.mnt-viewer-issue-list__filter-value {
+  color: var(--k-text-tertiary);
+  margin-left: auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mnt-viewer-issue-list__filter-value[data-set='true'] {
+  color: var(--k-teal-deep);
+  font-weight: var(--k-weight-emphasis);
+}
+
+.dark .mnt-viewer-issue-list__filter-value[data-set='true'] {
+  color: var(--k-teal-bright);
+}
+
+.mnt-viewer-issue-list__filter-chevron {
+  color: var(--k-text-tertiary);
+  flex: none;
+  height: 12px;
+  margin-left: calc(-1 * var(--k-space-4));
+  width: 12px;
+}
+
+/* A page's head: "‹ Kind", back to the rows. */
+.mnt-viewer-issue-list__filter-menu .mnt-viewer-issue-list__filter-back {
+  font-weight: var(--k-weight-emphasis);
+  gap: var(--k-space-4);
+}
+
+.mnt-viewer-issue-list__filter-back-glyph {
+  flex: none;
+  height: 12px;
+  transform: rotate(180deg);
+  width: 12px;
+}
+
+/* Sort's and Pins' one choice carries the check at the row's end. */
+.mnt-viewer-issue-list__filter-indicator {
+  display: inline-flex;
+  margin-left: auto;
+}
+
+.mnt-viewer-issue-list__filter-check {
+  color: var(--k-teal-deep);
+}
+
+.dark .mnt-viewer-issue-list__filter-check {
+  color: var(--k-teal-bright);
+}
+
+/* Kind's and Severity's boxes: the design system checkbox's box and
+   border, and once ticked the bright teal with an ink tick in both themes
+   (the light theme's text-primary, for contrast on the teal). */
+.mnt-viewer-issue-list__filter-box {
+  background: var(--k-bg-surface);
+  border: 1px solid var(--k-border-strong);
+  border-radius: var(--k-radius-xs);
+  flex: none;
+  height: var(--k-icon);
+  width: var(--k-icon);
+}
+
+[data-checked] > .mnt-viewer-issue-list__filter-box {
+  background: var(--k-teal-bright) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23143642' d='M6.2 11.35 2.9 8.05l1.15-1.15L6.2 9.05l5.75-5.75 1.15 1.15z'/%3E%3C/svg%3E") center / var(--k-space-12) no-repeat;
+  border-color: var(--k-teal-bright);
+}
+
+@media (forced-colors: active) {
+  [data-checked] > .mnt-viewer-issue-list__filter-box {
+    background: CanvasText;
+  }
+}
+
+/* Clear Kind / Clear Severity: the quiet line under the choices. */
+.mnt-viewer-issue-list__filter-menu .mnt-viewer-issue-list__filter-clear {
+  color: var(--k-text-tertiary);
+}
+
+/* The active filters, as pills that each carry their own ×. */
+.mnt-viewer-issue-list__chips > button {
+  align-items: center;
+  background: var(--k-fill-subtle);
+  border: 0;
+  border-radius: var(--k-radius-full);
+  color: var(--k-text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+  gap: var(--k-space-4);
+  height: var(--k-control-sm);
+  max-width: 100%;
+  padding: 0 var(--k-space-10);
+  white-space: nowrap;
+}
+
+/* A long filter stays one pill: its label ellipsizes, the × stays. */
+.mnt-viewer-issue-list__chip-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mnt-viewer-issue-list__chips > button:hover {
+  box-shadow: inset 0 0 0 999px var(--k-state-hover);
+  color: var(--k-text-primary);
+}
+
+.mnt-viewer-issue-list__chips > button:active {
+  box-shadow: inset 0 0 0 999px var(--k-state-selected);
+}
+
+.mnt-viewer-issue-list__chips > button:focus-visible {
+  box-shadow: 0 0 0 3px var(--k-focus-halo);
+  outline: none;
+}
+
+/* Loading, error and empty: one secondary line, set off from the controls. */
+.mnt-viewer-issue-list__state {
+  align-items: center;
+  color: var(--k-text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  font: var(--k-text-ui);
+  gap: var(--k-space-8);
+  margin: 0;
+  padding: var(--k-space-16) var(--k-space-4);
+}
+
+/* The tiles: raised cards a space-8 apart, on the canvas tile's rows. */
+.mnt-viewer-issue-list__items.k-mnt-side-card__tile-list {
+  padding: 0;
+}
+
+/* The lab's 3D list in the app's frame: no side inset, so its IT1 tiles span
+   the row from the search field's left edge to the Filter button's right
+   edge (5.25, batch-3 F4). Only the list's own inset goes; the tile keeps its
+   inner padding (DECISIONS 292). Scoped past the package's
+   `.kcv .side-issues .pin-list`. */
+.mnt-viewer-issue-list__lab .kcv .side-issues .pin-list {
+  padding-inline: 0;
+}
+
+.mnt-viewer-issue-list__items .k-mnt-side-card__tile {
+  background: var(--k-bg-raised);
+  border: 0;
+  box-shadow: var(--k-elevation-control);
+  padding: var(--k-space-12);
+}
+
+.mnt-viewer-issue-list__items button.k-mnt-side-card__tile:hover {
+  background: var(--k-bg-raised);
+  box-shadow: var(--k-elevation-control), inset 0 0 0 999px var(--k-state-hover);
+}
+
+/* Pressed: the app's selected state, as the canvas tile shows selection. */
+.mnt-viewer-issue-list__items button.k-mnt-side-card__tile:active {
+  box-shadow: var(--k-elevation-control), inset 0 0 0 999px var(--k-state-selected);
+}
+
+/* An unread tile (G5c, EF2): the faint teal tint over the raised ground and
+   a 1px bright teal rim, drawn as a shadow since these tiles have no border;
+   the hover and pressed shades lie over both. */
+.mnt-viewer-issue-list__items .k-mnt-side-card__tile[data-unread='true'] {
+  background: linear-gradient(var(--k-ai-selected), var(--k-ai-selected)), var(--k-bg-raised);
+  box-shadow: var(--k-elevation-control), inset 0 0 0 1px var(--k-teal-bright);
+}
+
+.mnt-viewer-issue-list__items button.k-mnt-side-card__tile[data-unread='true']:hover {
+  background: linear-gradient(var(--k-ai-selected), var(--k-ai-selected)), var(--k-bg-raised);
+  box-shadow: var(--k-elevation-control), inset 0 0 0 1px var(--k-teal-bright),
+    inset 0 0 0 999px var(--k-state-hover);
+}
+
+.mnt-viewer-issue-list__items button.k-mnt-side-card__tile[data-unread='true']:active {
+  background: linear-gradient(var(--k-ai-selected), var(--k-ai-selected)), var(--k-bg-raised);
+  box-shadow: var(--k-elevation-control), inset 0 0 0 1px var(--k-teal-bright),
+    inset 0 0 0 999px var(--k-state-selected);
+}
+
+.mnt-viewer-issue-list__detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-12);
+  min-width: 0;
+}
+
+/* The title in edit: the field across the full width, then Cancel · Save
+   on the row under it at the right. */
+.mnt-viewer-issue-list__detail-title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-8);
+}
+
+/* The field's outer edge, its ring and 2px halo, sits on the content edges,
+   and its text keeps the title's own type (the body rung at heading
+   weight), so the title does not shrink as the edit opens. */
+.mnt-viewer-issue-list__detail-title > .k-input {
+  font: var(--k-text-body);
+  font-weight: var(--k-weight-heading);
+  margin-inline: 2px;
+  width: calc(100% - 4px);
+}
+
+.mnt-viewer-issue-list__replies-title {
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The selected Issue's title: the body rung at heading weight, wrapping
+   across the full width, with the pencil after its last word. */
+.mnt-viewer-issue-list__title-line {
+  color: var(--k-text-primary);
+  font: var(--k-text-body);
+  font-weight: var(--k-weight-heading);
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.mnt-viewer-issue-list__title-line > h3 {
+  display: inline;
+  font: inherit;
+  margin: 0;
+}
+
+/* "Raised from {name}" under the title (5.13; batch-1 G14 A, the lab's
+   .pin-raised-from): a 12 px link glyph, then the words in the secondary
+   text colour at the mini rung, one line cut with an ellipsis. It sits close
+   under the title and a little nearer the chips than the head's own gap, as
+   the lab's line does (margin 2px 0 8px). Scoped to the Issue view, so the
+   module's own `.kcv button { font: inherit }` does not take the rung away. */
+.mnt-viewer-issue-list__detail .mnt-viewer-issue-list__raised-from {
+  align-items: center;
+  align-self: flex-start;
+  background: none;
+  border: 0;
+  color: var(--k-text-secondary);
+  display: flex;
+  font: var(--k-text-mini);
+  gap: 5px;
+  margin: calc(2px - var(--k-space-12)) 0 calc(8px - var(--k-space-12));
+  max-width: 100%;
+  min-width: 0;
+  padding: 0;
+  text-align: left;
+}
+
+button.mnt-viewer-issue-list__raised-from {
+  cursor: pointer;
+}
+
+button.mnt-viewer-issue-list__raised-from:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 2px;
+}
+
+.mnt-viewer-issue-list__raised-from > svg {
+  flex: none;
+}
+
+.mnt-viewer-issue-list__raised-from > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The pencil sits on the title's last line, within its line height. */
+.mnt-viewer-issue-list__title-edit.k-button {
+  margin-left: var(--k-space-4);
+  vertical-align: top;
+}
+
+/* The back control: the chevron and "Issues", flush with the content edge. */
+.mnt-viewer-issue-list__back {
+  align-self: flex-start;
+  flex: none;
+  gap: var(--k-space-4);
+  margin-left: calc(-1 * var(--k-space-8));
+  padding: 0 var(--k-space-8);
+}
+
+.mnt-viewer-issue-list__back-glyph {
+  height: 12px;
+  transform: rotate(180deg);
+  width: 12px;
+}
+
+/* Under the title: the kind, severity and status tags. Kind stays neutral,
+   so it never reads as a severity; severity and status wear their colours. */
+.mnt-viewer-issue-list__tags {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-space-6);
+}
+
+.mnt-viewer-issue-list__tag {
+  align-items: center;
+  background: var(--k-bg-surface);
+  border: 1px solid var(--k-border-default);
+  border-radius: var(--k-radius-full);
+  color: var(--k-text-primary);
+  display: inline-flex;
+  flex: none;
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+  gap: var(--k-space-4);
+  height: var(--k-control-sm);
+  max-width: 100%;
+  padding: 0 var(--k-space-8);
+  white-space: nowrap;
+}
+
+button.mnt-viewer-issue-list__tag {
+  cursor: pointer;
+  padding-right: var(--k-space-6);
+}
+
+button.mnt-viewer-issue-list__tag:hover {
+  box-shadow: inset 0 0 0 999px var(--k-state-hover);
+}
+
+button.mnt-viewer-issue-list__tag[data-popup-open] {
+  box-shadow: inset 0 0 0 999px var(--k-state-selected);
+}
+
+/* Focus: the app buttons' 3px halo, over the hover or open tint. */
+button.mnt-viewer-issue-list__tag:focus-visible {
+  box-shadow: 0 0 0 3px var(--k-focus-halo);
+  outline: none;
+}
+
+button.mnt-viewer-issue-list__tag:hover:focus-visible {
+  box-shadow: inset 0 0 0 999px var(--k-state-hover), 0 0 0 3px var(--k-focus-halo);
+}
+
+button.mnt-viewer-issue-list__tag[data-popup-open]:focus-visible {
+  box-shadow: inset 0 0 0 999px var(--k-state-selected), 0 0 0 3px var(--k-focus-halo);
+}
+
+/* The ⓘ and every "…" (the header's, each reply's and the first post's)
+   keep their pressed look while their popover or menu is open, as the tags
+   do; so does Pin actions, as the open filter does. */
+.mnt-viewer-issue-list__header-verbs .k-mnt-side-card__hit[data-popup-open],
+.mnt-viewer-issue-list__detail .k-mnt-side-card__reply-verbs .k-mnt-side-card__hit[data-popup-open] {
+  background: var(--k-state-selected);
+  color: var(--k-text-primary);
+}
+
+.mnt-viewer-issue-list__pin-bar .k-button--secondary[data-popup-open] {
+  box-shadow: var(--k-elevation-control), inset 0 0 0 999px var(--k-state-selected);
+  color: var(--k-text-primary);
+}
+
+/* Every row of the Issue's "…" leads with its glyph at the icon rung (a3 2A). */
+.mnt-viewer-issue-list__issue-menu .k-menu__item > svg {
+  flex: none;
+  height: var(--k-icon);
+  width: var(--k-icon);
+}
+
+.mnt-viewer-issue-list__tag .k-mnt-side-card__kind-glyph,
+.mnt-viewer-issue-list__tag-glyph {
+  color: var(--k-text-secondary);
+  height: 12px;
+  width: 12px;
+}
+
+/* A label too long for the row ends in an ellipsis inside the pill; the
+   glyph, mark and chevron keep their size. */
+.mnt-viewer-issue-list__tag-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mnt-viewer-issue-list__tag > svg {
+  flex: none;
+}
+
+.mnt-viewer-issue-list__tag .mnt-viewer-issue-list__caret {
+  color: var(--k-text-secondary);
+}
+
+/* The severity or status mark before the label. */
+.mnt-viewer-issue-list__tag-mark {
+  background: var(--k-fill-subtle);
+  border-radius: var(--k-radius-full);
+  box-shadow: inset 0 0 0 1px var(--k-border-default);
+  flex: none;
+  height: 7px;
+  width: 7px;
+}
+
+.mnt-viewer-issue-list__tag[data-tone='critical'] {
+  background: var(--x-app-sev-critical-bg);
+  border-color: var(--x-app-sev-critical);
+}
+
+.mnt-viewer-issue-list__tag[data-tone='critical'] > .mnt-viewer-issue-list__tag-mark {
+  background: var(--x-app-sev-critical);
+  box-shadow: inset 0 0 0 1px var(--x-app-sev-critical);
+}
+
+.mnt-viewer-issue-list__tag[data-tone='major'] {
+  background: var(--x-app-sev-major-bg);
+  border-color: var(--x-app-sev-major);
+}
+
+.mnt-viewer-issue-list__tag[data-tone='major'] > .mnt-viewer-issue-list__tag-mark {
+  background: var(--x-app-sev-major);
+  box-shadow: inset 0 0 0 1px var(--x-app-sev-major);
+}
+
+.mnt-viewer-issue-list__tag[data-tone='minor'] {
+  background: var(--x-app-sev-minor-bg);
+  border-color: var(--x-app-sev-minor);
+}
+
+.mnt-viewer-issue-list__tag[data-tone='minor'] > .mnt-viewer-issue-list__tag-mark {
+  background: var(--x-app-sev-minor);
+  box-shadow: inset 0 0 0 1px var(--x-app-sev-minor);
+}
+
+.mnt-viewer-issue-list__tag[data-tone='open'] {
+  background: var(--k-sev-info-bg);
+  border-color: var(--k-sev-info-rim);
+}
+
+.mnt-viewer-issue-list__tag[data-tone='open'] > .mnt-viewer-issue-list__tag-mark,
+.mnt-viewer-issue-list__details-status[data-tone='open'] > .mnt-viewer-issue-list__tag-mark {
+  background: var(--k-sev-info);
+  box-shadow: inset 0 0 0 1px var(--k-sev-info-rim);
+}
+
+.mnt-viewer-issue-list__tag[data-tone='closed'] {
+  background: var(--k-status-success-bg);
+  border-color: var(--k-status-success-rim);
+}
+
+.mnt-viewer-issue-list__tag[data-tone='closed'] > .mnt-viewer-issue-list__tag-mark,
+.mnt-viewer-issue-list__details-status[data-tone='closed'] > .mnt-viewer-issue-list__tag-mark {
+  background: var(--k-status-success);
+  box-shadow: inset 0 0 0 1px var(--k-status-success-rim);
+}
+
+.mnt-viewer-issue-list__tag[data-tone='archived'] {
+  background: var(--k-fill-subtle);
+  border-color: var(--k-border-default);
+  color: var(--k-text-secondary);
+}
+
+.mnt-viewer-issue-list__tag[data-tone='archived'] > .mnt-viewer-issue-list__tag-mark,
+.mnt-viewer-issue-list__details-status[data-tone='archived'] > .mnt-viewer-issue-list__tag-mark {
+  background: var(--k-text-secondary);
+  box-shadow: none;
+}
+
+/* The ⓘ's popover: read-only label and value rows on the overlay rung. It
+   is anchored between the sidecard's content edges (ViewerIssueDetail) and
+   takes that width, so its left and right edges both sit on them. On its
+   own, outside a sidecard, it keeps its minimum. */
+.mnt-viewer-issue-list__details {
+  background: var(--k-bg-raised);
+  border: 1px solid var(--k-border-default);
+  border-radius: var(--k-radius-xl);
+  box-shadow: var(--k-elevation-overlay);
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  min-width: 220px;
+  padding: var(--k-space-12);
+  width: var(--anchor-width);
+}
+
+.mnt-viewer-issue-list__details-rows {
+  display: grid;
+  gap: var(--k-space-8) var(--k-space-12);
+  grid-template-columns: auto minmax(0, 1fr);
+  margin: 0;
+}
+
+.mnt-viewer-issue-list__details-rows > div {
+  display: contents;
+}
+
+.mnt-viewer-issue-list__details-rows dt {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  padding-top: 1px;
+}
+
+.mnt-viewer-issue-list__details-rows dd {
+  align-items: center;
+  display: flex;
+  gap: var(--k-space-4);
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mnt-viewer-issue-list__details-rows .k-mnt-side-card__kind-glyph {
+  color: var(--k-text-secondary);
+}
+
+/* The status dot (7px) sits centred in the same icon slot the kind glyph
+   and the severity mark take, so Open lines up with Finding and Minor. */
+.mnt-viewer-issue-list__details-status > .mnt-viewer-issue-list__tag-mark {
+  margin-inline: calc((var(--k-icon) - 7px) / 2);
+}
+
+.mnt-viewer-issue-list__details-rows dd.mnt-viewer-issue-list__details-who {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0;
+}
+
+.mnt-viewer-issue-list__details-who > time {
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+}
+
+/* The file name wraps only between its parts: after an underscore or at a
+   space. Each part stays whole unless it alone is wider than the row. */
+.mnt-viewer-issue-list__file-name {
+  min-width: 0;
+}
+
+.mnt-viewer-issue-list__file-part {
+  display: inline-block;
+  max-width: 100%;
+}
+
+/* A kind or severity menu row: its glyph or mark, the name, then the check
+   on the current one at the row's end. */
+.mnt-viewer-issue-list__tag-item .k-mnt-side-card__kind-glyph {
+  color: var(--k-text-secondary);
+}
+
+.mnt-viewer-issue-list__tag-check {
+  color: var(--k-text-primary);
+  margin-left: auto;
+}
+
+/* Comments · Tasks at the left and the lifecycle verb at the right, on one
+   row. */
+.mnt-viewer-issue-list__tabs-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-space-8);
+  justify-content: space-between;
+}
+
+.mnt-viewer-issue-list__tabs-row > .mnt-viewer-issue-list__section-tabs {
+  align-self: center;
+}
+
+/* The row sits under the head's scroll area, never over it: a space-8
+   under the area (with the area's space-4, the view's space-12), and a
+   space-4 of room under it for the switcher's focus ring. Only the area
+   above it scrolls in a short window. */
+.mnt-viewer-issue-list__detail-head > .mnt-viewer-issue-list__tabs-row {
+  flex: none;
+  margin-top: var(--k-space-8);
+  padding-bottom: var(--k-space-4);
+}
+
+/* The small button rung (24px). */
+.mnt-viewer-issue-list__small.k-button {
+  flex: none;
+  height: var(--k-control-sm);
+  padding: 0 var(--k-space-10);
+}
+
+/* The pin's line at the top of the foot, under a hairline across the
+   sidecard: where the pin is at the left, its verb at the right; the
+   movement, the remove confirm and a refusal just above the line; Place
+   Pin's dead reason just under it. */
+.mnt-viewer-issue-list__pin-foot {
+  background: var(--k-bg-surface);
+  border-top: 1px solid var(--k-border-subtle);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--k-space-6);
+  margin-inline: calc(-1 * var(--k-space-16));
+  min-width: 0;
+  padding: var(--k-space-8) var(--k-space-16) 0;
+}
+
+.mnt-viewer-issue-list__pin-bar {
+  align-items: center;
+  display: flex;
+  gap: var(--k-space-8);
+  justify-content: space-between;
+  min-height: var(--k-control-sm);
+}
+
+.mnt-viewer-issue-list__pin-where {
+  align-items: center;
+  color: var(--k-text-tertiary);
+  display: flex;
+  font: var(--k-text-mini);
+  gap: var(--k-space-4);
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mnt-viewer-issue-list__pin-glyph {
+  flex: none;
+  height: 12px;
+  width: 12px;
+}
+
+.mnt-viewer-issue-list__pin-bar > .mnt-viewer-issue-list__pin-action,
+.mnt-viewer-issue-list__pin-bar .k-button {
+  flex: none;
+}
+
+.mnt-viewer-issue-list__pin-foot > .mnt-viewer-issue-list__pin-action-reason {
+  margin: calc(-1 * var(--k-space-4)) 0 0;
+  text-align: right;
+}
+
+/* On Tasks the pin line opens the task list's own foot: its hairline on
+   the foot's top edge, then + Task a space-10 below it. */
+.mnt-viewer-issue-tasks__foot > .mnt-viewer-issue-list__pin-foot {
+  margin-block: calc(-1 * var(--k-space-10)) var(--k-space-10);
+}
+
+/* A button that opens a menu: its label, then the down chevron. */
+.mnt-viewer-issue-list__menu-button {
+  gap: var(--k-space-4);
+  padding: 0 var(--k-space-10) 0 var(--k-space-12);
+}
+
+.mnt-viewer-issue-list__caret {
+  height: 12px;
+  transform: rotate(90deg);
+  width: 12px;
+}
+
+/* Pin actions opens upward from the foot. */
+.mnt-viewer-issue-list__caret--up {
+  transform: rotate(-90deg);
+}
+
+/* The inline confirmations: delete at the top of the view, remove pin over
+   the pin line. */
+.mnt-viewer-issue-list__confirm {
+  background: var(--k-bg-raised);
+  border: 1px solid var(--k-border-subtle);
+  border-radius: var(--k-radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-6);
+  padding: var(--k-space-12);
+}
+
+.mnt-viewer-issue-list__confirm > h4,
+.mnt-viewer-issue-list__confirm > p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.mnt-viewer-issue-list__confirm > h4,
+.mnt-viewer-issue-list__confirm > p:first-child {
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-emphasis);
+}
+
+.mnt-viewer-issue-list__confirm > p:not(:first-child) {
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+}
+
+.mnt-viewer-issue-list__confirm-verbs {
+  display: flex;
+  gap: var(--k-space-6);
+  justify-content: flex-end;
+}
+
+/* A pin status line: what the movement or removal is doing, and its verbs. */
+.mnt-viewer-issue-list__pin-line {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-space-6);
+}
+
+.mnt-viewer-issue-list__pin-line > p {
+  flex-basis: 100%;
+  font: var(--k-text-mini);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The Pin actions menu's rows: the verb over its help line, and a dead
+   row's reason, which stays legible while the verb dims. */
+.mnt-viewer-issue-list__pin-item.k-menu__item {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: var(--k-space-2);
+  height: auto;
+  padding-block: var(--k-space-6);
+  white-space: normal;
+}
+
+.mnt-viewer-issue-list__pin-item.k-menu__item[data-disabled] {
+  opacity: 1;
+}
+
+.mnt-viewer-issue-list__pin-item[data-disabled] > :not(.mnt-viewer-issue-list__pin-action-reason) {
+  opacity: 0.5;
+}
+
+.mnt-viewer-issue-list__pin-item-help {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+}
+
+/* "Replies · N", the replies' head. */
+.mnt-viewer-issue-list__replies-head {
+  align-items: center;
+  display: flex;
+  gap: var(--k-space-8);
+  justify-content: space-between;
+}
+
+.mnt-viewer-issue-list__detail-title input,
+.mnt-viewer-issue-list__detail textarea {
+  min-width: 0;
+  width: 100%;
+}
+
+.mnt-viewer-issue-list__attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-space-6);
+  margin-top: var(--k-space-6);
+}
+
+.mnt-viewer-issue-list__attachment {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--k-space-6);
+  max-width: 100%;
+}
+
+.mnt-viewer-issue-list__attachment > span {
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Read more sits on its own line under the text. */
+.mnt-viewer-issue-list__detail .k-mnt-side-card__thread-body > button {
+  display: flex;
+  margin-top: var(--k-space-4);
+  width: fit-content;
+}
+
+/* A text-like ghost verb under text (Read more, Show all attachments): its
+   label lines up with the text above it. */
+.mnt-viewer-issue-list__inline-verb.k-button {
+  margin-left: calc(-1 * var(--k-space-8));
+  padding: 0 var(--k-space-8);
+}
+
+/* The quiet blocks: an edit conflict, and the fallbacks when the Issue is
+   gone, unreadable or failed to load. */
+.mnt-viewer-issue-list__conflict,
+.mnt-viewer-issue-list__panel {
+  background: var(--k-bg-raised);
+  border: 1px solid var(--k-border-subtle);
+  border-radius: var(--k-radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-8);
+  padding: var(--k-space-12);
+}
+
+.mnt-viewer-issue-list__conflict > p,
+.mnt-viewer-issue-list__panel > p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.mnt-viewer-issue-list__conflict > p:first-child,
+.mnt-viewer-issue-list__panel > p:first-child {
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-emphasis);
+}
+
+.mnt-viewer-issue-list__conflict > p:not(:first-child) {
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+}
+
+/* The verbs of a panel, an edit or a conflict, at its right. */
+.mnt-viewer-issue-list__panel-verbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-space-6);
+  justify-content: flex-end;
+}
+
+/* An open Issue runs to the sidecard's edges, so the reply box can keep its
+   own space-12 margin from them; the chrome and the scroller keep the list's
+   inset, and the Tasks face keeps its bottom inset. It starts a space-4 into
+   the list's top padding, so the head's top padding (room for the title
+   field's focus ring) lies inside this view's clip; the head's content stays
+   where it was. */
+.mnt-viewer-issue-list__detail[data-face] {
+  margin: calc(-1 * var(--k-space-4)) calc(-1 * var(--k-space-16)) calc(-1 * var(--k-space-16));
+}
+
+.mnt-viewer-issue-list__detail[data-face] > .mnt-viewer-issue-list__detail-head,
+.mnt-viewer-issue-list__detail[data-face] > .mnt-viewer-issue-list__detail-scroll {
+  padding-inline: var(--k-space-16);
+}
+
+.mnt-viewer-issue-list__detail[data-face] > .mnt-viewer-issue-list__detail-scroll[data-face='tasks'] {
+  padding-bottom: var(--k-space-16);
+}
+
+/* The middle's top edge, where its content slides under the head: a
+   hairline there only while it is scrolled away from its top. At rest the
+   line is transparent and holds its 1px, which the margin gives back, so
+   nothing moves when it shows. */
+.mnt-viewer-issue-list__detail[data-face] > .mnt-viewer-issue-list__detail-scroll {
+  border-top: 1px solid transparent;
+  margin-top: -1px;
+}
+
+.mnt-viewer-issue-list__detail[data-face] > .mnt-viewer-issue-list__detail-scroll[data-scrolled='true'] {
+  border-top-color: var(--k-border-subtle);
+}
+
+/* Every block of the Issue view starts on its 16px content edge: the canvas
+   reply list drops its own side padding here, and keeps its vertical rhythm
+   and hairlines. Its top padding goes too, so the first reply sits the
+   view's space-12 under "Replies · N", as every block sits under the one
+   before it. */
+.mnt-viewer-issue-list__detail .k-mnt-side-card__replies {
+  padding: 0 0 var(--k-space-12);
+}
+
+/* The first post: a quiet frame on the subtle fill (a pale tint in light, a
+   touch lighter than the panel in dark, where the canvas ground would read
+   as a hole), set apart from the replies under it, with who posted it at
+   its bottom right. */
+.mnt-viewer-issue-list__first-post {
+  background: var(--k-fill-subtle);
+  border: 1px solid var(--k-border-subtle);
+  border-radius: var(--k-radius-lg);
+  display: flow-root;
+  flex: none;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: var(--k-space-10) var(--k-space-12);
+}
+
+/* Image thumbnails on the frame's subtle fill take the default line for
+   their ring, drawn over the image as well as the loading glyph, so they
+   keep an edge; the shared thumbnail is unchanged elsewhere. */
+.mnt-viewer-issue-list__first-post .k-mnt-side-card__thumb {
+  box-shadow: none;
+  outline: 1px solid var(--k-border-default);
+  outline-offset: -1px;
+}
+
+/* While the description is edited the frame itself is the field, in the
+   field family's look (light.css): the surface fill, the 1px field edge, the
+   hover step, and the focus ring with its 2px halo. */
+.mnt-viewer-issue-list__first-post[data-editing='true'] {
+  background: var(--k-bg-surface);
+  border-color: var(--k-field-border);
+  border-radius: var(--k-field-radius);
+  box-shadow: var(--k-field-shadow);
+  outline: 2px solid transparent; /* forced colours draw this */
+  transition: border-color var(--k-speed-field) var(--k-ease-out-quad),
+    box-shadow var(--k-speed-field) var(--k-ease-out-quad);
+}
+
+.mnt-viewer-issue-list__first-post[data-editing='true']:hover:not(:focus-within) {
+  border-color: var(--k-field-border-hover);
+}
+
+.mnt-viewer-issue-list__first-post[data-editing='true']:focus-within {
+  border-color: var(--k-focus-ring);
+  box-shadow: var(--k-field-focus-shadow);
+}
+
+/* The text area has no box of its own. It runs the full width, grows with
+   the text to about twelve lines, then scrolls; long unbroken text wraps.
+   It keeps the description's reading colour and weight, so nothing jumps
+   when the edit opens. */
+.mnt-viewer-issue-list__detail .mnt-viewer-issue-list__description-field {
+  background: transparent;
+  border: 0;
+  color: var(--k-text-secondary);
+  display: block;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-base);
+  max-height: calc(12 * 1lh);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  padding: 0;
+  resize: none;
+  width: 100%;
+}
+
+.mnt-viewer-issue-list__description-field:focus-visible {
+  outline: none;
+}
+
+/* Cancel · Save at the frame's bottom right, in the byline's place. */
+.mnt-viewer-issue-list__first-post-verbs {
+  clear: both;
+  margin-top: var(--k-space-8);
+}
+
+/* Its "…" at the frame's top right; the text runs round it. The glyph ends
+   on the frame's inner (content) edge, where the byline ends. */
+.mnt-viewer-issue-list__first-post > .k-mnt-side-card__reply-verbs {
+  float: right;
+  margin: calc(-1 * var(--k-space-4)) calc(-1 * var(--k-space-4)) 0 var(--k-space-8);
+  position: static;
+}
+
+/* One right edge: a 24px icon hit draws its 16px glyph a space-4 inside
+   itself, so each reply's "…" reaches a space-4 past the 16px content edge
+   and its glyph ends on it, as the header's "…" does. */
+.mnt-viewer-issue-list__detail .k-mnt-side-card__reply .k-mnt-side-card__reply-verbs {
+  right: calc(-1 * var(--k-space-4));
+}
+
+.mnt-viewer-issue-list__posted-by {
+  clear: both;
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  margin: var(--k-space-8) 0 0;
+  text-align: right;
+}
+
+.mnt-viewer-issue-list__replies-empty {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-ui);
+  margin: 0;
+  padding: 0;
+}
+
+/* The Comments face's foot: it never scrolls. The refusal, the read-only
+   line, images still uploading for a posted reply, then the reply box, or
+   the archived line, or the close ask in the box's place. */
+.mnt-viewer-issue-list__detail-foot {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--k-space-8);
+  min-width: 0;
+  padding: 0 var(--k-space-16) var(--k-space-12);
+}
+
+.mnt-viewer-issue-list__detail-foot > p {
+  margin: 0;
+}
+
+/* The close ask keeps the canvas look: its hairline across the foot. In the
+   viewer its field and Close sit on the 16px content edges; the field is the
+   field family's (light.css), focus included. */
+.mnt-viewer-issue-list__detail-foot > .k-mnt-side-card__close-ask {
+  margin: 0 calc(-1 * var(--k-space-16)) calc(-1 * var(--k-space-12));
+  padding-inline: var(--k-space-16);
+}
+
+/* The Tasks face keeps a single foot. While the close ask is open it takes
+   + Task's place, and the pin line stays over it, a space-8 above the ask's
+   hairline as on Comments; a lifecycle refusal continues the + Task foot,
+   on the same content edge, instead of stacking a second foot. */
+.mnt-viewer-issue-list__detail[data-face='tasks'][data-foot] > .mnt-viewer-issue-list__detail-scroll[data-face='tasks'] {
+  padding-bottom: 0;
+}
+
+.mnt-viewer-issue-list__detail[data-face='tasks'][data-foot='close-ask'] .mnt-viewer-issue-tasks__foot {
+  padding-bottom: 0;
+}
+
+.mnt-viewer-issue-list__detail[data-face='tasks'][data-foot='close-ask'] .mnt-viewer-issue-tasks__foot > .mnt-viewer-issue-list__pin-foot {
+  margin-bottom: 0;
+}
+
+/* The view's space-12 gap, less a space-4, leaves the space-8 over the ask. */
+.mnt-viewer-issue-list__detail[data-face='tasks'][data-foot='close-ask']:has(.mnt-viewer-issue-tasks__foot > .mnt-viewer-issue-list__pin-foot) > .mnt-viewer-issue-list__detail-foot {
+  margin-top: calc(-1 * var(--k-space-4));
+}
+
+.mnt-viewer-issue-list__detail[data-face='tasks'] > .mnt-viewer-issue-list__detail-foot {
+  background: var(--k-bg-surface);
+  gap: 0;
+  padding: 0;
+}
+
+.mnt-viewer-issue-list__detail[data-face='tasks'] .mnt-viewer-issue-list__detail-foot > .k-mnt-side-card__row-refusal,
+.mnt-viewer-issue-list__detail[data-face='tasks'] .mnt-viewer-issue-list__detail-foot > .mnt-viewer-issue-list__foot-status {
+  padding: 0 var(--k-space-16) var(--k-space-16);
+}
+
+.mnt-viewer-issue-list__detail[data-face='tasks'] .mnt-viewer-issue-list__detail-foot > .k-mnt-side-card__close-ask {
+  margin: 0;
+}
+
+.mnt-viewer-issue-list__foot-status {
+  align-items: center;
+  color: var(--k-text-secondary);
+  display: flex;
+  font: var(--k-text-mini);
+  gap: var(--k-space-8);
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+
+.mnt-viewer-issue-list__foot-status > .k-button {
+  flex: none;
+}
+
+/* The view-only line reads as the lost-write line does: one look for both
+   (DF9), whatever the card's own foot note looks like elsewhere. */
+.mnt-viewer-issue-list__foot-status > .k-mnt-side-card__foot-note {
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  text-align: start;
+}
+
+.mnt-viewer-issue-list__foot-note {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+}
+
+.mnt-viewer-issue-list__pending-upload {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-6);
+}
+
+.mnt-viewer-issue-list__pending-upload > p {
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+  margin: 0;
+}
+
+/* The reply box is the field: it wears the field family (light.css) on the
+   box, the text area inside it bare. Edge at rest, the hover step, the focus
+   ring with its 2px halo, and the muted fill at full opacity while locked. */
+.mnt-viewer-issue-list__reply-box {
+  background: var(--k-bg-surface);
+  border: 1px solid var(--k-field-border);
+  border-radius: var(--k-field-radius);
+  box-shadow: var(--k-field-shadow);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  outline: 2px solid transparent; /* forced colours draw this */
+  transition: border-color var(--k-speed-field) var(--k-ease-out-quad),
+    box-shadow var(--k-speed-field) var(--k-ease-out-quad),
+    background-color var(--k-speed-field) var(--k-ease-out-quad);
+}
+
+.mnt-viewer-issue-list__reply-box:hover:not(:focus-within, :has(.mnt-viewer-issue-list__reply-field:is(:disabled, [aria-disabled='true']))) {
+  border-color: var(--k-field-border-hover);
+}
+
+.mnt-viewer-issue-list__reply-box:focus-within {
+  border-color: var(--k-focus-ring);
+  box-shadow: var(--k-field-focus-shadow);
+}
+
+.mnt-viewer-issue-list__reply-box:has(.mnt-viewer-issue-list__reply-field:is(:disabled, [aria-disabled='true'])) {
+  background: var(--k-field-bg-muted);
+}
+
+.mnt-viewer-issue-list__reply-box:has(.mnt-viewer-issue-list__reply-field:disabled) {
+  border-color: var(--k-border-default);
+  box-shadow: none;
+}
+
+/* About two lines of the ui font; the box shows the focus, not the field. */
+.mnt-viewer-issue-list__reply-field {
+  background: transparent;
+  border: 0;
+  color: var(--k-text-primary);
+  display: block;
+  font: var(--k-text-ui);
+  height: 48px;
+  padding: var(--k-space-8) var(--k-space-10);
+  resize: none;
+}
+
+/* The tertiary text, as the search field's placeholder: it has a dark value,
+   where the placeholder token stays light grey. */
+.mnt-viewer-issue-list__reply-field::placeholder {
+  color: var(--k-text-tertiary);
+}
+
+.mnt-viewer-issue-list__reply-field:focus-visible {
+  outline: none;
+}
+
+/* While a send is out the field is read only (it keeps the focus, DF25) and
+   looks locked as a disabled one does: the box's muted fill, full opacity. */
+.mnt-viewer-issue-list__reply-field:disabled,
+.mnt-viewer-issue-list__reply-field[aria-disabled='true'] {
+  color: var(--k-text-tertiary);
+  cursor: not-allowed;
+}
+
+.mnt-viewer-issue-list__reply-box .k-mnt-side-card__mention-tokens {
+  padding-inline: var(--k-space-10);
+}
+
+/* Reply keeps to the row's bottom edge whatever the images beside it do. */
+.mnt-viewer-issue-list__reply-controls {
+  align-items: flex-end;
+  display: flex;
+  gap: var(--k-space-8);
+  padding: var(--k-space-4) var(--k-space-8) var(--k-space-8);
+}
+
+/* Queued images stay on one row that scrolls sideways inside the box, so
+   the foot does not grow with each image. */
+.mnt-viewer-issue-list__reply-controls > .k-mnt-side-card__image-queue {
+  align-items: center;
+  flex: 1;
+  flex-wrap: nowrap;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  width: auto;
+}
+
+.mnt-viewer-issue-list__reply-controls > .k-mnt-side-card__image-queue > * {
+  flex: none;
+}
+
+/* The image attach control, as an icon hit in the row. */
+/* The attach control stays in reach at the row's end while the images
+   before it scroll. */
+.mnt-viewer-issue-list__reply-controls .k-mnt-side-card__image-add {
+  background: var(--k-bg-raised);
+  border: 0;
+  border-radius: var(--k-radius-full);
+  height: var(--k-control-md);
+  position: sticky;
+  right: 0;
+  width: var(--k-control-md);
+}
+
+.mnt-viewer-issue-list__reply-controls .k-mnt-side-card__image-add:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 999px var(--k-state-hover);
+  color: var(--k-text-primary);
+}
+
+.mnt-viewer-issue-list__reply-controls .k-mnt-side-card__image-add:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.mnt-viewer-issue-list__reply-post {
+  flex: none;
+}
+
+@media (max-width: 720px) {
+  .mnt-viewer-takeover__breadcrumb button:first-child,
+  .mnt-viewer-takeover__breadcrumb span {
+    display: none;
+  }
+
+  .mnt-viewer-takeover__close kbd {
+    display: none;
+  }
+}
+
+/* The viewer's own column beside the dock: the pin's ask sits over it. */
+.mnt-viewer-takeover__stage {
+  display: flex;
+  position: relative;
+}
+
+.mnt-viewer-takeover__stage > * {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* The pin's ask (F9): the compact dialog at the viewer's right, clear of the
+   placing banner across the top, the tools below it and the navigator. */
+.k-mnt-v1-9.mnt-viewer-takeover__pin-form.k-mnt-compact-dialog.k-dialog {
+  position: absolute;
+  right: var(--k-space-16);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+}
+
+/* While its command runs the ask takes the focus itself, because both of its
+   buttons are dead under it: it holds the keyboard as a dialog, not as a
+   control, so it shows no ring. */
+.k-mnt-v1-9.mnt-viewer-takeover__pin-form.k-mnt-compact-dialog.k-dialog:focus,
+.k-mnt-v1-9.mnt-viewer-takeover__pin-form.k-mnt-compact-dialog.k-dialog:focus-visible {
+  outline: none;
+}
+
+/* Card 4.4: on a 3D screen the Issue content is drawn inside the lab viewer's own side card (32.3, 14.1): the lab
+   card is the frame (its head with the count, the glyph, the 40 px rail, the 360 px overlay under 1280), this box
+   fills its body at the card's width. The lab head reads "‹ Issues" while an Issue or the New issue form is open, so
+   the Issue's own Back and the whole New issue line step aside; the Issue's details and "…" keep their own row under
+   the head (40.7A, CC1, CC2). */
+.mnt-viewer-issue-host[data-mode='lab'] {
+  border-left: 0;
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+}
+
+.mnt-viewer-issue-host[data-mode='lab'] .mnt-viewer-issue-host__header:has(> .mnt-viewer-issue-host__header-slot:empty) {
+  display: none;
+}
+
+.mnt-viewer-issue-host[data-mode='lab'] .mnt-viewer-issue-list__back,
+.mnt-viewer-issue-host[data-mode='lab'] .k-mnt-side-card__compose .k-mnt-takeover__head {
+  display: none;
+}
+
+.mnt-viewer-issue-host[data-mode='lab'] .mnt-viewer-issue-list__header {
+  justify-content: flex-end;
+}
+
+/* Card 5.31 (R6-5, pins board 3): the opened Issue in the lab's card. The lab head's own hairline sits under
+   "‹ Issues"; the details and "…" row under it has none. The lab's `.kcv * { margin: 0 }` reset takes away the head
+   scroll's and the pin line's side margins, which put the title, its chips and the pin line a space-16 deeper than the
+   first post and the reply box: they are given back here, so every block starts on the 16px content edge and the pin
+   line's hairline runs across the card, as the board draws them. */
+.mnt-viewer-issue-host[data-mode='lab'] .mnt-viewer-issue-host__header {
+  border-bottom: 0;
+}
+
+.mnt-viewer-issue-host[data-mode='lab'] .mnt-viewer-issue-list__head-scroll,
+.mnt-viewer-issue-host[data-mode='lab'] .mnt-viewer-issue-list__pin-foot {
+  margin-inline: calc(-1 * var(--k-space-16));
+}
+
+/* Card 4.1b: the lab's mode word after the revision, in the revision's own recipe (39 F1A, frame-states board 1). */
+.mnt-viewer-takeover__status {
+  color: var(--k-text-secondary);
+}
+
+/* The field family's edge and focus ease in 140ms; none under reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .mnt-viewer-issue-list__first-post[data-editing='true'],
+  .mnt-viewer-issue-list__reply-box {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .mnt-viewer-issue-list__first-post[data-editing='true']:focus-within,
+  .mnt-viewer-issue-list__reply-box:focus-within {
+    outline-color: Highlight;
+  }
+}

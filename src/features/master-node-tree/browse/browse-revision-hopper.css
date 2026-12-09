@@ -1,0 +1,234 @@
+/* The revision hopper (3C-a1 to 3C-a15): the layer the card's rev tag opens. It
+   lives inside the card so it scales with the stage, hangs off the card's
+   bottom edge at card width with a 6px gap, or off its top edge when the stage
+   has no room below. The open card outranks its siblings so the layer sits
+   above them, and (round 72) above the stage's picture layer (30) and every
+   open cascade (10 + depth): nothing on the stage lies over the dropdown. The
+   card sets the same number inline (REVISIONS_OPEN_Z), which also outranks
+   its own cascade's inline number. */
+.k-mnt-browse-card[data-revisions-open='true'] {
+  z-index: 31;
+}
+
+/* 04 to 05: from opacity 0 and -4px to rest at the gesture speed; closing runs
+   the same transition in reverse. */
+.k-mnt-revision-hopper {
+  background: var(--k-bg-raised);
+  border: 1px solid var(--k-border-strong);
+  border-radius: var(--k-radius-lg);
+  box-shadow: var(--k-elevation-overlay);
+  box-sizing: border-box;
+  cursor: default;
+  left: 0;
+  opacity: 1;
+  padding: var(--k-space-4);
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--k-space-6));
+  transform: translateY(0);
+  transition: opacity var(--k-speed-gesture) var(--k-ease-out-quad),
+    transform var(--k-speed-gesture) var(--k-ease-out-cubic);
+  z-index: 3;
+}
+
+.k-mnt-revision-hopper[data-placement='above'] {
+  bottom: calc(100% + var(--k-space-6));
+  top: auto;
+}
+
+@starting-style {
+  .k-mnt-revision-hopper[data-state='open'] {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--k-space-4)));
+  }
+}
+
+.k-mnt-revision-hopper[data-state='closing'] {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(calc(-1 * var(--k-space-4)));
+}
+
+/* The header stays put while the list scrolls: search glyph, field, the clear
+   cross once the field has text, and the count. */
+.k-mnt-revision-hopper__head {
+  align-items: center;
+  border-bottom: 1px solid var(--k-border-strong);
+  display: flex;
+  gap: var(--k-space-6);
+  margin: 0 var(--k-space-2) var(--k-space-4);
+  padding: var(--k-space-6) var(--k-space-8);
+}
+
+.k-mnt-revision-hopper__glyph {
+  color: var(--k-text-tertiary);
+  height: 13px;
+  width: 13px;
+}
+
+.k-mnt-revision-hopper__field {
+  background: transparent;
+  border: 0;
+  color: var(--k-text-primary);
+  cursor: text;
+  flex: 1;
+  font: var(--k-text-micro);
+  min-width: 0;
+  outline: none;
+  padding: 0;
+}
+
+/* The search sits borderless in the list's header: focus never leaves it
+   while the hopper is open (rows answer through aria-activedescendant), so a
+   ring would always be on; the caret is the mark. It takes the family's
+   placeholder ink (02b-5). */
+.k-mnt-revision-hopper__field::placeholder {
+  color: var(--k-text-placeholder, var(--k-text-tertiary));
+}
+
+.k-mnt-revision-hopper__clear {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--k-radius-full);
+  color: var(--k-text-tertiary);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  height: 16px;
+  justify-content: center;
+  padding: 0;
+  width: 16px;
+}
+
+.k-mnt-revision-hopper__clear .k-icon {
+  height: 11px;
+  width: 11px;
+}
+
+.k-mnt-revision-hopper__clear:hover,
+.k-mnt-revision-hopper__clear:focus-visible {
+  background: var(--k-state-hover);
+  color: var(--k-text-primary);
+  outline: none;
+}
+
+.k-mnt-revision-hopper__count {
+  color: var(--k-text-tertiary);
+  flex: none;
+  font-family: var(--k-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  line-height: 13px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* 11: the list scrolls inside its own box and never hands the wheel to the
+   canvas; no end-of-list affordance. */
+.k-mnt-revision-hopper__scroll {
+  max-height: 172px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* Rows: the sheet's .row hover and selected grounds; a press reuses the
+   selected ground (the sheet has no pressed rung). The tag on the left keeps
+   the .tag type rung; the date on the right is mono with tabular figures. */
+.k-mnt-revision-hopper__row {
+  align-items: center;
+  border-radius: var(--k-radius-sm);
+  color: var(--k-text-primary);
+  cursor: pointer;
+  display: flex;
+  gap: var(--k-space-8);
+  padding: 5px var(--k-space-10);
+  transition: background-color var(--k-speed-quick) var(--k-ease-out-quad);
+}
+
+.k-mnt-revision-hopper__row:hover {
+  background: var(--k-state-hover);
+}
+
+.k-mnt-revision-hopper__row:active,
+.k-mnt-revision-hopper__row[aria-selected='true'] {
+  background: var(--k-state-selected);
+}
+
+.k-mnt-revision-hopper__tag {
+  font: var(--k-text-micro);
+  font-weight: var(--k-weight-emphasis);
+  white-space: nowrap;
+}
+
+/* A draft row: the pair in mono, then who started it and when, or In review. */
+.k-mnt-revision-hopper__pair {
+  color: var(--k-text-secondary);
+  flex: none;
+  font-family: var(--k-font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.k-mnt-revision-hopper__standing {
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+  margin-left: auto;
+  min-width: 0;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A revision row's note, between its tag and its date. */
+.k-mnt-revision-hopper__note {
+  color: var(--k-text-tertiary);
+  flex: 1;
+  font: var(--k-text-micro);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The "Revisions · 2" header between the drafts and the releases, the
+   revisions shown counted. */
+.k-mnt-revision-hopper__group {
+  align-items: center;
+  color: var(--k-text-tertiary);
+  display: flex;
+  font: var(--k-text-micro);
+  gap: var(--k-space-8);
+  letter-spacing: 0.5px;
+  padding: var(--k-space-4) var(--k-space-10);
+  text-transform: uppercase;
+}
+
+.k-mnt-revision-hopper__date {
+  color: var(--k-text-secondary);
+  flex: none;
+  font-family: var(--k-font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 14px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* 10: nothing matched; the layer keeps its full width. */
+.k-mnt-revision-hopper__empty {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-micro);
+  padding: var(--k-space-8) var(--k-space-10);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-mnt-revision-hopper,
+  .k-mnt-revision-hopper__row {
+    transition: none;
+  }
+}

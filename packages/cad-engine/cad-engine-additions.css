@@ -1,0 +1,272 @@
+/* @kyumi-ai/cad-engine: the engine's rules added since its source was adopted (adopt-cad-engine-source, design Decision 4).
+   cad-engine.css is the compiled sheet of the engine's own stylesheets and is never edited. A new or changed engine rule
+   is written here by hand, under the `.kcv` scope, and this sheet is imported right after cad-engine.css and before
+   restyle-a.css (LabViewerHost.tsx; test/components/workspace/lab-viewer-restyle.test.ts pins the order). */
+
+/* attach-cad-index-after-view (design Decision 9; import-speed plan §15). While a view is on screen (a model whose index
+   of faces and edges is still being made) every control of a tool that needs the index is dead with one reason:
+   aria-disabled="true" and data-reason. The compiled sheet already dims the pill's Normal to and chevrons, the view pill,
+   the view sheet, a split's main half and More's rows in that state; these rules give the same look to the controls it
+   has no dead state for. None of them carries aria-disabled on a full load, so no rule here matches then. */
+
+/* The pill's Measure and Place Pin, as the pill's dead Normal to (#pill-normal's three rules). */
+.kcv .pill #pill-measure[aria-disabled=true] > *,
+.kcv .pill #pill-place[aria-disabled=true] > * { opacity: .5; }
+.kcv .pill #pill-measure[aria-disabled=true],
+.kcv .pill #pill-place[aria-disabled=true] { cursor: default; }
+.kcv .pill #pill-measure[aria-disabled=true]:hover,
+.kcv .pill #pill-place[aria-disabled=true]:hover { background: transparent; }
+
+/* A row icon (Properties, the Annotations list), as a disabled row icon (.row-icon:disabled), with no hover tint. */
+.kcv .tool-row .row-icon[aria-disabled=true] { opacity: .4; cursor: default; }
+.kcv .tool-row .row-icon[aria-disabled=true]:hover { box-shadow: none; }
+
+/* A split's tail (Snap, Annotate, GD&T), dimmed as its dead main half is (.x-split.is-disabled .split-main). */
+.kcv .x-split .split-tail[aria-disabled=true] { cursor: default; }
+.kcv .x-split .split-tail[aria-disabled=true] > * { opacity: .5; }
+.kcv .x-split .split-tail[aria-disabled=true]:hover { box-shadow: inset 1px 0 0 var(--border-default); }
+
+/* show-cad-indexing-progress (design Decision 1; contracts Part C, C6). The status strip slot, #status-strip-slot: the
+   first box of the bottom slot's column, directly above the navigation pill, where the host draws one strip while a
+   model's index of faces and edges is being made (slots.statusStrip). Its rules are the pill slot's three: its content
+   is centred, only its content takes a click, and it has no box while it is empty. So an empty slot takes no room and
+   no gap of the column, and nothing of a model that is already ready moves. */
+.kcv .bottom-slot > .status-strip-slot { display: flex; justify-content: center; min-width: 0; pointer-events: none; }
+.kcv .status-strip-slot > * { pointer-events: auto; }
+.kcv .bottom-slot > .status-strip-slot:empty { display: none; }
+
+/* KYU-275 (card 01a, picks 1A 2C 4A 5A 6A, 18 Oct 2026). Delete callouts and drawings from the Annotations list and the
+   bars. 1A: each list row sits in a tile with its Edit (pen) and Delete (bin) buttons beside it, always shown; the tile
+   takes the hover and the selected tint, the row inside stays clear. 2C: a red bin after Cancel on a saved callout's bar
+   and on reopened drawings. Without the right to edit the file the buttons are aria-disabled with the reason as their
+   tooltip: half strength, no hover tint. 4A: Done is a 1px line on the icons' corners, medium text (its padding is the
+   compiled sheet's, compact included). 5A: the Enter key in Done is an outline cap. */
+.kcv .gt-ltile { display: flex; align-items: center; border-radius: 8px; }
+.kcv .gt-ltile:hover { background: var(--state-hover); }
+.kcv .gt-ltile > .gt-lrow { flex: 1; min-width: 0; }
+.kcv .gt-ltile > .gt-lrow:hover { background: transparent; }
+.kcv .gt-ltile.on, .kcv .gt-ltile:has(> .gt-lrow.on) { background: var(--state-selected); }
+.kcv .gt-ltile > .gt-lrow.on, .kcv .gt-ltile > .gt-lrow.on:hover { background: transparent; }
+.kcv .gt-lacts { display: flex; align-items: center; gap: 2px; padding-right: 4px; flex: none; }
+.kcv .gt-lact { width: 28px; height: 28px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); display: inline-flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; }
+.kcv .gt-lact:hover { background: var(--state-hover); color: var(--text-primary); }
+.kcv .gt-lact svg { display: block; }
+.kcv .gt-lact[aria-disabled=true] { opacity: .5; cursor: default; }
+.kcv .gt-lact[aria-disabled=true]:hover { background: transparent; color: var(--text-secondary); }
+.kcv .xa-tbb.gt-bin { color: var(--status-error); }
+.kcv .xa-tbb.gt-bin[aria-disabled=true] { opacity: .5; cursor: default; }
+.kcv .xa-tbb.gt-bin[aria-disabled=true]:hover { background: transparent; }
+.kcv .xa-xbtn.xa-done { box-shadow: inset 0 0 0 1px var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-raised); font-weight: var(--weight-emphasis); }
+.kcv .xa-xbtn.xa-done:not(:disabled):hover { background: var(--state-hover); }
+/* Card 01b (KYU-275): a disabled Done has no fill (the compiled .xa-xbtn:disabled look; the raised fill above beat it).
+   Without the right to edit the file the drawing bar's More rows Discard and Clear are greyed as a disabled row. */
+.kcv .xa-xbtn.xa-done:disabled { background: transparent; }
+.kcv .xa-rw[aria-disabled=true], .kcv .xa-rw[aria-disabled=true]:hover { opacity: .45; cursor: default; background: transparent; }
+.kcv .xa-done .xa-key { background: transparent; box-shadow: inset 0 0 0 1px var(--border-default); color: var(--text-tertiary); font-weight: 400; }
+
+/* Card 01d (KYU-275, picks 1A 2A 3A 4A 5A, 19 Oct 2026). Focus rings in the viewer only in keyboard navigation mode: the
+   root carries .is-kbd-nav from a Tab or Shift+Tab into or inside it until the next pointerdown (focus-nav.js). Chrome
+   counts any key after a click (Esc, a shortcut, an arrow) as keyboard use, so out of the mode every ring the compiled
+   sheet draws for :focus-visible (outline, box-shadow rings, the stage's ::after frame) is taken off here, one rule per
+   compiled rule, raised by the :not(). In the mode they draw exactly as before. Text entry (.x-hex, .x-search, any text
+   input, textarea, contenteditable) keeps its focused look always. Rules that set no ring are left as they are: the
+   tint of .hit.is-verb, More's rows, the selection menu's actions and Place Pin's actions; the tree eye; a pin tile's
+   bin; .ppm-check input and .x-quiet-focus (already outline none). restyle-a.css has no :focus-visible rule.
+   test/focus-nav-css.test.js (cad-engine) checks every compiled :focus-visible selector against this list. */
+.kcv:not(.is-kbd-nav) :focus-visible:where(:not(textarea):not([contenteditable]):not(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=button]):not([type=submit]):not([type=reset]):not([type=file]):not([type=image]))) { outline: none; }
+.kcv:not(.is-kbd-nav) .lab-stage:focus-visible::after { content: none; }
+.kcv:not(.is-kbd-nav) button:focus-visible,
+.kcv:not(.is-kbd-nav) select:focus-visible,
+.kcv:not(.is-kbd-nav) summary:focus-visible,
+.kcv:not(.is-kbd-nav) input[type=checkbox]:focus-visible,
+.kcv:not(.is-kbd-nav) input[type=radio]:focus-visible,
+.kcv:not(.is-kbd-nav) input[type=range]:focus-visible,
+.kcv:not(.is-kbd-nav) input[type=color]:focus-visible,
+.kcv:not(.is-kbd-nav) input[type=button]:focus-visible,
+.kcv:not(.is-kbd-nav) input[type=submit]:focus-visible,
+.kcv:not(.is-kbd-nav) input[type=reset]:focus-visible,
+.kcv:not(.is-kbd-nav) input[type=file]:focus-visible,
+.kcv:not(.is-kbd-nav) input[type=image]:focus-visible,
+.kcv:not(.is-kbd-nav) .node-list:focus-visible,
+.kcv:not(.is-kbd-nav) .table-sort:focus-visible,
+.kcv:not(.is-kbd-nav) .breadcrumb a:focus-visible,
+.kcv:not(.is-kbd-nav) .pagination .page:focus-visible,
+.kcv:not(.is-kbd-nav) .tile:focus-visible,
+.kcv:not(.is-kbd-nav) .measure-tag-keep:focus-visible,
+.kcv:not(.is-kbd-nav) .tool-row .btn:focus-visible,
+.kcv:not(.is-kbd-nav) .x-snap-menu .x-snap-switch:focus-visible,
+.kcv:not(.is-kbd-nav) .x-snap-menu .x-link:focus-visible,
+.kcv:not(.is-kbd-nav) .tool-settings .dd-head .hit:focus-visible,
+.kcv:not(.is-kbd-nav) .settings-panel .select.settings-select:focus-visible,
+.kcv:not(.is-kbd-nav) .tool-settings .x-switch:focus-visible,
+.kcv:not(.is-kbd-nav) .tool-settings input[type=range]:focus-visible,
+.kcv:not(.is-kbd-nav) .tool-settings .x-swatch:focus-visible,
+.kcv:not(.is-kbd-nav) .measure-tag-chip:focus-visible,
+.kcv:not(.is-kbd-nav) .measure-swatch:focus-visible,
+.kcv:not(.is-kbd-nav) .x-tree-item:focus-visible > .x-tree-row,
+.kcv:not(.is-kbd-nav) .measure-card-tile:focus-visible,
+.kcv:not(.is-kbd-nav) .measure-card-remove-last:focus-visible,
+.kcv:not(.is-kbd-nav) .xa-cp .sv:focus-visible,
+.kcv:not(.is-kbd-nav) .xa-cp .hue:focus-visible,
+.kcv:not(.is-kbd-nav) .side-card-rail-button:focus-visible,
+.kcv:not(.is-kbd-nav) .side-card-fab:focus-visible,
+.kcv:not(.is-kbd-nav) .side-issues .pin-fold:focus-visible,
+.kcv:not(.is-kbd-nav) .side-issues .pin-tile .pin-row-open:focus-visible,
+.kcv:not(.is-kbd-nav) .side-issues .pin-raised-from:focus-visible,
+.kcv:not(.is-kbd-nav) #section-settings .section-dot:focus-visible,
+.kcv:not(.is-kbd-nav) #section-settings .section-plane-name:focus-visible,
+.kcv:not(.is-kbd-nav) .x-view-pill .btn:focus-visible { outline: none; }
+/* Box-shadow rings: none where the rest look has none; the select buttons get back their rest shadow (.select and the
+   settings panel's bordered select). A lit pin head (.is-lit) keeps its lit look, which is the same ring. */
+.kcv:not(.is-kbd-nav) .pin-marker:focus-visible:not(.is-lit),
+.kcv:not(.is-kbd-nav) .pin-bubble:focus-visible,
+.kcv:not(.is-kbd-nav) .annotation-issue-mark:focus-visible { outline: none; box-shadow: none; }
+.kcv:not(.is-kbd-nav) .x-mode-menu .x-mode-row:focus-visible,
+.kcv:not(.is-kbd-nav) .x-snap-menu .x-snap-kind:focus-visible,
+.kcv:not(.is-kbd-nav) .tool-settings .x-sv:focus-visible,
+.kcv:not(.is-kbd-nav) .tool-settings .x-hue:focus-visible,
+.kcv:not(.is-kbd-nav) .selection-context-menu .context-action.is-disabled:focus-visible,
+.kcv:not(.is-kbd-nav) .selection-context-menu.is-pin-menu .context-chip[data-chip=spot]:focus-visible,
+.kcv:not(.is-kbd-nav) .place-pin-menu .ppm-check:has(input:focus-visible) { box-shadow: none; }
+.kcv:not(.is-kbd-nav) .x-select-button:focus-visible { box-shadow: var(--elevation-control); }
+.kcv:not(.is-kbd-nav) .settings-panel .x-select-button.select.settings-select:focus-visible { box-shadow: inset 0 0 0 1px var(--border-default); }
+
+/* view-cube-axes G3 (design.md 3; the picked page's live.css, resolved per tasks.md "Shared values"): the view cube,
+   drawn by view-cube.js in #cube. Everything is in the picked page's 300-unit box (the mockup slot's numbers taken 2.2
+   times into it), and .vc-box is drawn at the cube's box by one transform, scale(box / 300). --x-body is the body tone
+   (transparency 80%). Dark reads the same tokens; the shadow has its own dark take, on .vc.is-dark (the viewer's theme,
+   as the page's .dark; every rule here stays under .kcv). A phone is .vc.is-phone. The old .kcv .cube rules in
+   cad-engine.css stay unused. */
+.kcv .vc { position: absolute; inset: 0; --x-body: .2; -webkit-user-select: none; user-select: none; }
+.kcv .vc-box { position: absolute; left: 0; top: 0; width: 300px; height: 300px; transform-origin: 0 0; }
+/* The reduced-motion fade's plain wrapper (the box's full size, no 3D): opacity on the preserve-3d cube would flatten it. */
+.kcv .vc-fade { position: absolute; inset: 0; pointer-events: none; }
+/* The cube's own plane takes no pointer (it would cover the pieces' hit test); the faces and edges do, a corner its triangle. */
+.kcv .vc-cube { position: absolute; left: 99.4px; top: 99.4px; width: 101.2px; height: 101.2px; transform-style: preserve-3d; pointer-events: none; }
+/* The 26 pieces. --x-tone (0 lit to 1 away) is set from the fixed light each frame. Labels in Geist 450. */
+.kcv .vc-piece { position: absolute; left: 0; top: 0; margin: 0; padding: 0; border: 0; transform-origin: 0 0; backface-visibility: hidden;
+  cursor: pointer; color: var(--text-primary); font: 450 18.7px/1 var(--font-sans); outline: none; pointer-events: auto;
+  background: color-mix(in srgb, var(--bg-raised), var(--text-primary) calc(var(--x-tone) * 12% + var(--x-body, 0) * 14%));
+  box-shadow: inset 0 0 0 .99px color-mix(in srgb, var(--border-strong) calc(85% + var(--x-body, 0) * 15%), var(--text-secondary) calc(var(--x-body, 0) * 40%));
+  transition: transform .08s ease-out, filter .08s; }
+.kcv .vc-face { display: grid; place-items: center; }
+.kcv .vc-label { pointer-events: none; white-space: nowrap; }
+.kcv .vc-edge { background: color-mix(in srgb, var(--bg-raised), var(--text-primary) calc(var(--x-tone) * 18% + var(--x-body, 0) * 16%)); }
+/* Corners are SVG triangles: the element is clear and lets the pointer through; only the triangle takes it. */
+.kcv .vc-corner { background: transparent; box-shadow: none; pointer-events: none; overflow: visible; }
+.kcv .vc-tri { position: absolute; left: 0; top: 0; overflow: visible; display: block; }
+.kcv .vc-tri polygon { pointer-events: visiblePainted; }
+.kcv .vc-tri-line { fill: color-mix(in srgb, var(--border-strong) 85%, transparent); }
+.kcv .vc-tri-fill { fill: color-mix(in srgb, var(--bg-raised), var(--text-primary) calc(var(--x-tone) * 18% + var(--x-body, 0) * 16%)); }
+/* Hover tints a piece 30% accent; the piece nearest the view tints 16% (G4 sets .is-near); a press sinks (G4, .is-sunk). */
+.kcv .vc-face:hover, .kcv .vc-edge:hover { background: color-mix(in srgb, var(--accent) 30%, var(--bg-raised)); }
+.kcv .vc-corner:hover .vc-tri-fill { fill: color-mix(in srgb, var(--accent) 30%, var(--bg-raised)); }
+.kcv .vc-face.is-near, .kcv .vc-edge.is-near { background: color-mix(in srgb, var(--accent) 16%, var(--bg-raised)); }
+.kcv .vc-corner.is-near .vc-tri-fill { fill: color-mix(in srgb, var(--accent) 16%, var(--bg-raised)); }
+.kcv .vc-piece.is-sunk { filter: brightness(.94); }
+.kcv .vc-corner.is-sunk .vc-tri-fill { filter: brightness(.94); }
+/* The soft shadow under the cube; its shape and strength follow the view (view-cube.js render). */
+.kcv .vc-shadow { position: absolute; left: 92.8px; top: 189.6px; width: 114.4px; height: 26.4px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--text-primary) 22%, transparent), transparent); filter: blur(4.4px); opacity: 0; transition: opacity .15s; }
+/* Dark: a black shadow on its own wider pool of light, so it reads on the near-black stage. */
+.kcv .vc.is-dark .vc-shadow { background: radial-gradient(closest-side, rgba(0, 0, 0, .95) 40%, rgba(0, 0, 0, .6) 70%, transparent); filter: blur(2.64px); isolation: auto; }
+.kcv .vc.is-dark .vc-shadow::before { content: ''; position: absolute; inset: -30.8px -48.4px; border-radius: 50%; z-index: -1;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--text-primary) 16%, transparent), color-mix(in srgb, var(--text-primary) 6%, transparent) 60%, transparent); filter: blur(6.6px); }
+/* X, Y, Z in the viewer's axis colours (the triad's own 90-unit viewBox, the mockup slot). */
+.kcv .vc-triad { position: absolute; left: 51px; top: 51px; width: 198px; height: 198px; overflow: visible; pointer-events: none; }
+.kcv .vc-triad line { stroke-width: 1.4; stroke-linecap: round; }
+.kcv .vc-triad text { font: 600 7.5px/1 var(--font-sans); text-anchor: middle; }
+.kcv .vc-axis-x line, .kcv .vc-axis-x path { stroke: var(--x-axis-x); fill: var(--x-axis-x); }
+.kcv .vc-axis-x text { fill: var(--x-axis-x-text); }
+.kcv .vc-axis-y line, .kcv .vc-axis-y path { stroke: var(--x-axis-y); fill: var(--x-axis-y); }
+.kcv .vc-axis-y text { fill: var(--x-axis-y-text); }
+.kcv .vc-axis-z line, .kcv .vc-axis-z path { stroke: var(--x-axis-z); fill: var(--x-axis-z); }
+.kcv .vc-axis-z text { fill: var(--x-axis-z-text); }
+/* C10A arrows: outlined chevrons and turn arrows, 1.4 px at any size; hover tint and ink; a press fills 25% accent (G4). The
+   layer takes no pointer; only the arrows do (a chevron's circle, a turn arrow's whole curve). */
+.kcv .vc-arrows { position: absolute; left: 0; top: 0; width: 300px; height: 300px; overflow: visible; pointer-events: none; }
+.kcv .vc-arrow { pointer-events: auto; cursor: pointer; outline: none; }
+.kcv .vc-arrow-hit { fill: transparent; pointer-events: all; }
+.kcv .vc-arc-hit { fill: none; stroke: transparent; stroke-width: 24px; pointer-events: stroke; }
+.kcv .vc-arrow path { vector-effect: non-scaling-stroke; }
+.kcv .vc-arrow-shape { fill: transparent; stroke: var(--text-secondary); stroke-width: 1.4; stroke-linejoin: round; pointer-events: none; transition: fill .1s, stroke .1s, stroke-width .1s; }
+.kcv .vc-arrow:hover .vc-arrow-shape { fill: var(--state-selected); stroke: var(--text-primary); stroke-width: 2; }
+.kcv .vc-arrow.is-press .vc-arrow-shape { fill: color-mix(in srgb, var(--accent) 25%, transparent); }
+/* A phone (760 px and below) has no navigation arrows; its box is 83 px times the size (view-cube.js cubeBox). */
+.kcv .vc.is-phone .vc-arrows { display: none; }
+/* view-cube-axes G2b (KYU-302 S1A; picked/live/menu.css .x-note-line, final.css .x-line-off): Settings › Model's note
+   under Open in, wrapping to the panel's own width, and Up axis and Front greyed while they cannot be changed. */
+/* Review fix 10: 11/14 (--text-micro), as the reference cells 302-settings-model and 302-settings-view-only. */
+.kcv .settings-panel .x-note-line { margin: 2px 0 6px; padding: 0; color: var(--text-tertiary); font: var(--text-micro); contain: inline-size; }
+/* Checkpoint 3 fix: a refused save of Up and Front, while Settings is open, in the error text colour (.field-error's). */
+.kcv .settings-panel .x-note-line.is-error { color: var(--status-error); }
+.kcv .settings-panel .x-line-off .settings-label { color: var(--text-tertiary); }
+.kcv .settings-panel .x-line-off .x-select-button { opacity: .5; cursor: default; }
+/* Review fix 11: a greyed context-menu row takes no hover tint. The compiled `.kcv .row:hover:not(...)` outweighs the
+   compiled `.context-action.is-disabled:hover` reset, so every menu's greyed rows tinted; this one outweighs it. */
+.kcv .selection-context-menu .row.context-action.is-disabled:hover:not(.s-selected) { background: transparent; }
+/* view-cube-axes G5a (design.md 3, Menu; picked/live/menu.css .x10-segrow and .x-sizeblock): the context menu's new row
+   kinds, which the compiled menu rules cannot draw. The switch row: glyph, label, then the viewer's segmented control at
+   its end (Settings' .settings-seg tabs). The block row: a title line (glyph, label, value, note, a grey underlined
+   Reset in the rows' 13 px, as the reference cells), then the slider on its own row spanning the block, 10 px in from the menu's sides, drawn as Settings' sliders
+   (.tool-settings range, the same values). The phone sheet: the menu full width along the bottom, as
+   #measure-settings.is-sheet (its top corners round, its height capped by the same --x-msheet values). The value before a
+   chevron is the row's .row-meta and the axis dots colour themselves, so neither needs a rule. */
+.kcv .selection-context-menu .context-switch { display: flex; align-items: center; gap: var(--space-8); min-height: var(--control-lg); padding: var(--space-4) var(--space-8) var(--space-4) var(--space-10); box-sizing: border-box; font: var(--text-ui); color: var(--text-secondary); }
+.kcv .selection-context-menu .context-switch .row-label { flex: 1; }
+.kcv .selection-context-menu .context-segments { flex: none; }
+.kcv .selection-context-menu .context-segments .tab { flex: none; padding: 0 var(--space-8); border: 0; }
+.kcv .selection-context-menu .context-segments .tab:not(.s-active):hover { background: var(--state-hover); }
+.kcv .selection-context-menu .context-segments .tab:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.kcv .selection-context-menu .context-switch.is-disabled .context-segments { opacity: .5; }
+.kcv .selection-context-menu .context-block { display: flex; flex-direction: column; gap: var(--space-6); padding: 2px var(--space-10) var(--space-10); }
+.kcv .selection-context-menu .context-block-top { display: flex; align-items: center; gap: var(--space-8); min-height: 28px; }
+.kcv .selection-context-menu .context-block-label { color: var(--text-primary); font: var(--text-ui); }
+.kcv .selection-context-menu .context-block-value, .kcv .selection-context-menu .context-block-note { color: var(--text-secondary); font: var(--text-ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kcv .selection-context-menu .context-block-reset { margin-left: auto; border: 0; padding: 0; background: none; font: var(--text-ui); font-weight: var(--weight-base); color: var(--text-tertiary); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.kcv .selection-context-menu .context-block-reset:hover { color: var(--text-secondary); }
+.kcv .selection-context-menu .context-block-reset:disabled { opacity: .5; text-decoration-color: transparent; cursor: default; }
+.kcv .selection-context-menu .context-block-reset:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
+.kcv .selection-context-menu .context-block-range { -webkit-appearance: none; -moz-appearance: none; appearance: none; display: block; width: 100%; height: 16px; margin: 0; background: transparent; cursor: pointer; touch-action: none; }
+.kcv .selection-context-menu .context-block-range::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--accent) var(--x-fill, 0%), transparent var(--x-fill, 0%)); box-shadow: inset 0 0 0 1px var(--connector); }
+.kcv .selection-context-menu .context-block-range::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: #fff; box-shadow: var(--elevation-control), 0 0 0 1px var(--border-strong); }
+.kcv .selection-context-menu .context-block-range::-moz-range-track { height: 4px; border-radius: 2px; background: transparent; box-shadow: inset 0 0 0 1px var(--connector); }
+.kcv .selection-context-menu .context-block-range::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--accent); }
+.kcv .selection-context-menu .context-block-range::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: #fff; box-shadow: var(--elevation-control), 0 0 0 1px var(--border-strong); }
+.kcv .selection-context-menu .context-block-range:disabled { opacity: .5; cursor: default; }
+.kcv .selection-context-menu .context-block-range:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
+.kcv .selection-context-menu.is-sheet { top: auto; min-width: 0; max-width: none; max-height: min(calc(100dvh - var(--x-msheet-top-gap)), max(var(--x-msheet-min), var(--x-msheet-max))); overflow-y: auto; overscroll-behavior: contain; border-bottom: 0; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+/* The rings above in keyboard navigation mode only (card 01d's rule, as every ring inside .kcv). */
+.kcv:not(.is-kbd-nav) .selection-context-menu .context-segments .tab:focus-visible,
+.kcv:not(.is-kbd-nav) .selection-context-menu .context-block-reset:focus-visible,
+.kcv:not(.is-kbd-nav) .selection-context-menu .context-block-range:focus-visible { outline: none; }
+/* view-cube-axes G5b (picked/live/menu.css .x10-segrow .row-label, .x-cubesub): Cube Settings. The Projection label in the
+   menu rows' own weight, and the Up axis and Front lists at the reference's 180 px (the Select Other list keeps 230). */
+.kcv .selection-context-menu .context-switch .row-label { font-weight: 450; }
+.kcv .selection-context-menu.context-submenu:has([data-action^="cube-"]) { width: 180px; min-width: 180px; }
+/* Checkpoint 4 fix 1 (context-menu.js openSubmenu): on the phone sheet the Up axis and Front lists take the sheet's place,
+   at its width and at least its height, with a back row (the chevron turned to point back) above the list. */
+.kcv .selection-context-menu .context-back-glyph svg { transform: scaleX(-1); }
+/* add-live-presence (design D12; spec live-cursors). The others' pointers over the model (remote-pointers.js): a marker in
+   the sender's colour (--remote-pointer-colour, set per marker) with their name and the name of the part it is on. Solid
+   where this viewer sees that part at the point, hollow when the point is hidden or the model differs, an arrow pointing
+   off the canvas when the point is off it (--remote-pointer-angle). A solid marker's face is tinted and outlined in the
+   same colour. Drawn with the marks, under the tool row, the pill and the menus; nothing here takes the pointer. Hidden
+   from assistive tech (aria-hidden): the app's avatar stack names who is here. */
+.kcv .remote-pointers { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: var(--x-z-marks); pointer-events: none; overflow: hidden; }
+.kcv .remote-pointers[hidden], .kcv .remote-pointer[hidden] { display: none; }
+.kcv .remote-pointer-faces { position: absolute; overflow: visible; }
+.kcv .remote-pointer-faces path { stroke-linejoin: round; stroke-linecap: round; }
+.kcv .remote-pointer-faces path[data-role=fill] { fill: var(--remote-pointer-colour); fill-opacity: .22; stroke: none; }
+.kcv .remote-pointer-faces path[data-role=edge] { fill: none; stroke: var(--remote-pointer-colour); stroke-width: 2; }
+.kcv .remote-pointer { position: absolute; width: 0; height: 0; }
+.kcv .remote-pointer-glyph { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--remote-pointer-colour); box-shadow: 0 0 0 2px var(--x-mark-paper), 0 1px 3px rgba(0, 0, 0, .35); }
+.kcv .remote-pointer[data-state=hollow] .remote-pointer-glyph { background: var(--x-mark-paper); box-shadow: inset 0 0 0 2.5px var(--remote-pointer-colour), 0 0 0 1.5px var(--x-mark-paper), 0 1px 3px rgba(0, 0, 0, .35); }
+.kcv .remote-pointer[data-state=edge] .remote-pointer-glyph { left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 0; box-shadow: none; clip-path: polygon(0 0, 100% 50%, 0 100%, 30% 50%); transform: rotate(var(--remote-pointer-angle, 0deg)); }
+.kcv .remote-pointer-label { position: absolute; left: 10px; top: 8px; display: inline-flex; align-items: baseline; gap: 4px; max-width: 220px; padding: 2px 6px; border-radius: var(--radius-sm); background: var(--remote-pointer-colour); color: #fff; font: 500 11px/14px var(--font-sans); white-space: nowrap; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
+.kcv .remote-pointer[data-side=left] .remote-pointer-label { left: auto; right: 10px; }
+.kcv .remote-pointer[data-vside=up] .remote-pointer-label { top: auto; bottom: 8px; }
+.kcv .remote-pointer-name, .kcv .remote-pointer-part { overflow: hidden; text-overflow: ellipsis; }
+.kcv .remote-pointer-part { font-weight: 400; opacity: .85; }
+.kcv .remote-pointer-part::before { content: "· "; }
+.kcv .remote-pointer-part:empty { display: none; }

@@ -1,0 +1,175 @@
+/* The approver list on the sheet's menu rung (`.menu`, `.row`, `.avatar`,
+   `.input`): the search field above a scrolling list of people. */
+
+.k-mnt-v1-9 .k-approver-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-4);
+  min-width: 0;
+}
+
+/* The search box wears the field family (light.css) on its wrapper, the
+   input inside it bare: edge at rest, hover step, focus ring and halo,
+   locked fill. It keeps the menu's compact 28. */
+.k-mnt-v1-9 .k-approver-picker__search {
+  align-items: center;
+  background: var(--k-bg-surface);
+  border: 1px solid var(--k-field-border);
+  border-radius: var(--k-field-radius);
+  box-shadow: var(--k-field-shadow);
+  box-sizing: border-box;
+  color: var(--k-text-tertiary);
+  display: flex;
+  gap: var(--k-space-6);
+  min-height: var(--k-control-md);
+  outline: 2px solid transparent; /* forced colours draw this */
+  padding: 0 var(--k-field-pad);
+  transition: border-color var(--k-speed-field) var(--k-ease-out-quad),
+    box-shadow var(--k-speed-field) var(--k-ease-out-quad),
+    background-color var(--k-speed-field) var(--k-ease-out-quad),
+    outline-color var(--k-speed-field) var(--k-ease-out-quad);
+}
+
+.k-mnt-v1-9 .k-approver-picker__search:hover:not(:focus-within):has(input:enabled) {
+  border-color: var(--k-field-border-hover);
+}
+
+.k-mnt-v1-9 .k-approver-picker__search:focus-within {
+  border-color: var(--k-focus-ring);
+  box-shadow: var(--k-field-focus-shadow);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.k-mnt-v1-9 .k-approver-picker__search:has(input:disabled) {
+  background: var(--k-field-bg-muted);
+  border-color: var(--k-border-default);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.k-mnt-v1-9 .k-approver-picker__input:disabled {
+  color: var(--k-text-tertiary);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-mnt-v1-9 .k-approver-picker__search {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .k-mnt-v1-9 .k-approver-picker__search:focus-within {
+    outline-color: Highlight;
+  }
+}
+
+.k-mnt-v1-9 .k-approver-picker__search .k-icon {
+  flex: none;
+  height: 14px;
+  width: 14px;
+}
+
+.k-mnt-v1-9 .k-approver-picker__input {
+  background: transparent;
+  border: 0;
+  color: var(--k-text-primary);
+  flex: 1;
+  font: var(--k-text-ui);
+  min-width: 0;
+  outline: none;
+}
+
+.k-mnt-v1-9 .k-approver-picker__input::placeholder {
+  color: var(--k-text-placeholder);
+}
+
+.k-mnt-v1-9 .k-approver-picker__list {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(var(--k-control-lg) * 5);
+  overflow-y: auto;
+}
+
+.k-mnt-v1-9 .k-approver-picker__row {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  height: auto;
+  min-height: var(--k-control-lg);
+  padding-block: var(--k-space-4);
+  text-align: start;
+  width: 100%;
+}
+
+.k-mnt-v1-9 .k-approver-picker__row:hover:not(:disabled),
+.k-mnt-v1-9 .k-approver-picker__row:focus-visible {
+  background: var(--k-state-hover);
+  color: var(--k-text-primary);
+  outline: none;
+}
+
+.k-mnt-v1-9 .k-approver-picker__row:disabled {
+  cursor: default;
+  opacity: var(--k-soft-opacity);
+}
+
+.k-mnt-v1-9 .k-approver-picker__avatar {
+  align-items: center;
+  background: var(--k-avatar-bg);
+  border-radius: var(--k-radius-sm);
+  box-shadow: inset 0 0 0 1px var(--k-avatar-ring);
+  color: var(--k-avatar-text);
+  display: inline-flex;
+  flex: none;
+  font: var(--k-text-micro);
+  font-weight: var(--k-weight-heading);
+  height: var(--k-chip);
+  justify-content: center;
+  width: var(--k-chip);
+}
+
+.k-mnt-v1-9 .k-approver-picker__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.k-mnt-v1-9 .k-approver-picker__name {
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k-mnt-v1-9 .k-approver-picker__email {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-micro);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k-mnt-v1-9 .k-approver-picker__check {
+  color: var(--k-accent);
+  flex: none;
+  height: 14px;
+  width: 14px;
+}
+
+.k-mnt-v1-9 .k-approver-picker__empty {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  margin: 0;
+  padding: var(--k-space-8);
+}
+
+.k-mnt-v1-9 .k-approver-picker__loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-4);
+  padding: var(--k-space-4);
+}

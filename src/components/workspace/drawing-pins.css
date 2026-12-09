@@ -1,0 +1,58 @@
+/* The Issue pin drawn on a drawing (21-issues-tasks F9c, R325): the marker
+   the drawing's own pins wear, in the side card's severity colour, with the
+   pin glyph inside. `--k-drawing-pin` is the severity the marker carries. */
+.k-mnt-drawing-pin {
+  align-items: center;
+  background: var(--k-drawing-pin, var(--x-app-sev-major));
+  border: 2px solid var(--k-bg-raised);
+  border-radius: var(--k-radius-full);
+  box-shadow: var(--k-elevation-control);
+  color: var(--k-bg-raised);
+  cursor: pointer;
+  display: flex;
+  height: 22px;
+  justify-content: center;
+  transition: box-shadow 120ms ease, transform 120ms ease;
+  width: 22px;
+}
+
+.k-mnt-drawing-pin svg {
+  height: 13px;
+  width: 13px;
+}
+
+.k-mnt-drawing-pin:hover {
+  transform: scale(1.1);
+}
+
+.k-mnt-drawing-pin:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 2px;
+}
+
+/* The pin a door opened on keeps its elevation and takes the ring. */
+.k-mnt-drawing-pin[data-focused='true'] {
+  box-shadow:
+    var(--k-elevation-control),
+    0 0 0 3px color-mix(in srgb, var(--k-drawing-pin, var(--x-app-sev-major)) 35%, transparent);
+}
+
+/* The spot held while the ask is open: the viewer's own draft pin, neutral
+   until a severity is picked and then in that severity (smoothness 7). */
+.k-mnt-drawing-pin--held {
+  background: var(--k-drawing-pin, var(--k-text-tertiary));
+  border-style: dashed;
+  cursor: default;
+  height: 28px;
+  width: 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-mnt-drawing-pin {
+    transition: none;
+  }
+
+  .k-mnt-drawing-pin:hover {
+    transform: none;
+  }
+}

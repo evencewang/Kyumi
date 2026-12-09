@@ -1,0 +1,1361 @@
+/* The grid moves with the view (spec stage-grid) and changes spacing without a
+   jump (01f, G4A). Two dot levels share one tile S that the Stage writes from
+   the camera: the coarse dot in full, and the three in-between dots of the
+   next finer level (at half a tile across, down, and both) faded in by
+   --k-mnt-grid-fade as the view zooms in. They are separate layers, so the
+   coarse dot is never drawn twice. At the top of an octave the in-between dots
+   are in full and the picture is the next octave's coarse grid, so the
+   spacing never halves or doubles in one frame. Every layer is offset by the
+   camera within one tile, so all the dots pan with the cards. The dot keeps
+   the recipe's 1.2px; its colour is --k-canvas-grid (light and dark), the fade
+   mixing it toward transparent. With nothing written yet the fallbacks are the
+   recipe's own tile and dot, the in-between dots invisible. */
+.k-mnt-v1-9 .k-mnt-stage {
+  --k-mnt-grid-dot: radial-gradient(circle, var(--k-canvas-grid) 1.2px, transparent 1.2px);
+  --k-mnt-grid-between: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--k-canvas-grid) var(--k-mnt-grid-fade, 0%), transparent) 1.2px,
+    transparent 1.2px
+  );
+  background-image: var(--k-mnt-grid-dot), var(--k-mnt-grid-between),
+    var(--k-mnt-grid-between), var(--k-mnt-grid-between);
+  background-size: var(--k-mnt-grid-tile, var(--k-space-20)) var(--k-mnt-grid-tile, var(--k-space-20));
+  background-position: var(--k-mnt-grid-x, 0px) var(--k-mnt-grid-y, 0px),
+    calc(var(--k-mnt-grid-x, 0px) + var(--k-mnt-grid-half, 10px)) var(--k-mnt-grid-y, 0px),
+    var(--k-mnt-grid-x, 0px) calc(var(--k-mnt-grid-y, 0px) + var(--k-mnt-grid-half, 10px)),
+    calc(var(--k-mnt-grid-x, 0px) + var(--k-mnt-grid-half, 10px))
+      calc(var(--k-mnt-grid-y, 0px) + var(--k-mnt-grid-half, 10px));
+}
+
+/* The camera fills the stage and carries the transform the Stage writes on it.
+   Every camera change is instant (spec stage-camera): a pan, a wheel or pinch
+   zoom, the buttons, F and the opening fit all land on the frame they are made,
+   so the view never drifts under a still grid. The one exception, a rail pick
+   (01f, G3B), glides for 160 ms by writing the camera every frame in script,
+   so the grid, which reads the camera, moves with it; nothing here animates
+   it, and reduced motion makes it instant. The recipe gives
+   .k-mnt-stage__camera a transform transition at --k-speed-camera; the v1.9
+   sheet is locked, so that transition is overridden here rather than changed
+   there, in every mode — reduced motion included, which needs no camera branch
+   of its own because there is nothing left to reduce. */
+.k-mnt-stage__camera {
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+
+.k-mnt-v1-9 .k-mnt-stage__camera {
+  transition: none;
+}
+
+.mnt-browse-camera-controls {
+  align-items: center;
+  background: var(--k-bg-raised);
+  border: 1px solid var(--k-border-default);
+  border-radius: var(--k-radius-lg);
+  bottom: var(--k-space-16);
+  box-shadow: var(--k-elevation-control);
+  display: flex;
+  overflow: hidden;
+  position: absolute;
+  right: var(--k-space-16);
+  z-index: var(--k-z-sticky);
+}
+
+.k-mnt-stage__feedback {
+  background: var(--k-sev-info-bg);
+  border: 1px solid var(--k-sev-info-rim);
+  border-radius: var(--k-radius-lg);
+  bottom: var(--k-space-12);
+  box-shadow: var(--k-elevation-overlay);
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  left: 50%;
+  max-width: calc(100% - var(--k-space-24));
+  overflow-wrap: anywhere;
+  padding: var(--k-space-8) var(--k-space-12);
+  pointer-events: none;
+  position: absolute;
+  text-align: center;
+  transform: translateX(-50%);
+  width: max-content;
+  z-index: var(--k-z-sticky);
+}
+
+.mnt-browse-camera-controls button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--k-border-subtle);
+  color: var(--k-text-secondary);
+  display: inline-flex;
+  height: var(--k-control-md);
+  justify-content: center;
+  padding: 0;
+  width: var(--k-control-md);
+}
+
+.mnt-browse-camera-controls button:last-child {
+  border-right: 0;
+}
+
+.mnt-browse-camera-controls button:hover {
+  background: var(--k-state-hover);
+  color: var(--k-text-primary);
+}
+
+.mnt-browse-camera-controls button:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: -2px;
+}
+
+.mnt-browse-camera-controls svg {
+  height: var(--k-icon);
+  width: var(--k-icon);
+}
+
+.k-mnt-browse-connectors {
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  z-index: 0;
+}
+
+.k-mnt-browse-card {
+  cursor: grab;
+  min-height: 120px;
+  overflow: visible;
+  position: absolute;
+  z-index: var(--k-z-content);
+}
+
+.k-mnt-browse-card:active {
+  cursor: grabbing;
+}
+
+.k-mnt-snap-guide {
+  stroke: var(--k-focus-ring);
+  stroke-dasharray: 4 4;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Drag (2a-D1 to 2a-D14). No card carries a position transition: left and top
+   commit on the frame they are written, so a dragged parent's descendants move
+   with it on every frame and the lines stay attached to both ports through the
+   whole gesture (spec stage-drag, #66). The release lands the card on its
+   snapped position and Esc returns it to its origin on that same frame; there
+   is no returning state to travel through. In flight (data-dragging) the card
+   keeps the held lift and the overlay shadow. These sit before the selected
+   rule so a selected card keeps its ring in flight. */
+.k-mnt-v1-9 .k-mnt-browse-card {
+  transition: box-shadow var(--k-speed-gesture) var(--k-ease-out-cubic),
+    transform var(--k-speed-gesture) var(--k-ease-out-cubic);
+}
+
+.k-mnt-v1-9 .k-mnt-browse-card[data-dragging='true'] {
+  box-shadow: var(--k-elevation-overlay);
+  transform: translateY(calc(-1 * var(--k-space-2)));
+  transition: box-shadow var(--k-speed-gesture) var(--k-ease-out-cubic),
+    transform var(--k-speed-gesture) var(--k-ease-out-cubic);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-mnt-v1-9 .k-mnt-browse-card,
+  .k-mnt-v1-9 .k-mnt-browse-card[data-dragging='true'] {
+    transition: none;
+  }
+}
+
+/* The node card's picture on hover (49.6, round 49 final picks; card 4.13). Design A: a plain card as wide as the
+   node card, 8 px from its border (the anchor is the card's border box), a fixed 156 px picture area with the model scaled to fit, so it never grows taller. Animation A: opacity
+   only, in 150 ms and out 100 ms on --k-ease-out-quad; the 800 ms wait is the card's timer. It takes no pointer
+   (JC1): moving up leaves the card and the picture fades out. Under reduced motion it appears and goes at once. */
+/* The stage's picture layer (JC1): inside the camera transform, so the picture scales and pans with the stage, and
+   above every card and level on it, so the hovered card keeps its own z-index. A card with its rev tag dropdown open
+   is the one thing above it (31, round 72). */
+.k-mnt-stage__picture-layer {
+  height: 0;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  width: 0;
+  z-index: 30;
+}
+
+/* The hovered card's layout box on the stage plane; the picture hangs off it as it hung off the card. */
+.k-mnt-browse-card__picture-anchor {
+  pointer-events: none;
+  position: absolute;
+}
+
+/* In the layer the anchor copies the card's hover lift (the .k-mnt-card recipe), so the picture moves with it. */
+.k-mnt-v1-9 .k-mnt-stage__picture-layer .k-mnt-browse-card__picture-anchor {
+  transition: transform var(--k-speed-gesture) var(--k-ease-out-cubic);
+}
+
+.k-mnt-v1-9 .k-mnt-stage__picture-layer .k-mnt-browse-card__picture-anchor[data-lifted='true'] {
+  transform: translateY(calc(-1 * var(--k-space-2)));
+}
+
+.k-mnt-browse-card__picture {
+  --k-mnt-picture-gap: var(--k-space-8);
+  background: var(--k-bg-canvas);
+  border: 1px solid var(--k-panel-border);
+  border-radius: var(--k-radius-lg);
+  bottom: calc(100% + var(--k-mnt-picture-gap));
+  box-shadow: var(--k-elevation-overlay);
+  box-sizing: border-box;
+  cursor: default;
+  left: 0;
+  opacity: 0;
+  padding: var(--k-space-8);
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 100ms var(--k-ease-out-quad);
+  width: var(--k-w-node);
+}
+
+.k-mnt-browse-card__picture[data-shown='true'] {
+  opacity: 1;
+  transition: opacity 150ms var(--k-ease-out-quad);
+}
+
+/* JC2 (58.3, 58.4): no room above the card inside the stage, so it opens below with the same gap. */
+.k-mnt-browse-card__picture[data-below='true'] {
+  bottom: auto;
+  top: calc(100% + var(--k-mnt-picture-gap));
+}
+
+/* JC3 (58.3): in Dark the transparent thumbnail sits on the raised ground. */
+.dark .k-mnt-browse-card__picture {
+  background: var(--k-bg-raised);
+}
+
+.k-mnt-browse-card__picture-area {
+  align-items: center;
+  display: flex;
+  height: 156px;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.k-mnt-browse-card__picture-area img {
+  display: block;
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-mnt-browse-card__picture,
+  .k-mnt-browse-card__picture[data-shown='true'],
+  .k-mnt-v1-9 .k-mnt-stage__picture-layer .k-mnt-browse-card__picture-anchor {
+    transition: none;
+  }
+}
+
+/* Hover lift, overlay shadow and press come from the .k-mnt-card recipe; this
+   outranks its hover so a selected card keeps the ring while hovered. */
+.k-mnt-v1-9 .k-mnt-browse-card[data-selected='true'],
+.k-mnt-v1-9 .k-mnt-browse-card[data-selected='true']:hover:not(:disabled) {
+  border-color: var(--k-border-strong);
+  box-shadow: var(--k-elevation-overlay), 0 0 0 1.5px var(--k-focus-ring),
+    0 0 var(--k-space-8) var(--k-focus-halo),
+    0 0 var(--k-space-16) var(--k-focus-halo);
+}
+
+/* 01f (G2A): the pointer on a rail row glows its card(s), and a row of the
+   "On the stage" menu its card the same way (01f-follow); never the selected one. */
+.k-mnt-browse-card[data-mirror-hover='true']:not([data-selected='true']),
+.k-mnt-browse-card[data-menu-hover='true']:not([data-selected='true']) {
+  box-shadow: var(--k-elevation-overlay), 0 0 0 3px var(--k-focus-halo);
+}
+
+/* Ports (the fixture's reference-card__port) draw only where a connector
+   connects: the input where an edge enters the card, the output where at least
+   one leaves it. The Stage sets both attributes from the connector list. */
+.k-mnt-browse-card[data-port-in='true']::before,
+.k-mnt-browse-card[data-port-out='true']::after {
+  background: var(--k-bg-raised);
+  border: 1px solid var(--k-border-strong);
+  border-radius: var(--k-radius-full);
+  content: '';
+  height: 14px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  z-index: 2;
+}
+
+.k-mnt-browse-card[data-port-in='true']::before {
+  left: -7px;
+}
+
+.k-mnt-browse-card[data-port-out='true']::after {
+  right: -7px;
+}
+
+/* The count badge (R328): a part one parent holds through more than one usage.
+   It is centred on the card's bottom right corner, so half of it lies over the
+   card's edge, and it is mounted on the article rather than the face, the box
+   that does not clip. It adds nothing to the card's content or layout: the card
+   is a flex column and this is taken out of the flow.
+
+   It clears both neighbours by arithmetic. The output port sits on the card's
+   mid-line (top 50%, 14px tall): on the 121px card its box ends 43.5px above
+   the badge's top. The list node that reads "+N more" starts one column to the
+   right, 60px past the card's right edge (columnGap 356 against cardWidth 296),
+   and the badge reaches 14px past that edge, so 46px of clear stage stays
+   between them, at every zoom, since both scale with the camera.
+
+   Above the face, the blade and the card's selected ring, and below the rev
+   tag's hopper, which is z-index 3 on the open card. Not a target: presses fall
+   through to the card and to the connector under it. */
+.k-mnt-browse-card__placements {
+  align-items: center;
+  background: var(--k-bg-surface);
+  border: 1px solid var(--k-border-strong);
+  border-radius: var(--k-radius-full);
+  /* Both insets are written 1px past zero, the way the blade's are written 1px
+     short of theirs: they resolve against the article's padding box, and this
+     gives back the article's 1px border so the badge's centre lands on the
+     corner of the card as it is drawn. */
+  bottom: -1px;
+  box-sizing: border-box;
+  color: var(--k-text-secondary);
+  display: inline-flex;
+  font-family: var(--k-font-sans);
+  font-size: 15.4px;
+  font-weight: var(--k-weight-emphasis);
+  height: 28px;
+  justify-content: center;
+  line-height: 19.6px;
+  min-width: 28px;
+  padding-inline: var(--k-space-4);
+  pointer-events: none;
+  position: absolute;
+  right: -1px;
+  transform: translate(50%, 50%);
+  z-index: 2;
+}
+
+.k-mnt-browse-card__head {
+  align-items: center;
+  display: flex;
+  gap: var(--k-space-8);
+  padding: var(--k-space-10) var(--k-space-12) 0;
+}
+
+.k-mnt-browse-card__head .k-icon {
+  color: var(--k-text-secondary);
+}
+
+.k-mnt-browse-card__select {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--k-radius-sm);
+  color: inherit;
+  cursor: inherit;
+  display: flex;
+  flex: 1;
+  gap: var(--k-space-8);
+  min-width: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.k-mnt-browse-card__select:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Names never wrap (owner ruling, 9 Sep): one line, an ellipsis at the width the
+   head row leaves it. The glyph and the verbs never move, and the head row is as
+   tall with a long name as with a short one. */
+.k-mnt-browse-card__name {
+  color: var(--k-text-primary);
+  display: block;
+  flex: 1 1 auto;
+  font: var(--k-text-body);
+  font-weight: var(--k-weight-emphasis);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k-mnt-browse-card__verbs {
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+  gap: var(--k-space-4);
+}
+
+/* The revision verb keeps its width at rest and fades in on hover or
+   focus-within (the sheet's .has-reveal .reveal, at the quick speed). */
+.k-mnt-browse-card__reveal {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--k-space-4);
+  opacity: 0;
+  transition: opacity var(--k-speed-quick) var(--k-ease-out-quad);
+}
+
+.k-mnt-browse-card:hover .k-mnt-browse-card__reveal,
+.k-mnt-browse-card:focus-within .k-mnt-browse-card__reveal {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-mnt-browse-card__reveal {
+    transition: none;
+  }
+}
+
+/* The sheet's .hit.is-verb rung: a 24px cell with the 18px glyph centred. Hover
+   grounds it; press and keyboard focus take the selected ground in place of an
+   outline. A verb the runtime declined (data-declined) is the sheet's s-disabled. */
+.k-mnt-browse-card__verb {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--k-radius-sm);
+  color: var(--k-text-tertiary);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  height: var(--k-control-sm);
+  justify-content: center;
+  padding: 0;
+  transition: background-color var(--k-speed-quick) var(--k-ease-out-quad),
+    color var(--k-speed-quick) var(--k-ease-out-quad);
+  width: var(--k-control-sm);
+}
+
+.k-mnt-browse-card__verb .k-icon {
+  color: inherit;
+  height: 18px;
+  width: 18px;
+}
+
+.k-mnt-browse-card__verb:hover {
+  background: var(--k-state-hover);
+  color: var(--k-text-primary);
+}
+
+.k-mnt-browse-card__verb:active,
+.k-mnt-browse-card__verb:focus-visible {
+  background: var(--k-state-selected);
+  color: var(--k-text-primary);
+  outline: none;
+}
+
+.k-mnt-browse-card__verb[data-declined='true'],
+.k-mnt-browse-card__verb[aria-busy='true'] {
+  opacity: 0.5;
+}
+
+.k-mnt-browse-card__verb[aria-busy='true'] {
+  cursor: default;
+}
+
+/* A verb greyed with its reason as the title (R306: the plus while an older
+   revision shows): the sheet's s-disabled, with no hover ground. */
+.k-mnt-browse-card__verb[aria-disabled='true']:not([aria-busy='true']) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.k-mnt-browse-card__verb[aria-disabled='true']:hover {
+  background: transparent;
+  color: var(--k-text-tertiary);
+}
+
+/* The plus's dialog portals out; its layer on the card takes no box. */
+.k-mnt-browse-card__add-layer {
+  display: contents;
+}
+
+/* "Add component to <name>" (R306): the compact dialog about 300 wide and
+   taller than wide, the rail's three doors as full-width stacked tiles (the
+   sheet's .tile), glyph then label. */
+.k-mnt-v1-9.k-mnt-compact-dialog.k-mnt-add-component.k-dialog {
+  width: 300px;
+}
+
+.k-mnt-add-component__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-8);
+}
+
+.k-mnt-add-component__row {
+  align-items: center;
+  background: var(--k-bg-surface);
+  border: 1px solid var(--k-border-subtle);
+  border-radius: var(--k-radius-lg);
+  color: var(--k-text-primary);
+  cursor: pointer;
+  display: flex;
+  font: var(--k-text-ui);
+  gap: var(--k-space-10);
+  min-height: calc(var(--k-row-list) + var(--k-space-12));
+  padding: var(--k-space-8) var(--k-space-10);
+  text-align: left;
+  width: 100%;
+}
+
+.k-mnt-add-component__row:hover:not(:disabled) {
+  background: var(--k-state-hover);
+}
+
+.k-mnt-add-component__row:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: -2px;
+}
+
+.k-mnt-add-component__row:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.k-mnt-add-component__glyph {
+  color: var(--k-text-tertiary);
+  display: inline-flex;
+  flex: none;
+}
+
+.k-mnt-add-component__glyph svg {
+  height: var(--k-icon);
+  width: var(--k-icon);
+}
+
+.k-mnt-browse-card__meta {
+  align-items: center;
+  color: var(--k-text-tertiary);
+  display: flex;
+  font: var(--k-text-mini);
+  gap: var(--k-space-8);
+  min-width: 0;
+  padding: var(--k-space-2) var(--k-space-12) var(--k-space-8)
+    calc(var(--k-space-12) + var(--k-icon) + var(--k-space-8));
+}
+
+/* The number never truncates and the tag never wraps; if anything on the card
+   must give, it is the name above. */
+.k-mnt-browse-card__number {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* The rev tag is a control (3C-a1 to 3C-a15). At rest it is plain text beside
+   the number: no ground, no chevron. The sheet's .tag.is-hit rung sits under it
+   (a centred 24px-tall hit area); the ground wraps tag and chevron together as
+   one target without moving the text (the 1px 4px 1px 5px inset is given back
+   as margin). 01e: it reads as a button once the card is in hand: card hover,
+   keyboard focus within and an open list draw the side card's Rev outline (an inset
+   1px rim), and the tag's own hover, keyboard focus and open list add a 6%
+   ink fill. The fill is a background image over the ground, so a stale tag
+   keeps its yellow. */
+.k-mnt-browse-card__rev {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--k-radius-sm);
+  color: var(--k-text-primary);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  font: inherit;
+  gap: var(--k-space-2);
+  margin: -1px calc(-1 * var(--k-space-4)) -1px -5px;
+  padding: 1px var(--k-space-4) 1px 5px;
+  position: relative;
+  transition: box-shadow var(--k-speed-quick) var(--k-ease-out-quad),
+    color var(--k-speed-quick) var(--k-ease-out-quad);
+  white-space: nowrap;
+}
+
+.k-mnt-browse-card__rev::after {
+  content: '';
+  height: var(--k-control-sm);
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100%, var(--k-control-sm));
+}
+
+.k-mnt-browse-card__rev:focus-visible {
+  outline: none;
+}
+
+.k-mnt-browse-card:hover .k-mnt-browse-card__rev,
+.k-mnt-browse-card:has(:focus-visible) .k-mnt-browse-card__rev,
+.k-mnt-browse-card[data-revisions-open='true'] .k-mnt-browse-card__rev,
+.k-mnt-browse-card[data-menu-target='true'] .k-mnt-browse-card__rev {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k-border-strong) 60%, var(--k-border-subtle));
+}
+
+/* 3B-a, R342: the place shows a revision older than the node's latest. The
+   warning tone, on the tag and the chevron together, with the sheet's small
+   radius: currency, not severity, and no new glyph. */
+.k-mnt-browse-card__rev[data-stale='true'] {
+  background: var(--k-status-warning-bg);
+  border-radius: var(--k-radius-sm);
+  color: var(--k-status-warning);
+}
+
+.k-mnt-browse-card__rev[data-stale='true'] .k-mnt-browse-card__rev-chevron {
+  color: inherit;
+}
+
+/* 01e: the tag's own hover, keyboard focus and open list: a 6% ink fill,
+   layered over the ground (after the stale rule, whose shorthand resets it). */
+.k-mnt-browse-card__rev:hover,
+.k-mnt-browse-card__rev:focus-visible,
+.k-mnt-browse-card[data-revisions-open='true'] .k-mnt-browse-card__rev {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--k-text-primary) 6%, transparent),
+    color-mix(in srgb, var(--k-text-primary) 6%, transparent)
+  );
+}
+
+/* 06: a hovered hopper row previews its revision on the tag in tertiary ink. */
+.k-mnt-browse-card__rev[data-preview='true'] {
+  color: var(--k-text-tertiary);
+}
+
+/* 02: the 10px chevron rides the reveal rung (opacity only, nothing moves) and
+   stays visible while the layer is open, whatever the pointer does. */
+.k-mnt-browse-card__rev-chevron {
+  color: var(--k-text-tertiary);
+  display: inline-flex;
+  opacity: 0;
+  transition: opacity var(--k-speed-quick) var(--k-ease-out-quad);
+}
+
+.k-mnt-browse-card__rev-chevron .k-icon {
+  height: 10px;
+  transform: rotate(90deg);
+  width: 10px;
+}
+
+.k-mnt-browse-card:hover .k-mnt-browse-card__rev-chevron,
+.k-mnt-browse-card:focus-within .k-mnt-browse-card__rev-chevron,
+.k-mnt-browse-card[data-revisions-open='true'] .k-mnt-browse-card__rev-chevron {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-mnt-browse-card__rev,
+  .k-mnt-browse-card__rev-chevron {
+    transition: none;
+  }
+}
+
+.k-mnt-browse-card__divider {
+  background: var(--k-border-subtle);
+  flex: none;
+  height: 1px;
+}
+
+.k-mnt-browse-card__status {
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  gap: var(--k-space-8);
+  height: var(--k-control-lg);
+  padding: var(--k-space-8) var(--k-space-12);
+}
+
+/* The status slot's Blocked (R118): the Blocker kind mark in the canvas's
+   status tone, at the sheet's status-mark size. */
+.k-mnt-browse-card__blocked .k-status__mark {
+  color: var(--k-sev-info);
+}
+
+.k-mnt-browse-card__blocked .k-status__mark svg {
+  height: 13px;
+  width: 13px;
+}
+
+/* The status slot's In review, a door to the Pending window (20-uprev). */
+.k-mnt-browse-card__status-door {
+  background: transparent;
+  border: 0;
+  border-radius: var(--k-radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  padding: 0;
+}
+
+.k-mnt-browse-card__status-door:hover .k-status__label {
+  color: var(--k-text-primary);
+}
+
+.k-mnt-browse-card__status-door:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 1px;
+}
+
+.k-mnt-browse-card__foot {
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  font: var(--k-text-mini);
+  gap: var(--k-space-8);
+  height: calc(var(--k-space-16) + var(--k-space-10));
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 var(--k-space-12) var(--k-space-10);
+  white-space: nowrap;
+}
+
+.k-mnt-browse-card__issues,
+.k-mnt-browse-card__severity {
+  align-items: center;
+  display: inline-flex;
+}
+
+.k-mnt-browse-card__issues {
+  flex: none;
+  gap: var(--k-space-6);
+}
+
+.k-mnt-browse-card__severity {
+  gap: var(--k-space-2);
+}
+
+.k-mnt-browse-card__severity-dot {
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+  height: var(--k-icon);
+  justify-content: center;
+  width: var(--k-icon);
+}
+
+.k-mnt-browse-card__severity-dot::before {
+  border-radius: var(--k-radius-full);
+  content: '';
+  display: block;
+  height: 11px;
+  width: 11px;
+}
+
+.k-mnt-browse-card__severity-dot--critical::before {
+  background: var(--x-app-sev-critical);
+  box-shadow: inset 0 0 0 1px var(--x-app-sev-critical);
+}
+
+.k-mnt-browse-card__severity-dot--major::before {
+  background: var(--x-app-sev-major);
+  box-shadow: inset 0 0 0 1px var(--x-app-sev-major);
+}
+
+.k-mnt-browse-card__severity-dot--minor::before {
+  background: var(--x-app-sev-minor);
+  /* The pale fill needs its rim; the card is drawn inside the zoomed camera,
+     so the rim keeps one screen pixel at any zoom (G6a fix 9). */
+  box-shadow: inset 0 0 0 max(1px, calc(1px / var(--k-mnt-camera-zoom, 1))) var(--x-app-sev-minor);
+}
+
+.k-mnt-browse-card__severity-count,
+.k-mnt-browse-card__byline {
+  color: var(--k-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.k-mnt-browse-card__byline {
+  align-items: center;
+  display: flex;
+  flex: 1 1 auto;
+  gap: var(--k-space-4);
+  justify-content: flex-end;
+  margin-left: auto;
+  min-width: 0;
+}
+
+.k-mnt-browse-card__editor {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.k-mnt-browse-card__byline-separator,
+.k-mnt-browse-card__byline time {
+  flex: none;
+}
+
+.k-mnt-browse-list {
+  position: absolute;
+  z-index: var(--k-z-content);
+}
+
+/* The list node is a node, so it flies as a card does: the same lift, the
+   same overlay shadow, the same travel. In flight the transition names the
+   two properties that move, replacing the recipe's background transition;
+   the position itself commits on the frame it is written, as a card's does. */
+.k-mnt-browse-list[data-dragging='true'] .k-mnt-list-node {
+  box-shadow: var(--k-elevation-overlay);
+  transform: translateY(calc(-1 * var(--k-space-2)));
+  transition: box-shadow var(--k-speed-gesture) var(--k-ease-out-cubic),
+    transform var(--k-speed-gesture) var(--k-ease-out-cubic);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-mnt-browse-list[data-dragging='true'] .k-mnt-list-node {
+    transition: none;
+  }
+}
+
+/* The disclosure points up at rest and stays up while the menu is open. The
+   sheet's chevron is drawn pointing right, so it is turned once here and
+   never turned again by a state (owner, 11 Sep 2026). */
+.k-mnt-list-node__disclosure {
+  transform: rotate(-90deg);
+}
+
+/* 01f-follow: the menu opens beside the parent's cards, right of them or,
+   with no room there, left of them, its bottom level with the list node and
+   never off the stage; the component places it (data-side names the side).
+   It is chrome, not stage furniture, but it lives inside the scaled camera, so
+   it counters that scale and draws at 100% however far the camera is zoomed;
+   the origin is its own top-left corner, the point it is placed by. The menu
+   itself does not scroll: its rows do, past thirteen or where the stage is
+   too short for it (the component writes the room the stage leaves), and its
+   lists (sort, filter) hang inside it. */
+.k-mnt-browse-list__menu {
+  display: flex;
+  flex-direction: column;
+  max-height: var(--k-mnt-children-menu-room, none);
+  position: absolute;
+  transform: scale(calc(1 / var(--k-mnt-camera-zoom, 1)));
+  transform-origin: top left;
+  width: var(--k-w-menu-max);
+}
+
+/* The panel takes the focus back from its search field (Escape) as a whole;
+   it draws no ring of its own, the field and buttons inside it do. */
+.k-mnt-browse-list__menu:focus {
+  outline: none;
+}
+
+.k-mnt-browse-list__menu button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+/* The head names the list and holds the sort. It is not a menu item: no
+   hover ground, no radius, and no hairline above it. */
+.k-mnt-browse-list__head {
+  align-items: center;
+  display: flex;
+  flex: none;
+  gap: var(--k-space-8);
+  height: 28px;
+  padding: 0 var(--k-space-4) 0 var(--k-space-8);
+}
+
+.k-mnt-browse-list__title {
+  color: var(--k-text-secondary);
+  font: var(--k-text-ui);
+}
+
+/* The borderless sort dropdown (printed CSS .x-select). */
+.k-mnt-browse-list__menu .k-mnt-browse-list__select {
+  align-items: center;
+  border-radius: var(--k-radius-sm);
+  color: var(--k-text-secondary);
+  display: inline-flex;
+  flex: none;
+  font: var(--k-text-mini);
+  gap: 2px;
+  height: 22px;
+  padding: 0 4px 0 6px;
+  white-space: nowrap;
+}
+
+/* A sort or filter button and the list that hangs from it. */
+.k-mnt-browse-list__anchor {
+  display: inline-flex;
+  flex: none;
+  position: relative;
+}
+
+.k-mnt-browse-list__anchor--sort {
+  margin-left: auto;
+}
+
+.k-mnt-browse-list__menu .k-mnt-browse-list__select:hover {
+  background: var(--k-state-hover);
+}
+
+.k-mnt-browse-list__select svg {
+  height: 12px;
+  width: 12px;
+}
+
+.k-mnt-browse-list__select-chevron {
+  transform: rotate(90deg);
+}
+
+/* The search field (printed CSS .x-searchrow), a framed field of the family
+   (light.css .k-field-frame, 02b-5): edge, hover, focus ring and halo come
+   from there; it keeps its compact 30. */
+.k-mnt-browse-list__search {
+  align-items: center;
+  color: var(--k-text-tertiary);
+  display: flex;
+  flex: none;
+  gap: 6px;
+  height: 30px;
+  margin: 2px 4px 6px;
+  padding: 0 8px;
+}
+
+.k-mnt-browse-list__search input {
+  flex: 1;
+  font: var(--k-text-ui);
+}
+
+/* The tool row: the three-state "All" box on the left, "Filter" on the right
+   (printed CSS .x-iconbtn). The filter names what is set and takes the
+   pressed fill. */
+.k-mnt-browse-list__tools {
+  align-items: center;
+  display: flex;
+  flex: none;
+  gap: 2px;
+  justify-content: space-between;
+  padding: 0 4px 4px;
+}
+
+.k-mnt-browse-list__menu .k-mnt-browse-list__tool {
+  align-items: center;
+  border-radius: var(--k-radius-sm);
+  color: var(--k-text-secondary);
+  display: inline-flex;
+  flex: none;
+  font: var(--k-text-mini);
+  gap: 4px;
+  height: 26px;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+.k-mnt-browse-list__menu .k-mnt-browse-list__tool:hover:not(:disabled) {
+  background: var(--k-state-hover);
+}
+
+.k-mnt-browse-list__menu .k-mnt-browse-list__tool:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.k-mnt-browse-list__menu .k-mnt-browse-list__tool[data-pressed='true'] {
+  background: var(--k-state-selected);
+  color: var(--k-text-primary);
+}
+
+.k-mnt-browse-list__all .k-checkbox {
+  margin-right: 4px;
+}
+
+/* The rows scroll past thirteen (32 high each), or sooner where the stage
+   caps the menu; the rest of the menu stays. */
+.k-mnt-browse-list__rows {
+  flex: 0 1 auto;
+  max-height: calc(13 * var(--k-control-lg));
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.k-mnt-browse-list__rows .k-menu__item {
+  width: 100%;
+}
+
+.k-mnt-browse-list__rows .k-menu__item:hover {
+  background: var(--k-state-hover);
+  color: var(--k-text-primary);
+}
+
+/* A row reads left to right: the checkbox that says whether the child is
+   drawn, the kind glyph, the name, then its open issues, number and revision. */
+.k-mnt-browse-list__menu .k-checkbox {
+  flex: none;
+}
+
+.k-mnt-browse-list__glyph {
+  color: var(--k-text-tertiary);
+  flex: none;
+}
+
+.k-mnt-browse-list__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k-mnt-browse-list__name mark {
+  background: var(--k-focus-halo);
+  border-radius: 2px;
+  color: inherit;
+}
+
+.k-mnt-browse-list__meta {
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.k-mnt-browse-list__issues {
+  align-items: center;
+  color: var(--k-status-warning);
+  display: inline-flex;
+  font: var(--k-text-mini);
+  gap: 2px;
+}
+
+.k-mnt-browse-list__issues svg {
+  height: 12px;
+  width: 12px;
+}
+
+.k-mnt-browse-list__number {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  font-variant-numeric: tabular-nums;
+}
+
+.k-mnt-browse-list__rev {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+}
+
+.k-mnt-browse-list__empty {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  padding: 14px 8px;
+  text-align: center;
+}
+
+/* The foot counts the children on the stage (printed CSS .x-foot), at its
+   right; an editor's "Reset to assembly order" sits at its left (01f-order, 6A). */
+.k-mnt-browse-list__foot {
+  align-items: center;
+  border-top: 1px solid var(--k-border-subtle);
+  color: var(--k-text-tertiary);
+  display: flex;
+  flex: none;
+  font: var(--k-text-mini);
+  gap: var(--k-space-8);
+  margin-top: 4px;
+  padding: 6px 8px 2px;
+}
+
+.k-mnt-browse-list__count {
+  margin-left: auto;
+}
+
+.k-mnt-browse-list__menu .k-mnt-browse-list__reset {
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Arranging (01f-order, the printed CSS "card 01f-order" block): an editor
+   drags a row by the row itself; its checkbox still ticks. A six-dot grip
+   shows on row hover as the hint. The lifted row rides over the list, raised,
+   and the rows part to open a full row gap (--k-state-hover, which shows in
+   dark) where it will land. The whole row is the handle, so the whole row
+   takes no touch panning: an editor's rows do not scroll by touch (desktop
+   only today; revisit with touch support). */
+.k-mnt-browse-list__menu[data-arrange='true'] .k-mnt-browse-list__rows .k-menu__item {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.k-mnt-browse-list__menu[data-arrange='true'] .k-mnt-browse-list__rows .k-checkbox {
+  cursor: pointer;
+}
+
+.k-mnt-browse-list__menu[data-dragging='true'],
+.k-mnt-browse-list__menu[data-dragging='true'] * {
+  cursor: grabbing !important;
+}
+
+.k-mnt-browse-list__grip {
+  color: var(--k-text-tertiary);
+  flex: none;
+  height: 14px;
+  margin: 0 -4px 0 -6px;
+  opacity: 0;
+  width: 14px;
+}
+
+.k-mnt-browse-list__rows .k-menu__item:hover .k-mnt-browse-list__grip,
+.k-mnt-browse-list__lift .k-mnt-browse-list__grip {
+  opacity: 1;
+}
+
+.k-mnt-browse-list__menu .k-mnt-browse-list__lift {
+  background: var(--k-bg-raised);
+  border-radius: var(--k-radius-sm);
+  box-shadow: var(--k-elevation-overlay);
+  color: var(--k-text-primary);
+  left: 2px;
+  pointer-events: none;
+  position: absolute;
+  right: 2px;
+  z-index: 3;
+}
+
+.k-mnt-browse-list__gap {
+  background: var(--k-state-hover);
+  border-radius: var(--k-radius-sm);
+  flex: none;
+  margin: 0 4px;
+}
+
+/* The sort and filter lists hang inside the menu (printed CSS .x-pop), each
+   from its own button: just below it, their right edges level. */
+.k-mnt-browse-list__pop {
+  background: var(--k-bg-raised);
+  border: 1px solid var(--k-border-default);
+  border-radius: var(--k-radius-lg);
+  box-shadow: var(--k-elevation-overlay);
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--k-space-2));
+  width: 180px;
+  z-index: 1;
+}
+
+.k-mnt-browse-list__pop-head {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  padding: 4px 8px 2px;
+}
+
+.k-mnt-browse-list__menu .k-mnt-browse-list__pop-item {
+  align-items: center;
+  border-radius: var(--k-radius-sm);
+  color: var(--k-text-primary);
+  display: flex;
+  font: var(--k-text-ui);
+  gap: 8px;
+  height: 28px;
+  padding: 0 8px;
+  width: 100%;
+}
+
+.k-mnt-browse-list__menu .k-mnt-browse-list__pop-item:hover {
+  background: var(--k-state-hover);
+}
+
+.k-mnt-browse-list__menu .k-mnt-browse-list__pop-item[data-on='true'] {
+  background: var(--k-state-selected);
+}
+
+.k-mnt-browse-list__pop-tick {
+  color: var(--k-text-secondary);
+  height: 12px;
+  margin-left: auto;
+  width: 12px;
+}
+
+.k-mnt-browse-list__pop-separator {
+  border-top: 1px solid var(--k-border-subtle);
+  margin: 4px 0;
+}
+
+/* Where a hidden child's card would appear, on the camera plane, while its
+   row is under the pointer (printed CSS .x-insert). */
+.k-mnt-browse-list__goes-here {
+  border-top: 2px dashed var(--k-focus-ring);
+  height: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: var(--k-z-content);
+}
+
+.k-mnt-browse-list__goes-here-label {
+  background: var(--k-bg-raised);
+  border: 1px solid var(--k-border-default);
+  border-radius: var(--k-radius-sm);
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+  left: 8px;
+  padding: 1px 6px;
+  position: absolute;
+  top: -11px;
+  white-space: nowrap;
+}
+
+.k-mnt-browse-stage__empty-note {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  left: var(--k-space-16);
+  margin: 0;
+  pointer-events: none;
+  position: absolute;
+  top: var(--k-space-16);
+}
+
+.k-mnt-browse-stage__import {
+  align-items: center;
+  color: var(--k-text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  font: var(--k-text-mini);
+  gap: var(--k-space-8);
+  left: var(--k-space-16);
+  max-width: calc(100% - (var(--k-space-16) * 2));
+  position: absolute;
+  top: var(--k-space-16);
+  z-index: 2;
+}
+
+.k-mnt-browse-stage__import-error {
+  color: var(--k-status-error);
+  flex-basis: 100%;
+}
+
+/* 01g: the card whose right-click menu is open wears its hover look (its own
+   attribute, not :hover and not the mirrored hover): the lift, the overlay
+   shadow and the revealed verbs. The selected card keeps its ring. */
+.k-mnt-v1-9 .k-mnt-browse-card[data-menu-target='true']:not([data-selected='true']) {
+  box-shadow: var(--k-elevation-overlay);
+  transform: translateY(calc(-1 * var(--k-space-2)));
+}
+
+.k-mnt-browse-card[data-menu-target='true'] .k-mnt-browse-card__reveal,
+.k-mnt-browse-card[data-menu-target='true'] .k-mnt-browse-card__rev-chevron {
+  opacity: 1;
+}
+
+/* 01g review: a "+N more" list node whose right-click menu is open wears its
+   own hover look; one whose menu of children is open keeps its pressed look. */
+.k-mnt-v1-9 .k-mnt-browse-list[data-menu-target='true'] .k-mnt-list-node:not(:disabled):not([aria-expanded='true']) {
+  background: var(--k-state-hover);
+}
+
+/* 01g: "Show on canvas" pulses the card it brought into view. */
+.k-mnt-browse-card[data-pulse='true'] {
+  animation: k-mnt-pulse-card 1.2s var(--k-ease-out-quad);
+}
+
+@keyframes k-mnt-pulse-card {
+  0%, 60% { box-shadow: var(--k-elevation-overlay), 0 0 0 3px var(--k-focus-halo), 0 0 0 1.5px var(--k-focus-ring); }
+  100% { box-shadow: var(--k-elevation-raised); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-mnt-browse-card[data-pulse='true'] {
+    animation-duration: 0.01ms;
+  }
+}
+
+/* 01g (G1A): the focused path's chip, a pill at the stage's top centre. */
+.k-mnt-focus-chip {
+  align-items: center;
+  background: var(--k-bg-raised);
+  border: 1px solid var(--k-panel-border);
+  border-radius: var(--k-radius-full);
+  box-shadow: var(--k-elevation-overlay);
+  color: var(--k-text-secondary);
+  display: inline-flex;
+  font: var(--k-text-ui);
+  gap: var(--k-space-8);
+  left: 50%;
+  max-width: calc(100% - 2 * var(--k-space-16));
+  padding: var(--k-space-4) var(--k-space-4) var(--k-space-4) var(--k-space-12);
+  position: absolute;
+  top: var(--k-space-12);
+  transform: translateX(-50%);
+  z-index: 20;
+}
+
+.k-mnt-focus-chip__glyph {
+  color: var(--k-text-tertiary);
+  flex: none;
+  height: 16px;
+  width: 16px;
+}
+
+.k-mnt-focus-chip__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k-mnt-focus-chip__text strong {
+  color: var(--k-text-primary);
+  font-weight: var(--k-weight-emphasis);
+}
+
+.k-mnt-focus-chip__all,
+.k-mnt-focus-chip__close {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--k-radius-full);
+  color: var(--k-text-primary);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-emphasis);
+  height: var(--k-control-md);
+  justify-content: center;
+  padding: 0 var(--k-space-8);
+}
+
+.k-mnt-focus-chip__close {
+  color: var(--k-text-tertiary);
+  padding: 0;
+  width: var(--k-control-md);
+}
+
+.k-mnt-focus-chip__close .k-icon {
+  height: 16px;
+  width: 16px;
+}
+
+.k-mnt-focus-chip__all:hover,
+.k-mnt-focus-chip__close:hover {
+  background: var(--k-state-hover);
+}
+
+.k-mnt-focus-chip__all:focus-visible,
+.k-mnt-focus-chip__close:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: -2px;
+}

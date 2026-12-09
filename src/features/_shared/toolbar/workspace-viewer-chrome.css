@@ -1,0 +1,232 @@
+.k-engineering-viewport {
+  container: engineering-viewport / inline-size;
+}
+
+.k-viewer-navigation-position {
+  position: absolute;
+  bottom: var(--k-space-20);
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+/* Keep the island above the 90px gizmo and its 10px bottom inset on narrow stages. */
+@container engineering-viewport (max-width: 600px) {
+  .k-viewer-navigation-position[data-view-mode='3d'] {
+    bottom: calc(100px + var(--k-space-12));
+  }
+
+  /* Icons only on a narrow stage, in the node and revision viewer (Jimmy,
+     23 Sep 2026): labelled tools keep their icon, tooltip and accessible
+     name, and take the icon button's size. */
+  .k-viewer-navigation--icons-when-narrow .k-viewer-tool__label {
+    display: none;
+  }
+
+  .k-viewer-navigation--icons-when-narrow .k-viewer-tool--labelled.k-button {
+    padding: 0;
+    width: var(--k-control-md);
+  }
+}
+
+.k-viewer-navigation,
+.k-viewer-markup-toolbar {
+  align-items: center;
+  background: var(--k-bg-surface);
+  color: var(--k-text-secondary);
+  display: flex;
+  font: var(--k-text-ui);
+  gap: var(--k-space-4);
+  min-width: 0;
+}
+
+.k-viewer-navigation {
+  border: 1px solid var(--k-border-default);
+  border-radius: var(--k-radius-xl);
+  box-shadow: var(--k-elevation-canvas);
+  gap: var(--k-space-6);
+  max-width: 100%;
+  padding: var(--k-space-6);
+}
+
+.k-viewer-navigation__tools,
+.k-viewer-navigation__color,
+.k-viewer-markup-toolbar__tools,
+.k-viewer-markup-toolbar__actions {
+  align-items: center;
+  display: flex;
+  gap: var(--k-space-4);
+  min-width: 0;
+}
+
+.k-viewer-navigation__tools,
+.k-viewer-markup-toolbar__tools {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.k-viewer-navigation__color,
+.k-viewer-markup-toolbar__actions {
+  flex: none;
+}
+
+.k-viewer-navigation__color {
+  position: relative;
+}
+
+.k-viewer-navigation__tools,
+.k-viewer-navigation__color {
+  gap: var(--k-space-6);
+}
+
+.k-viewer-markup-toolbar {
+  border-bottom: 1px solid var(--k-border-default);
+  flex: none;
+  height: var(--k-row-group);
+  padding-inline: var(--k-space-16);
+}
+
+.k-viewer-control {
+  display: inline-flex;
+  flex: none;
+}
+
+.k-viewer-tool.k-button {
+  border-radius: var(--k-radius-sm);
+  height: var(--k-control-md);
+  padding-inline: var(--k-space-8);
+}
+
+.k-viewer-tool.k-icon-button {
+  padding: 0;
+  width: var(--k-control-md);
+}
+
+.k-viewer-tool.k-button[aria-pressed='true']:not(:disabled) {
+  background: var(--k-state-selected);
+  color: var(--k-text-primary);
+}
+
+.k-viewer-tool.k-button:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: -2px;
+}
+
+.k-viewer-toolbar-separator {
+  background: var(--k-border-default);
+  flex: none;
+  height: var(--k-space-16);
+  margin-inline: var(--k-space-4);
+  width: 1px;
+}
+
+.k-viewer-color-popover {
+  bottom: calc(100% + var(--k-space-16));
+  position: absolute;
+  right: 0;
+  z-index: 30;
+}
+
+.k-viewer-color-controls {
+  align-items: center;
+  background: var(--k-bg-raised);
+  border: 1px solid var(--k-border-default);
+  border-radius: var(--k-radius-lg);
+  box-shadow: var(--k-elevation-overlay);
+  display: flex;
+  gap: var(--k-space-8);
+  padding: var(--k-space-10);
+}
+
+.k-viewer-color-swatch {
+  border: 1px solid var(--k-border-strong);
+  border-radius: var(--k-radius-full);
+  flex: none;
+  height: var(--k-chip);
+  padding: 0;
+  width: var(--k-chip);
+}
+
+.k-viewer-color-swatch[aria-pressed='true'],
+.k-viewer-color-swatch[data-selected='true'] {
+  border-color: var(--k-accent);
+  box-shadow: 0 0 0 2px var(--k-bg-surface), 0 0 0 3px var(--k-accent);
+}
+
+.k-viewer-color-swatch:focus-visible,
+.k-viewer-color-swatch:focus-within {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 3px;
+}
+
+.k-viewer-color-swatch:disabled,
+.k-viewer-color-swatch[data-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.k-viewer-color-custom {
+  cursor: pointer;
+  display: flex;
+  position: relative;
+}
+
+/* Per-tool markup options (colour, stroke width, and Shape's kind). Portalled
+   under the toolbar button, so it positions itself and stacks its rows. */
+.k-viewer-markup-options {
+  align-items: stretch;
+  flex-direction: column;
+  gap: var(--k-space-8);
+  position: fixed;
+  z-index: 100;
+}
+
+.k-viewer-markup-options__row {
+  align-items: center;
+  display: flex;
+  gap: var(--k-space-8);
+}
+
+.k-viewer-markup-options__label {
+  color: var(--k-text-secondary);
+  flex: none;
+  font: var(--k-text-mini);
+  min-width: 52px;
+}
+
+.k-viewer-markup-options__value {
+  color: var(--k-text-secondary);
+  flex: none;
+  font: var(--k-text-mini);
+  min-width: 24px;
+  text-align: right;
+}
+
+/* Keyboard shortcuts, listed from the markup row's More menu. Two plain
+   columns: the key on the left, what it does on the right. */
+.k-viewer-shortcuts__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-8);
+  font: var(--k-text-ui);
+  margin: 0;
+}
+
+.k-viewer-shortcuts__row {
+  align-items: baseline;
+  display: flex;
+  gap: var(--k-space-12);
+}
+
+.k-viewer-shortcuts__row dt {
+  color: var(--k-text-primary);
+  flex: none;
+  min-width: 56px;
+}
+
+.k-viewer-shortcuts__row dd {
+  color: var(--k-text-secondary);
+  margin: 0;
+}

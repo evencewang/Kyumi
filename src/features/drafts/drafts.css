@@ -1,0 +1,248 @@
+/* The drafts window (R105) on the sheet's dialog recipe: its head, body and
+   foot are k-mnt-uprev-dialog's; the tiles are the sheet's `.tile` rung,
+   three across, with New draft on the dashed rim. */
+
+.k-mnt-v1-9 .k-drafts-window__glyph {
+  color: var(--k-text-secondary);
+  flex: none;
+  height: 16px;
+  width: 16px;
+}
+
+.k-mnt-v1-9 .k-drafts-window__standing {
+  align-items: baseline;
+  display: inline-flex;
+  flex: none;
+  gap: var(--k-space-4);
+  font: var(--k-text-mini);
+}
+
+.k-mnt-v1-9 .k-drafts-window__standing strong {
+  color: var(--k-text-primary);
+  font-weight: var(--k-weight-heading);
+}
+
+.k-mnt-v1-9 .k-drafts-window__standing span {
+  color: var(--k-text-tertiary);
+}
+
+.k-mnt-v1-9 .k-drafts-window__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--k-space-8);
+}
+
+.k-mnt-v1-9 .k-drafts-window__tiles {
+  display: grid;
+  gap: var(--k-space-8);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.k-mnt-v1-9 .k-drafts-window__tile {
+  align-items: flex-start;
+  background: var(--k-bg-surface);
+  border: 1px solid var(--k-border-subtle);
+  border-radius: var(--k-radius-lg);
+  display: flex;
+  gap: var(--k-space-6);
+  min-height: 60px;
+  min-width: 0;
+  padding: var(--k-space-8) var(--k-space-6) var(--k-space-8) var(--k-space-10);
+  position: relative;
+}
+
+.k-mnt-v1-9 .k-drafts-window__tile:hover {
+  background: var(--k-state-hover);
+}
+
+.k-mnt-v1-9 .k-drafts-window__tile[data-pending] {
+  opacity: var(--k-soft-opacity);
+}
+
+.k-mnt-v1-9 .k-drafts-window__tile-glyph {
+  color: var(--k-text-tertiary);
+  flex: none;
+  height: 14px;
+  margin-top: 3px;
+  width: 14px;
+}
+
+.k-mnt-v1-9 .k-drafts-window__open,
+.k-mnt-v1-9 .k-drafts-window__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.k-mnt-v1-9 .k-drafts-window__open {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  text-align: start;
+}
+
+/* The whole tile is the open target: the button's hit covers the rung. */
+.k-mnt-v1-9 .k-drafts-window__open::after {
+  border-radius: var(--k-radius-lg);
+  content: '';
+  inset: 0;
+  position: absolute;
+}
+
+.k-mnt-v1-9 .k-drafts-window__open:focus-visible {
+  outline: none;
+}
+
+.k-mnt-v1-9 .k-drafts-window__open:focus-visible::after {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 1px;
+}
+
+.k-mnt-v1-9 .k-drafts-window__title {
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-emphasis);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k-mnt-v1-9 .k-drafts-window__line {
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The rename field's hint, the stage foot's words, in place of the line. */
+.k-mnt-v1-9 .k-drafts-window__hint {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The rename field: the field family's look at the tile's compact 24. */
+.k-mnt-v1-9 .k-drafts-window__field {
+  height: var(--k-control-sm);
+  min-height: var(--k-control-sm);
+}
+
+/* The ⋯ sits over the open target, above its hit. */
+.k-mnt-v1-9 .k-drafts-window__more {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--k-radius-sm);
+  color: var(--k-text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  height: var(--k-control-sm);
+  justify-content: center;
+  position: relative;
+  width: var(--k-control-sm);
+  z-index: 1;
+}
+
+.k-mnt-v1-9 .k-drafts-window__more:hover {
+  background: var(--k-state-hover);
+}
+
+.k-mnt-v1-9 .k-drafts-window__more:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 1px;
+}
+
+.k-mnt-v1-9 .k-drafts-window__tile--new {
+  border-style: dashed;
+  padding: 0;
+}
+
+.k-mnt-v1-9 .k-drafts-window__new {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--k-radius-lg);
+  color: var(--k-text-secondary);
+  cursor: pointer;
+  display: flex;
+  flex: 1;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-emphasis);
+  gap: var(--k-space-6);
+  justify-content: center;
+  min-height: 58px;
+}
+
+.k-mnt-v1-9 .k-drafts-window__new .k-icon {
+  height: 14px;
+  width: 14px;
+}
+
+.k-mnt-v1-9 .k-drafts-window__new:disabled {
+  cursor: default;
+  opacity: var(--k-soft-opacity);
+}
+
+.k-mnt-v1-9 .k-drafts-window__new:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 1px;
+}
+
+.k-mnt-v1-9 .k-drafts-window__error {
+  color: var(--k-status-error);
+  font: var(--k-text-mini);
+  margin: 0;
+}
+
+@media (max-width: 599px) {
+  .k-mnt-v1-9 .k-drafts-window__tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The stage-foot message (R151): the sheet's scoped toast, centred at the
+   stage's foot above the camera controls; success for a send back or an
+   approve, info for a line that moved or an ask withdrawn. */
+.k-mnt-v1-9 .k-drafts-foot {
+  align-items: center;
+  background: var(--k-status-success-bg);
+  border: 1px solid var(--k-status-success-rim);
+  border-radius: var(--k-radius-lg);
+  bottom: calc(var(--k-space-12) + var(--k-control-sm));
+  box-shadow: var(--k-elevation-overlay);
+  color: var(--k-text-primary);
+  display: flex;
+  font: var(--k-text-ui);
+  gap: var(--k-space-8);
+  left: 50%;
+  max-width: calc(100% - var(--k-space-24));
+  padding: var(--k-space-6) var(--k-space-6) var(--k-space-6) var(--k-space-12);
+  position: absolute;
+  transform: translateX(-50%);
+  width: 420px;
+  z-index: var(--k-z-sticky);
+}
+
+.k-mnt-v1-9 .k-drafts-foot[data-kind='moved'],
+.k-mnt-v1-9 .k-drafts-foot[data-kind='withdrawn'] {
+  background: var(--k-sev-info-bg);
+  border-color: var(--k-sev-info-rim);
+  padding-block: var(--k-space-8);
+}
+
+.k-mnt-v1-9 .k-drafts-foot__text {
+  flex: 1;
+  min-width: 0;
+}

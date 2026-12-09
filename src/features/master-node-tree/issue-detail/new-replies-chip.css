@@ -1,0 +1,41 @@
+/* The new-reply chip (issue-cards spec, "The new-reply chip"): the last item
+   in the replies' scroller, held to the scroller's bottom edge over the list,
+   so it sits above the pin line under the scroller. The holder has no height
+   and gives back the Comments face's space-12 gap (side-card.css), so it
+   takes no room in the list and nothing moves when the chip comes or goes.
+   The chip stands up out of the holder. */
+.mnt-issue-new-replies {
+  align-items: flex-end;
+  bottom: var(--k-space-8);
+  display: flex;
+  flex: none;
+  height: 0;
+  justify-content: center;
+  margin-top: calc(-1 * var(--k-space-12));
+  pointer-events: none;
+  position: sticky;
+  z-index: var(--k-z-content);
+}
+
+/* The approved sketch: the inverse pill (the primary button's fill, dark in
+   light and light in dark), raised off the list, on the small control rung. */
+.mnt-issue-new-replies__chip.k-button {
+  box-shadow: var(--k-elevation-raised);
+  flex: none;
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+  gap: var(--k-space-4);
+  height: var(--k-control-sm);
+  padding: 0 var(--k-space-10);
+  pointer-events: auto;
+}
+
+.mnt-issue-new-replies__chip.k-button:focus-visible {
+  box-shadow: var(--k-elevation-raised), 0 0 0 3px var(--k-focus-halo);
+}
+
+/* The reply the chip brings into view stops a space-12 clear of the
+   scroller's foot. */
+.k-mnt-side-card__replies > .k-mnt-side-card__reply {
+  scroll-margin-bottom: var(--k-space-12);
+}

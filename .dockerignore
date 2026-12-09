@@ -1,0 +1,16 @@
+.git
+.github
+.circleci
+.claude
+**/node_modules
+**/dist
+.env*
+self-host/.env*
+self-host/backups
+test
+openspec
+docs
+lab-fixtures
+
+backend
+packages/three-viewport-gizmo

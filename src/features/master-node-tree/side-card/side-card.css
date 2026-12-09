@@ -1,0 +1,3761 @@
+.k-mnt-side-card {
+  background: var(--k-bg-surface);
+  border-left: 1px solid var(--k-border-default);
+  box-sizing: border-box;
+  color: var(--k-text-primary);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  font: var(--k-text-ui);
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  width: var(--k-w-side-card);
+}
+
+.k-mnt-side-card[data-mode='overlay'] {
+  box-shadow: var(--k-elevation-overlay);
+  inset: 0 0 0 auto;
+  max-width: calc(100vw - var(--k-space-24));
+  position: fixed;
+  transform: translateX(100%);
+  transition: transform var(--k-speed-drag) var(--k-ease-out-cubic);
+  width: min(var(--k-w-side-card), calc(100vw - var(--k-space-24)));
+  z-index: var(--k-z-overlay);
+}
+
+.k-mnt-side-card[data-mode='overlay'][data-open='true'] {
+  transform: translateX(0);
+}
+
+@starting-style {
+  .k-mnt-side-card[data-mode='overlay'][data-open='true'] {
+    transform: translateX(100%);
+  }
+}
+
+.mnt-side-card-runtime {
+  flex: none;
+  height: 100%;
+  min-height: 0;
+}
+
+.mnt-side-card-dialog.k-dialog {
+  animation-name: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  display: block;
+  height: 100dvh;
+  inset: 0;
+  max-width: none;
+  padding: 0;
+  pointer-events: none;
+  transform: none;
+  transition-property: none;
+  translate: none;
+  width: 100vw;
+}
+
+.mnt-side-card-dialog .k-mnt-side-card {
+  pointer-events: auto;
+}
+
+.mnt-side-card-dialog__overlay {
+  background: color-mix(in srgb, var(--k-canvas-ground) 24%, transparent);
+}
+
+/* Pencil, Rev and close centre across the name and its number line (01a). */
+.k-mnt-side-card__header {
+  align-items: center;
+  display: flex;
+  flex: none;
+  gap: var(--k-space-6);
+  padding: var(--k-space-12) var(--k-space-10) var(--k-space-8) var(--k-space-16);
+}
+
+.k-mnt-side-card .k-mnt-side-card__header > * {
+  align-self: center;
+  margin-top: 0;
+}
+
+.k-mnt-side-card__identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.k-mnt-side-card__identity h2 {
+  display: -webkit-box;
+  font: var(--k-text-label);
+  font-weight: var(--k-weight-emphasis);
+  margin: 0;
+  overflow: hidden;
+  text-wrap: pretty;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.k-mnt-side-card__spec {
+  color: var(--k-text-tertiary);
+  font-family: var(--k-font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  line-height: 14px;
+}
+
+/* 01a: the name renames in place where Edit node is offered. */
+.k-mnt-side-card__identity h2[hidden] {
+  display: none;
+}
+
+.k-mnt-side-card__identity h2[data-renamable='true'] {
+  cursor: text;
+}
+
+/* The part number on its own line under the name; no number, no line. */
+.k-mnt-side-card__number {
+  display: block;
+  margin-top: 2px;
+}
+
+.k-mnt-side-card__rename {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--k-radius-sm);
+  color: var(--k-text-tertiary);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  height: 24px;
+  justify-content: center;
+  padding: 0;
+  width: 24px;
+}
+
+.k-mnt-side-card__rename .k-icon {
+  height: 13px;
+  width: 13px;
+}
+
+.k-mnt-side-card__rename:hover {
+  background: var(--k-state-hover);
+  color: var(--k-text-primary);
+}
+
+.k-mnt-side-card__rename:focus-visible {
+  box-shadow: 0 0 0 1px var(--k-focus-ring), 0 0 0 4px var(--k-focus-halo);
+  color: var(--k-text-primary);
+  outline: none;
+}
+
+/* Editing: the full name, growing and wrapping, ringed. */
+.k-mnt-side-card__name-field {
+  background: var(--k-bg-surface);
+  border: 1px solid var(--k-focus-ring);
+  border-radius: var(--k-radius-sm);
+  box-shadow: 0 0 0 3px var(--k-focus-halo);
+  box-sizing: border-box;
+  color: var(--k-text-primary);
+  display: block;
+  field-sizing: content;
+  font: var(--k-text-label);
+  font-weight: var(--k-weight-emphasis);
+  margin: -3px -6px 0;
+  outline: 0;
+  overflow: hidden;
+  padding: 2px 6px;
+  resize: none;
+  width: calc(100% + 12px);
+}
+
+.k-mnt-side-card__name-hint,
+.k-mnt-side-card__name-error {
+  font: var(--k-text-mini);
+  margin-top: 6px;
+}
+
+.k-mnt-side-card__name-hint {
+  color: var(--k-text-tertiary);
+}
+
+.k-mnt-side-card__name-error {
+  color: var(--k-status-error);
+}
+
+.k-mnt-side-card__standing {
+  background: var(--k-fill-subtle);
+  border-radius: var(--k-radius-full);
+  color: var(--k-text-secondary);
+  flex: none;
+  font-size: 11px;
+  height: var(--k-tag);
+  line-height: var(--k-tag);
+  padding: 0 var(--k-space-6);
+}
+
+.k-mnt-side-card__revision {
+  align-self: flex-start;
+  border-radius: var(--k-radius-sm);
+  flex: none;
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+  gap: var(--k-space-2);
+  height: var(--k-control-sm);
+  margin-top: 1px;
+  padding: 0 var(--k-space-4) 0 var(--k-space-8);
+}
+
+.k-mnt-side-card__revision .k-icon {
+  color: var(--k-text-tertiary);
+  height: 11px;
+  transform: rotate(90deg);
+  width: 11px;
+}
+
+/* The head's rev button opens the stage card's drop-down (prototype
+   revRowsFor), hung under the button from its right edge. */
+.k-mnt-side-card__revision-picker {
+  align-self: flex-start;
+  flex: none;
+  position: relative;
+}
+
+.k-mnt-side-card__revision-picker .k-mnt-revision-hopper {
+  left: auto;
+  right: 0;
+  width: 300px;
+  z-index: calc(var(--k-z-content) + 1);
+}
+
+.k-mnt-side-card__revision-unavailable {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  padding-top: var(--k-space-4);
+}
+
+.k-mnt-side-card__hit {
+  align-items: center;
+  border-radius: var(--k-radius-sm);
+  color: var(--k-text-tertiary);
+  display: inline-flex;
+  flex: none;
+  height: var(--k-control-sm);
+  justify-content: center;
+  min-height: var(--k-control-sm);
+  min-width: var(--k-control-sm);
+  padding: 0;
+  width: var(--k-control-sm);
+}
+
+.k-mnt-side-card__hit:hover:not(:disabled) {
+  background: var(--k-state-hover);
+  color: var(--k-text-primary);
+}
+
+.k-mnt-side-card__hit:active:not(:disabled),
+.k-mnt-side-card__hit:focus-visible {
+  background: var(--k-state-selected);
+  color: var(--k-text-primary);
+}
+
+.k-mnt-side-card__tabs-overflow {
+  margin-left: auto;
+}
+
+.k-mnt-side-card__preview {
+  align-items: center;
+  background-color: var(--k-bg-canvas);
+  background-image: radial-gradient(circle, var(--k-canvas-grid) 1px, transparent 1.2px);
+  background-size: 20px 20px;
+  border-radius: var(--k-radius-lg);
+  box-shadow: inset 0 0 0 1px var(--k-border-subtle);
+  display: flex;
+  flex: none;
+  height: 172px;
+  justify-content: center;
+  margin: 0 var(--k-space-16);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Card 4.11 (R3-5A): the model's thumbnail on the preview's ground, whole and centred, under the switcher, the
+   expand hit and the pill. */
+.k-mnt-side-card__preview-image {
+  display: block;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* 5.19 (71.7 B): the view the switcher left keeps its picture loaded but hidden, so a switch back is instant. */
+.k-mnt-side-card__preview-image[hidden] {
+  display: none;
+}
+
+/* 62.27: a preview that holds the model's picture paints the node card picture's solid ground (4.13): the canvas
+   ground, the raised ground in Dark (JC3, 58.3), so the dotted grid no longer shows through the transparent thumbnail
+   (3.8c). It holds while the picture loads or is missing too, so the ground never changes under the picture. A 2D-only
+   preview holds the drawing's page picture on the same ground (4.14b); only the empty preview keeps the grid. */
+.k-mnt-side-card__preview[data-ground='picture'] {
+  background-image: none;
+}
+
+.dark .k-mnt-side-card__preview[data-ground='picture'] {
+  background-color: var(--k-bg-raised);
+}
+
+/* Card 4.14 (49.7, round 49 final picks; board port-mockups/round49/picked/side-card-preview-hover): the picture opens
+   the view it shows. Group 1 B: a 6 px blur under the canvas colour at 40%. Group 2 C: a pill with the view's icon.
+   Group 3 A: centred, the switcher, expand hit and pin count kept above the button. Group 4: the states as drawn.
+   Group 5 B, soft rise: blur and scrim 160 ms ease-out-quad; the label fades and rises 4 px, 160 ms ease-out-cubic
+   after 40 ms; out 100 ms with no delay. The filter makes the picture a stacking context, so it is sent below the
+   overlays inside the isolated preview. */
+.k-mnt-side-card__preview {
+  --k-mnt-preview-open-blur: 6px;
+  --k-mnt-preview-open-scrim: 40%;
+  --k-mnt-preview-open-in: 160ms;
+  --k-mnt-preview-open-label-delay: 40ms;
+  --k-mnt-preview-open-rise: 4px;
+  isolation: isolate;
+}
+
+.k-mnt-side-card__preview-image {
+  position: relative;
+  transition: filter var(--k-speed-quick) var(--k-ease-out-quad);
+  z-index: -1;
+}
+
+.k-mnt-side-card__preview-open {
+  all: unset;
+  align-items: center;
+  background-color: transparent;
+  border-radius: inherit;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  position: absolute;
+  transition: background-color var(--k-speed-quick) var(--k-ease-out-quad);
+}
+
+.k-mnt-side-card__preview:has(
+    .k-mnt-side-card__preview-open:is(:hover, :focus-visible, :active):not([aria-disabled='true'])
+  )
+  .k-mnt-side-card__preview-image {
+  filter: blur(var(--k-mnt-preview-open-blur));
+  transition: filter var(--k-mnt-preview-open-in) var(--k-ease-out-quad);
+}
+
+.k-mnt-side-card__preview-open:is(:hover, :focus-visible, :active):not([aria-disabled='true']) {
+  background-color: color-mix(in srgb, var(--k-bg-canvas) var(--k-mnt-preview-open-scrim), transparent);
+  transition: background-color var(--k-mnt-preview-open-in) var(--k-ease-out-quad);
+}
+
+/* The pill: the secondary button look (raised, control shadow), the view's icon, then the words. */
+.k-mnt-side-card__preview-open-label {
+  align-items: center;
+  background: var(--k-bg-raised);
+  border-radius: var(--k-radius-full);
+  box-shadow: var(--k-elevation-control);
+  box-sizing: border-box;
+  color: var(--k-text-primary);
+  display: inline-flex;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-emphasis);
+  gap: var(--k-space-6);
+  height: var(--k-control-md);
+  opacity: 0;
+  padding: 0 var(--k-space-12);
+  pointer-events: none;
+  transform: translateY(var(--k-mnt-preview-open-rise));
+  transition:
+    opacity var(--k-speed-quick) var(--k-ease-out-quad),
+    transform var(--k-speed-quick) var(--k-ease-out-quad),
+    box-shadow var(--k-speed-quick) var(--k-ease-out-quad),
+    translate var(--k-speed-quick) var(--k-ease-out-quad);
+  white-space: nowrap;
+}
+
+.k-mnt-side-card__preview-open:is(:hover, :focus-visible, :active):not([aria-disabled='true'])
+  .k-mnt-side-card__preview-open-label {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--k-mnt-preview-open-in) var(--k-ease-out-cubic) var(--k-mnt-preview-open-label-delay),
+    transform var(--k-mnt-preview-open-in) var(--k-ease-out-cubic) var(--k-mnt-preview-open-label-delay),
+    box-shadow var(--k-speed-quick) var(--k-ease-out-quad),
+    translate var(--k-speed-quick) var(--k-ease-out-quad);
+}
+
+.k-mnt-side-card__preview-open-label .k-icon {
+  flex: none;
+  height: var(--k-icon);
+  width: var(--k-icon);
+}
+
+/* Pressed, held until the viewer opens: the scrim deepens by 18%, the pill takes the selected tint and dips 1 px as
+   app buttons do. */
+.k-mnt-side-card__preview-open:active:not([aria-disabled='true']) {
+  background-color: color-mix(
+    in srgb,
+    var(--k-bg-canvas) calc(var(--k-mnt-preview-open-scrim) + 18%),
+    transparent
+  );
+}
+
+.k-mnt-side-card__preview-open:active:not([aria-disabled='true']) .k-mnt-side-card__preview-open-label {
+  box-shadow: var(--k-elevation-control), inset 0 0 0 999px var(--k-state-selected);
+  translate: 0 1px;
+}
+
+/* Keyboard focus: the MNT card ring, inside the preview's edge. */
+.k-mnt-side-card__preview-open:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: -2px;
+}
+
+/* Disabled: no blur, no scrim; the label says what is missing, the title carries the side card's reason. */
+.k-mnt-side-card__preview-open[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+.k-mnt-side-card__preview-open[aria-disabled='true']:is(:hover, :focus-visible) .k-mnt-side-card__preview-open-label {
+  background: var(--k-fill-subtle);
+  box-shadow: inset 0 0 0 1px var(--k-border-default);
+  color: var(--k-text-tertiary);
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-mnt-side-card__preview-image,
+  .k-mnt-side-card__preview-open,
+  .k-mnt-side-card__preview-open-label {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* The sheet's `.segmented.is-raised` rung: the subtle fill under two small
+   label-only tabs, the live one raised on the control elevation. The track
+   is as round as its pills, and the pills sit a space-2 apart as they sit
+   inside it, so a hover tints only its own pill and never meets the live
+   one. */
+.k-mnt-side-card__preview-switcher {
+  align-items: center;
+  background: var(--k-fill-subtle);
+  border-radius: var(--k-radius-full);
+  display: inline-flex;
+  gap: var(--k-space-2);
+  left: var(--k-space-6);
+  padding: var(--k-space-2);
+  position: absolute;
+  top: var(--k-space-6);
+}
+
+/* The rung again, seated in a head or a face instead of over the preview.
+   Every reuse of the switcher outside the preview carries this, which drops
+   the corner the rule above paints in and leaves the markup's own place. */
+.k-mnt-side-card__switcher--inline {
+  left: auto;
+  position: relative;
+  top: auto;
+}
+
+.k-mnt-side-card__preview-tab {
+  border-radius: var(--k-radius-full);
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+  gap: 0;
+  height: var(--k-control-sm);
+  min-height: var(--k-control-sm);
+  padding: 0 var(--k-space-8);
+}
+
+/* The app button dips 1px on press; on the rung the labels stay put. */
+.k-mnt-side-card__preview-tab:active {
+  translate: none;
+}
+
+/* The rung carries three roles now: a pressed toggle (the buckets), a
+   selected tab (the issue view's faces) and a checked radio (the tasks
+   filter). One look answers all three (G4 fix 13). */
+.k-mnt-side-card__preview-switcher .k-mnt-side-card__preview-tab[aria-pressed='true'],
+.k-mnt-side-card__preview-switcher .k-mnt-side-card__preview-tab[aria-selected='true'],
+.k-mnt-side-card__preview-switcher .k-mnt-side-card__preview-tab[aria-checked='true'] {
+  background: var(--k-bg-raised);
+  box-shadow: var(--k-elevation-control);
+  color: var(--k-text-primary);
+}
+
+.k-mnt-side-card__preview-switcher
+  .k-mnt-side-card__preview-tab[aria-pressed='true']:hover:not(:disabled),
+.k-mnt-side-card__preview-switcher
+  .k-mnt-side-card__preview-tab[aria-selected='true']:hover:not(:disabled),
+.k-mnt-side-card__preview-switcher
+  .k-mnt-side-card__preview-tab[aria-checked='true']:hover:not(:disabled) {
+  background: var(--k-bg-raised);
+}
+
+/* The pressed half is where the keyboard usually sits, and the rules above
+   set `box-shadow` on it, so `.k-button:focus-visible` never lands. Each of
+   the three switchers gives its pressed half the ring its unpressed twin
+   already shows, from a selector that carries the same weight and comes
+   after. This one keeps the raised look it paints with the same shadow. */
+.k-mnt-side-card__preview-switcher
+  .k-mnt-side-card__preview-tab[aria-pressed='true']:focus-visible,
+.k-mnt-side-card__preview-switcher
+  .k-mnt-side-card__preview-tab[aria-selected='true']:focus-visible,
+.k-mnt-side-card__preview-switcher
+  .k-mnt-side-card__preview-tab[aria-checked='true']:focus-visible {
+  box-shadow: var(--k-elevation-control), 0 0 0 3px var(--k-focus-halo);
+}
+
+.k-mnt-side-card__preview-expand {
+  position: absolute;
+  right: var(--k-space-6);
+  top: var(--k-space-6);
+}
+
+/* The count pill: the three severity marks with their open-thread counts,
+   raised on the canvas ground at the preview's bottom centre. */
+.k-mnt-side-card__preview-pill {
+  align-items: center;
+  background: var(--k-bg-raised);
+  border-radius: var(--k-radius-full);
+  bottom: var(--k-space-6);
+  box-shadow: var(--k-elevation-control);
+  display: inline-flex;
+  gap: var(--k-space-8);
+  height: var(--k-control-sm);
+  left: 50%;
+  padding: 0 var(--k-space-8);
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.k-mnt-side-card__severity {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--k-space-2);
+}
+
+.k-mnt-side-card__severity-mark {
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+  height: var(--k-icon);
+  justify-content: center;
+  width: var(--k-icon);
+}
+
+.k-mnt-side-card__severity-mark::before {
+  border-radius: var(--k-radius-full);
+  content: '';
+  display: block;
+  height: 11px;
+  width: 11px;
+}
+
+.k-mnt-side-card__severity-mark--critical::before {
+  background: var(--x-app-sev-critical);
+  box-shadow: inset 0 0 0 1px var(--x-app-sev-critical);
+}
+
+.k-mnt-side-card__severity-mark--major::before {
+  background: var(--x-app-sev-major);
+  box-shadow: inset 0 0 0 1px var(--x-app-sev-major);
+}
+
+.k-mnt-side-card__severity-mark--minor::before {
+  background: var(--x-app-sev-minor);
+  box-shadow: inset 0 0 0 1px var(--x-app-sev-minor);
+}
+
+.k-mnt-side-card__severity-mark--unknown::before {
+  background: var(--k-fill-subtle);
+  box-shadow: inset 0 0 0 1px var(--k-border-default);
+}
+
+/* The sheet's `.count` rung. */
+.k-mnt-side-card__count {
+  color: var(--k-text-tertiary);
+  flex: none;
+  font: var(--k-text-mini);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--k-weight-base);
+}
+
+.k-mnt-side-card__preview-empty {
+  gap: var(--k-space-6);
+  min-height: 0;
+  padding: var(--k-space-12);
+}
+
+.k-mnt-side-card__empty-escape {
+  display: inline-flex;
+  padding-top: var(--k-space-2);
+}
+
+.k-mnt-side-card__collaborators {
+  align-items: center;
+  display: flex;
+  flex: none;
+  min-height: var(--k-row-list);
+  padding: var(--k-space-8) var(--k-space-16);
+}
+
+.k-mnt-side-card__avatars {
+  display: flex;
+}
+
+/* The sheet's `.avatar` rung: the avatar fill and ink with the inset ring. */
+.k-mnt-side-card__avatar {
+  align-items: center;
+  background: var(--k-avatar-bg);
+  border: 0;
+  border-radius: var(--k-radius-full);
+  box-shadow: inset 0 0 0 1px var(--k-avatar-ring);
+  color: var(--k-avatar-text);
+  display: inline-flex;
+  flex: none;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-heading);
+  height: var(--k-control-md);
+  justify-content: center;
+  width: var(--k-control-md);
+}
+
+/* `.avatar-stack`: the 2px surface halo that cuts each face out of the one
+   behind it, and the 4px overlap on every face after the first. */
+.k-mnt-side-card__avatar-stack {
+  box-shadow: 0 0 0 2px var(--k-bg-surface), inset 0 0 0 1px var(--k-avatar-ring);
+}
+
+.k-mnt-side-card__avatar-stack + .k-mnt-side-card__avatar-stack {
+  margin-left: calc(var(--k-space-4) * -1);
+}
+
+.k-mnt-side-card__edited {
+  flex: 0 1 auto;
+  margin-left: auto;
+  min-width: 0;
+  overflow: hidden;
+  padding-left: var(--k-space-8);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k-mnt-side-card__regions {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.k-mnt-side-card__tabs {
+  align-items: center;
+  display: flex;
+  flex: none;
+  gap: var(--k-space-4);
+  margin: 0 var(--k-space-16) var(--k-space-8);
+  min-width: 0;
+}
+
+.k-mnt-side-card__tabs [role='tab'] {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: var(--k-radius-full);
+  color: var(--k-text-secondary);
+  display: inline-flex;
+  flex: none;
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+  height: var(--k-control-sm);
+  padding: 0 var(--k-space-8);
+}
+
+.k-mnt-side-card__tabs [role='tab'][aria-selected='true'] {
+  background: var(--k-bg-raised);
+  box-shadow: var(--k-elevation-control);
+  color: var(--k-text-primary);
+}
+
+.k-mnt-side-card__tabs [role='tab'].k-mnt-side-card__tab-glyph {
+  justify-content: center;
+  padding: 0;
+  width: var(--k-control-sm);
+}
+
+.k-mnt-side-card__tabs [role='tab'] .k-icon {
+  height: 13px;
+  width: 13px;
+}
+
+.k-mnt-side-card__tab-count {
+  color: var(--k-text-tertiary);
+  flex: none;
+  font: var(--k-text-mini);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--k-weight-base);
+  margin-left: var(--k-space-4);
+}
+
+.k-mnt-side-card__regions > [role='tabpanel'] {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* A takeover is the card under the head: a flat column, edge to edge and down
+   to the card's foot, with no box of its own. Its only hairline is the one
+   `.k-mnt-takeover__head` draws. The card is a fixed width and clips what
+   leaves it, so nothing inside may take its content's width: a flex item's
+   `min-width` is `auto` until it is said otherwise, and a long title or an
+   unbroken URL would push the column, and everything under it, past the
+   card's right edge (G4 fix 3). */
+.k-mnt-side-card__takeover-frame {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* The card draws its own region frame (MNT Side Card v2 3A-a, 4A-a, 6A-a):
+   a hairline box at the large radius, inset 16 from the card's sides and
+   bottom, its head, body and foot inside. The shared design-system region
+   recipe is a bordered fixed-size box for the standalone canvas frames and
+   is not used here. */
+.k-mnt-side-card__region {
+  min-width: 0;
+  background: none;
+  border: 1px solid var(--k-border-subtle);
+  border-radius: var(--k-radius-lg);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 0 var(--k-space-16) var(--k-space-16);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.k-mnt-side-card__region-head {
+  align-items: center;
+  color: var(--k-text-tertiary);
+  display: flex;
+  flex: none;
+  font: var(--k-text-micro);
+  font-weight: var(--k-weight-emphasis);
+  letter-spacing: 0.06em;
+  min-height: var(--k-row-group);
+  padding: 0 var(--k-space-12);
+  text-transform: uppercase;
+}
+
+.k-mnt-side-card__region-body {
+  flex: 1;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    var(--k-text-primary) calc(100% - var(--k-space-20)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    var(--k-text-primary) calc(100% - var(--k-space-20)),
+    transparent
+  );
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 var(--k-space-12);
+}
+
+.k-mnt-side-card__region-foot {
+  gap: var(--k-space-8);
+  align-items: center;
+  display: flex;
+  flex: none;
+  padding: var(--k-space-4) var(--k-space-12);
+}
+
+.k-mnt-side-card__region-meta {
+  align-items: center;
+  color: var(--k-text-tertiary);
+  display: flex;
+  font: var(--k-text-micro);
+  font-weight: var(--k-weight-base);
+  letter-spacing: normal;
+  margin-left: auto;
+  text-transform: none;
+}
+
+/* B3-1: the Issues head is the control. The preview rung again, seated in the
+   head rather than over the canvas on the inline modifier above: Open ·
+   Closed with their counts (Archived is the glyph at the head's right end,
+   E1), each pill as wide as its words, the checked one raised by the rung's
+   own checked rule. Counted labels at the width of the widest would crowd
+   the head beside the verbs, so this rung carries no knob. */
+
+/* The Issues list's search with one Filter beside it and the chips (LIST-02,
+   E1), between the head and the scrolling list: they stay while the
+   list scrolls, and the search keeps its focus while a filtered read is out.
+   Their own rules are the viewer list's (viewer-takeover.css). The search
+   row sits 8px under the switch row: the head centres the 28px switch in
+   its 36px, and this adds 4px (CF8). */
+.k-mnt-side-card__region-controls {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--k-space-8);
+  min-width: 0;
+  padding: var(--k-space-4) var(--k-space-12) var(--k-space-8);
+}
+
+/* The faces' knob rung splits its track into equal halves, so the knob is
+   exactly the live half: a hover tints only its own half, never the knob. */
+.k-mnt-side-card__issue-faces {
+  display: inline-grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+}
+
+/* §2.10: the issue view's faces sit on the same rung under the head, with a
+   knob of their own. */
+.k-mnt-side-card__issue-faces-bar {
+  border-bottom: 1px solid var(--k-border-subtle);
+  display: flex;
+  flex: none;
+  padding: var(--k-space-6) var(--k-space-12);
+}
+
+.k-mnt-side-card__issue-face-knob {
+  background: var(--k-bg-raised);
+  border-radius: var(--k-radius-full);
+  bottom: var(--k-space-2);
+  box-shadow: var(--k-elevation-control);
+  left: var(--k-space-2);
+  position: absolute;
+  top: var(--k-space-2);
+  transition: transform var(--k-speed-quick) var(--k-ease-out-quad);
+  width: calc((100% - 3 * var(--k-space-2)) / 2);
+}
+
+.k-mnt-side-card__issue-face-knob[data-face='tasks'] {
+  transform: translateX(calc(100% + var(--k-space-2)));
+}
+
+.k-mnt-side-card__issue-faces {
+  min-width: 0;
+}
+
+.k-mnt-side-card__issue-faces .k-mnt-side-card__preview-tab {
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The knob under the halves paints the raised look, so the selected tab
+   keeps only its colour. */
+.k-mnt-side-card__issue-faces .k-mnt-side-card__preview-tab[aria-selected='true'] {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* A hover leaves the selected half to the knob: no second raised shape. */
+.k-mnt-side-card__issue-faces
+  .k-mnt-side-card__preview-tab[aria-selected='true']:hover:not(:disabled) {
+  background: transparent;
+}
+
+/* The faces knob does the same, so its selected half reads the ring the same way. */
+.k-mnt-side-card__issue-faces
+  .k-mnt-side-card__preview-tab[aria-selected='true']:focus-visible {
+  box-shadow: 0 0 0 3px var(--k-focus-halo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-mnt-side-card__issue-face-knob {
+    transition: none;
+  }
+}
+
+.k-mnt-side-card__menu-tick {
+  color: var(--k-text-tertiary);
+  height: 12px;
+  margin-left: auto;
+  width: 12px;
+}
+
+/* The foot verb: full width at the large radius, primary ink. The Threads
+   foot and the Files foot (4A-a's "Upload File") share it. */
+.k-mnt-side-card__add-thread,
+.k-mnt-side-card__upload-file {
+  border-radius: var(--k-radius-lg);
+  color: var(--k-text-primary);
+  font-weight: var(--k-weight-emphasis);
+  gap: var(--k-space-6);
+  width: 100%;
+}
+
+.k-mnt-side-card__add-thread .k-icon,
+.k-mnt-side-card__upload-file .k-icon {
+  height: 14px;
+  width: 14px;
+}
+
+/* The router's rows take the button's width, stacked above it (item 14). */
+.k-mnt-side-card__upload-menu {
+  width: var(--anchor-width);
+}
+
+.k-mnt-side-card__foot-note {
+  color: var(--k-text-tertiary);
+  flex: 1;
+  font: var(--k-text-mini);
+  padding: var(--k-space-8) var(--k-space-12);
+  text-align: center;
+}
+
+.k-mnt-side-card__empty-reason {
+  color: var(--k-text-tertiary);
+  font: var(--k-weight-base) var(--k-text-mini);
+  max-width: 46ch;
+}
+
+.k-mnt-side-card__region-state {
+  align-items: center;
+  color: var(--k-text-tertiary);
+  display: flex;
+  flex-direction: column;
+  font: var(--k-text-mini);
+  gap: var(--k-space-8);
+  padding: var(--k-space-24) var(--k-space-16);
+}
+
+.k-mnt-side-card__region-state .k-mnt-loading {
+  width: 100%;
+}
+
+/* No side inset: the tiles span the row, from the search field's left edge
+   to the Filter button's right edge (5.25, batch-3 F4). */
+.k-mnt-side-card__tile-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-8);
+  list-style: none;
+  margin: 0;
+  padding: var(--k-space-10) 0;
+}
+
+/* The sheet's `.tile` rung: the hairline box on the surface, a column of the
+   head row and the inset meta line. */
+.k-mnt-side-card__tile {
+  background: var(--k-bg-surface);
+  border: 1px solid var(--k-border-subtle);
+  border-radius: var(--k-radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-6);
+  padding: var(--k-space-8) var(--k-space-10);
+  text-align: left;
+  width: 100%;
+}
+
+button.k-mnt-side-card__tile {
+  color: inherit;
+  cursor: pointer;
+  font: var(--k-text-ui);
+}
+
+button.k-mnt-side-card__tile:hover {
+  background: var(--k-state-hover);
+}
+
+.k-mnt-side-card__tile[aria-current='true'] {
+  background: var(--k-state-selected);
+  border-color: var(--k-border-strong);
+}
+
+.k-mnt-side-card__tile:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: -2px;
+}
+
+.k-mnt-side-card__tile-head {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--k-space-8);
+}
+
+.k-mnt-side-card__tile-glyph {
+  color: var(--k-text-tertiary);
+  display: inline-flex;
+  flex: none;
+  margin-top: 1px;
+}
+
+.k-mnt-side-card__kind-glyph {
+  height: var(--k-icon);
+  width: var(--k-icon);
+}
+
+/* A tile's kind glyph in its severity's colour (G5c, "A · Coloured glyph"):
+   the rim tokens are the darker variants in light and the plain colours in
+   dark, so one rule covers both; no severity keeps the tertiary grey. */
+.k-mnt-side-card__tile-glyph[data-severity='critical'] {
+  color: var(--x-app-sev-critical);
+}
+
+.k-mnt-side-card__tile-glyph[data-severity='major'] {
+  color: var(--x-app-sev-major);
+}
+
+.k-mnt-side-card__tile-glyph[data-severity='minor'] {
+  color: var(--x-app-sev-minor);
+}
+
+/* The corner marks share the sheet icon rung. */
+.k-mnt-side-card__tile-mark {
+  color: var(--k-text-tertiary);
+  display: inline-flex;
+  flex: none;
+}
+
+.k-mnt-side-card__tile-mark svg {
+  height: var(--k-icon);
+  width: var(--k-icon);
+}
+
+.k-mnt-side-card__tile-mark--file svg {
+  height: var(--k-icon);
+  width: var(--k-icon);
+}
+
+/* An unread tile (G5c, d 4, 1C): a 1px bright teal rim and a faint
+   see-through teal fill instead of the old corner dot, in both themes. The
+   hover shade lies over the tint rather than replacing it (EF3). */
+.k-mnt-side-card__tile[data-unread='true'] {
+  background: var(--k-ai-selected);
+  border-color: var(--k-teal-bright);
+}
+
+button.k-mnt-side-card__tile[data-unread='true']:hover {
+  background: linear-gradient(var(--k-state-hover), var(--k-state-hover)), var(--k-ai-selected);
+}
+
+.mnt-viewer-issue-list__row-head,
+.mnt-viewer-issue-list__row-meta {
+  align-items: center;
+  display: flex;
+}
+
+/* A viewer tile, as the canvas's: the kind glyph in its severity's colour,
+   the title and the pin mark; the byline; then the reply and task counts at
+   the right (EF1). */
+.mnt-viewer-issue-list__row-head,
+.mnt-viewer-issue-list__row-meta {
+  gap: var(--k-space-6);
+  width: 100%;
+}
+
+/* The kind glyph takes the canvas tile's glyph column: the title starts
+   24px in, and the byline and the counts row start under the title. */
+.mnt-viewer-issue-list__row-head {
+  align-items: flex-start;
+  gap: var(--k-space-8);
+}
+
+.mnt-viewer-issue-list__items .k-mnt-side-card__tile > .mnt-viewer-issue-list__row-byline,
+.mnt-viewer-issue-list__items .k-mnt-side-card__tile > .mnt-viewer-issue-list__row-meta {
+  padding-left: var(--k-space-24);
+}
+
+.mnt-viewer-issue-list__row-head > strong {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mnt-viewer-issue-list__row-byline,
+.mnt-viewer-issue-list__row-meta {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+}
+
+.mnt-viewer-issue-list__row-byline {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mnt-viewer-issue-list__row-meta {
+  justify-content: flex-end;
+}
+
+.mnt-viewer-issue-list__row-counts {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.k-mnt-side-card__tile-title {
+  color: var(--k-text-primary);
+  display: -webkit-box;
+  flex: 1;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-emphasis);
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* The meta line clears the glyph column rather than sitting under it, and
+   wraps inside the tile: a part that does not fit takes the next line, so
+   nothing runs past the tile's edge (a1 note "Comments spill out the
+   border"). */
+.k-mnt-side-card__tile-meta {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-space-4);
+  min-width: 0;
+  padding-left: var(--k-space-24);
+}
+
+/* No part of the meta line is wider than the line itself. */
+.k-mnt-side-card__tile-meta > * {
+  max-width: 100%;
+}
+
+/* The tile's one slot (R38) rides the meta row's end, and moves to the next
+   line, still at the end, when the row has no room left for it. */
+.k-mnt-side-card__tile-slot {
+  flex: none;
+  margin-left: auto;
+}
+
+/* The meta text keeps to one line: a long outcome truncates with an
+   ellipsis and carries its full text as the tooltip (smoothness 5). It may
+   shrink, which the `.count` rung it also wears does not allow, and it
+   never pushes the closed tick onto a line of its own. */
+.k-mnt-side-card__tile-line {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k-mnt-side-card__tile-tick + .k-mnt-side-card__tile-line {
+  max-width: calc(100% - 12px - var(--k-space-4));
+}
+
+/* The rows of the pressed bucket are still out: the last ones stay where
+   they are, on the sheet's dim rung, so nothing jumps (smoothness 3). */
+.k-mnt-side-card__tile-list[data-dimmed='true'] {
+  opacity: 0.5;
+}
+
+/* A first read: tiles of the rung the rows will take (smoothness 4). */
+.k-mnt-side-card__tile--loading {
+  gap: var(--k-space-6);
+}
+
+.k-mnt-side-card__tile-skeleton-title {
+  height: var(--k-space-16);
+  width: 70%;
+}
+
+.k-mnt-side-card__tile-skeleton-meta {
+  height: var(--k-space-12);
+  margin-left: var(--k-space-24);
+  width: 40%;
+}
+
+/* The close the person just made, said once under the list: the word, the
+   separator, and the quiet verb that switches the pill to Closed. */
+.k-mnt-side-card__region-note {
+  align-items: center;
+  color: var(--k-text-tertiary);
+  display: flex;
+  flex: none;
+  font: var(--k-text-mini);
+  padding: 0 var(--k-space-12);
+}
+
+.k-mnt-side-card__closed-note {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--k-space-4);
+}
+
+.k-mnt-side-card__closed-note-verb {
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+  height: var(--k-control-sm);
+  min-height: var(--k-control-sm);
+  padding: 0 var(--k-space-4);
+}
+
+/* A closed thread spends its meta line on the tick and who closed it. */
+.k-mnt-side-card__tile-meta .k-mnt-side-card__tile-tick {
+  color: var(--k-text-tertiary);
+  height: 12px;
+  width: 12px;
+}
+
+/* The Files region (MNT Side Card v2 4A-a). The body runs flush so the
+   square group header spans it; the rows sit in a padded column beneath. */
+.k-mnt-side-card__region-body--flush {
+  padding: 0;
+}
+
+/* The sheet's `.row-group`: square, at the group height, with the strong top
+   hairline and the count at its right. The first one's hairline sits under
+   the region head. */
+.k-mnt-side-card__row-group {
+  align-items: center;
+  border-top: 1px solid var(--k-border-strong);
+  color: var(--k-text-secondary);
+  display: flex;
+  flex: none;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-base);
+  gap: var(--k-space-8);
+  height: var(--k-row-group);
+  margin: 0;
+  padding: 0 var(--k-space-12);
+}
+
+.k-mnt-side-card__row-group .k-mnt-side-card__count {
+  margin-left: auto;
+}
+
+/* The rows' padded column under a group header (4 8 8). */
+.k-mnt-side-card__file-list {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  padding: var(--k-space-4) var(--k-space-8) var(--k-space-8);
+}
+
+/* The sheet's `.row.row-44`: 44px, inset and rounded, the hover ground on
+   the whole row. The open control fills the row and the verb slot sits
+   beside it, so the verbs are never nested in the row's own button. */
+.k-mnt-side-card__file-row {
+  align-items: center;
+  border-radius: var(--k-radius-lg);
+  color: var(--k-text-secondary);
+  display: flex;
+  flex: none;
+  gap: var(--k-space-8);
+  height: var(--k-row-list);
+  padding: 0 var(--k-space-8);
+}
+
+.k-mnt-side-card__file-row:hover {
+  background: var(--k-state-hover);
+}
+
+/* An empty 2D/3D slot (R248) reads its name in tertiary ink and takes no
+   hover while nothing can be put in it. */
+.k-mnt-side-card__file-row--empty:not([data-pickable]):hover {
+  background: transparent;
+}
+
+.k-mnt-side-card__file-row--empty .k-mnt-side-card__row-label {
+  color: var(--k-text-tertiary);
+}
+
+.k-mnt-side-card__file-open {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--k-radius-sm);
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex: 1;
+  font: var(--k-text-ui);
+  gap: var(--k-space-8);
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.k-mnt-side-card__file-open:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: -2px;
+}
+
+/* `.row-glyph`: the 16px type glyph in tertiary ink. */
+.k-mnt-side-card__row-glyph {
+  color: var(--k-text-tertiary);
+  display: inline-flex;
+  flex: none;
+}
+
+.k-mnt-side-card__row-glyph svg {
+  height: var(--k-icon);
+  width: var(--k-icon);
+}
+
+/* `.row-2l`: the two lines, the filename verbatim in primary ink over the
+   "date · type" sub line in tabular mini; both truncate. */
+.k-mnt-side-card__row-2l {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.k-mnt-side-card__row-label {
+  color: var(--k-text-primary);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k-mnt-side-card__row-sub {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* `.row-actions`: the verb slot is laid out at rest and only made visible
+   on hover and keyboard focus, so nothing moves when the verbs appear. */
+.k-mnt-side-card__row-actions {
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+  gap: var(--k-space-4);
+  margin-left: auto;
+  visibility: hidden;
+}
+
+.k-mnt-side-card__file-row:hover .k-mnt-side-card__row-actions,
+.k-mnt-side-card__file-row:focus-within .k-mnt-side-card__row-actions {
+  visibility: visible;
+}
+
+/* The row's verbs (4A-b, 4A-c): 24px `.hit.is-verb` each, the glyph at
+   14px like the card's other hits. A dead verb keeps its place and its
+   reason (the sheet's `.s-disabled`) and takes no hover. */
+.k-mnt-side-card__row-verb svg {
+  height: 14px;
+  width: 14px;
+}
+
+.k-mnt-side-card__row-verb[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.k-mnt-side-card__row-verb[aria-disabled='true']:hover {
+  background: transparent;
+  color: var(--k-text-tertiary);
+}
+
+/* Files keeps the native block and both group labels pinned; only Related
+   consumes the remaining scroll space. */
+.k-mnt-side-card__files-body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.k-mnt-side-card__file-list--native {
+  flex: none;
+}
+
+.k-mnt-side-card__related-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.k-mnt-side-card__upload-row {
+  background: linear-gradient(
+    90deg,
+    var(--k-state-hover) var(--k-upload-progress, 0%),
+    transparent var(--k-upload-progress, 0%)
+  );
+  margin: var(--k-space-4) var(--k-space-8) 0;
+  width: calc(100% - var(--k-space-16));
+}
+
+/* A slot's upload sits in the slot's own place in the padded list. */
+.k-mnt-side-card__file-list .k-mnt-side-card__upload-row {
+  margin: 0;
+  width: auto;
+}
+
+/* A failed processing reads on the tile in the error ink; Retry sits beside
+   it, always shown (R166). */
+.k-mnt-side-card__file-row[data-processing='failed'] .k-mnt-side-card__row-sub {
+  color: var(--k-sev-critical);
+}
+
+.k-mnt-side-card__processing-retry {
+  margin-left: auto;
+}
+
+/* A place held while the revisions read is on its way (11-files fix, item 9):
+   the verb cells, the chip and the foot are laid out, not shown. */
+.k-mnt-side-card__reserved {
+  visibility: hidden;
+}
+
+/* The one line under a tile whose processing could not start, and the
+   region's line about a pick it did not take (11-files fix, items 2, 10). */
+.k-mnt-side-card__row-alert,
+.k-mnt-side-card__files-notice {
+  color: var(--k-sev-critical);
+  font: var(--k-text-mini);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.k-mnt-side-card__row-alert {
+  padding: 0 var(--k-space-8) var(--k-space-4) calc(var(--k-space-8) * 2 + var(--k-icon));
+}
+
+.k-mnt-side-card__files-notice {
+  padding: var(--k-space-8) var(--k-space-12) 0;
+}
+
+.k-mnt-side-card__row-actions + .k-mnt-side-card__processing-retry {
+  margin-left: 0;
+}
+
+.k-mnt-side-card__upload-row[data-status$='failed'] {
+  color: var(--k-sev-critical);
+  height: auto;
+  min-height: var(--k-row-list);
+}
+
+.k-mnt-side-card__upload-row-actions,
+.k-mnt-side-card__upload-item-actions {
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+  gap: var(--k-space-2);
+}
+
+.k-mnt-side-card__upload-row-actions .k-button,
+.k-mnt-side-card__upload-item-actions .k-button {
+  font: var(--k-text-mini);
+  height: var(--k-control-sm);
+  min-height: var(--k-control-sm);
+  padding: 0 var(--k-space-6);
+}
+
+/* Activity is a ruled log, not a stack of cards. The filter is the accepted
+   compact three-way segment; only the sentence's authorized subject is live. */
+.k-mnt-side-card__activity-filter {
+  align-items: center;
+  background: var(--k-bg-raised);
+  border: 1px solid var(--k-border-subtle);
+  border-radius: var(--k-radius-sm);
+  display: inline-flex;
+  padding: var(--k-space-2);
+}
+
+.k-mnt-side-card__activity-filter-tab {
+  background: transparent;
+  border: 0;
+  border-radius: calc(var(--k-radius-sm) - 2px);
+  color: var(--k-text-tertiary);
+  cursor: pointer;
+  font: var(--k-text-mini);
+  height: 22px;
+  padding: 0 var(--k-space-6);
+}
+
+.k-mnt-side-card__activity-filter-tab[aria-selected='true'] {
+  background: var(--k-bg-surface);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--k-text-primary) 10%, transparent);
+  color: var(--k-text-primary);
+  font-weight: var(--k-weight-emphasis);
+}
+
+.k-mnt-side-card__activity-filter-tab:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 1px;
+}
+
+.k-mnt-side-card__activity-panel {
+  min-height: 100%;
+  /* The list keeps the line in view itself (`useActivityScrollAnchor`). */
+  overflow-anchor: none;
+}
+
+/* Another filter's rows while this one reads. */
+.k-mnt-side-card__activity-panel[data-stale] {
+  opacity: var(--k-soft-opacity);
+}
+
+.k-mnt-side-card__activity-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.k-mnt-side-card__activity-list li + li {
+  border-top: 1px solid var(--k-border-subtle);
+}
+
+.k-mnt-side-card__activity-row {
+  align-items: start;
+  color: var(--k-text-primary);
+  display: grid;
+  font: var(--k-text-ui);
+  gap: var(--k-space-8);
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--k-space-10) 0;
+}
+
+.k-mnt-side-card__activity-entry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-2);
+  min-width: 0;
+}
+
+/* The line as the prototype marks it (`mnt.html:744`): the actor and the
+   object in emphasis and the primary ink, the verb and the detail in the
+   secondary. One line, each long part cut with an ellipsis; the row's
+   tooltip carries the whole sentence. */
+.k-mnt-side-card__activity-sentence {
+  color: var(--k-text-secondary);
+  display: flex;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.k-mnt-side-card__activity-actor,
+.k-mnt-side-card__activity-object {
+  color: var(--k-text-primary);
+  font-weight: var(--k-weight-emphasis);
+}
+
+/* Who and the verb keep their width; the object gives way when the line is
+   long, and the detail (an outcome, a note) takes only what is left. */
+.k-mnt-side-card__activity-actor,
+.k-mnt-side-card__activity-verb {
+  flex: none;
+  white-space: pre;
+}
+
+.k-mnt-side-card__activity-object,
+.k-mnt-side-card__activity-detail {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+
+.k-mnt-side-card__activity-object {
+  flex: 0 1 auto;
+}
+
+.k-mnt-side-card__activity-detail {
+  flex: 1 1 0;
+}
+
+.k-mnt-side-card__activity-subject {
+  background: transparent;
+  border: 0;
+  border-radius: var(--k-radius-sm);
+  cursor: pointer;
+  font: inherit;
+  font-weight: var(--k-weight-emphasis);
+  padding: 0;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--k-border-strong);
+  text-underline-offset: 2px;
+}
+
+.k-mnt-side-card__activity-subject:hover {
+  text-decoration-color: currentColor;
+}
+
+.k-mnt-side-card__activity-subject:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 2px;
+}
+
+.k-mnt-side-card__activity-meta {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A read still out: skeleton rows of the rows' own shape. */
+.k-mnt-side-card__activity-loading {
+  display: flex;
+  flex-direction: column;
+}
+
+.k-mnt-side-card__activity-skeleton-line,
+.k-mnt-side-card__activity-skeleton-meta {
+  min-height: 1lh;
+}
+
+.k-mnt-side-card__activity-skeleton-line {
+  font: var(--k-text-ui);
+  width: 70%;
+}
+
+.k-mnt-side-card__activity-skeleton-meta {
+  font: var(--k-text-mini);
+  width: 25%;
+}
+
+/* A failed read: its one line, then Retry, as the up-rev windows' reads. */
+.k-mnt-side-card__activity-retry {
+  align-items: center;
+  color: var(--k-status-error);
+  display: flex;
+  flex-wrap: wrap;
+  font: var(--k-text-mini);
+  gap: var(--k-space-8);
+  padding: var(--k-space-10) 0;
+}
+
+/* The list's end: one row's height (its padding, the line and the time
+   line), so the loading row that takes its place moves nothing. */
+.k-mnt-side-card__activity-end {
+  font: var(--k-text-ui);
+  min-height: calc(var(--k-space-10) * 2 + var(--k-space-2) + 2lh);
+}
+
+/* Where used (MNT Card Regions 2A-b): the rows' padded column under the
+   head, one `.row.row-44` per parent assembly on the app's `.k-row` rung,
+   which already carries the inset, the gap, the hover ground and the
+   selected ground. The frame drew the rows inert; the owner kept the click. */
+.k-mnt-side-card__where-used {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  padding: var(--k-space-4) var(--k-space-8) var(--k-space-8);
+}
+
+.k-mnt-side-card__where-used-row {
+  height: var(--k-row-list);
+  /* A button: its text starts at the row's edge, as the frame's `.row` does. */
+  text-align: start;
+}
+
+/* The head's count (the feedback total on History): the `.count` rung
+   beside the label, free of the head's tracking and case. */
+.k-mnt-side-card__region-count {
+  letter-spacing: normal;
+  margin-left: var(--k-space-8);
+  text-transform: none;
+}
+
+/* The sheet's `.btn.is-frame`: the squared 24px button at mini emphasis.
+   The History head's Compare and archived toggle, the comparison's open
+   verb and the revision detail's lifecycle action all sit on it. */
+.k-mnt-side-card__frame-btn {
+  border-radius: var(--k-radius-sm);
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+  gap: var(--k-space-4);
+  height: var(--k-control-sm);
+  min-height: var(--k-control-sm);
+  padding: 0 var(--k-space-8);
+}
+
+.k-mnt-side-card__history-actions {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--k-space-4);
+}
+
+/* History (MNT Card Regions 3A-a): the ledger on one dotted spine. Each
+   item is the 11px rail beside the tile's cell; the rail carries the 7px
+   dot and the 1px connector down to the next tile, which the last item
+   leaves off. */
+.k-mnt-side-card__ledger {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: var(--k-space-10) var(--k-space-10) var(--k-space-12);
+}
+
+.k-mnt-side-card__ledger-item {
+  align-items: stretch;
+  display: flex;
+  gap: var(--k-space-10);
+}
+
+.k-mnt-side-card__ledger-rail {
+  align-items: center;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  padding-top: 14px;
+  width: 11px;
+}
+
+.k-mnt-side-card__ledger-dot {
+  background: var(--k-connector);
+  border-radius: var(--k-radius-full);
+  flex: none;
+  height: 7px;
+  width: 7px;
+}
+
+.k-mnt-side-card__ledger-line {
+  background: var(--k-connector);
+  flex: 1;
+  margin-top: var(--k-space-4);
+  width: 1px;
+}
+
+.k-mnt-side-card__ledger-item:last-child .k-mnt-side-card__ledger-line {
+  display: none;
+}
+
+.k-mnt-side-card__ledger-cell {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: var(--k-space-10);
+}
+
+.k-mnt-side-card__ledger-item:last-child .k-mnt-side-card__ledger-cell {
+  padding-bottom: 0;
+}
+
+/* The ledger tile is the sheet's `.tile.is-inert`: no hover, the hit is
+   the one opener. A tile picked for comparison takes `.s-selected`. */
+.k-mnt-side-card__tile[data-selected='true'] {
+  background: var(--k-state-selected);
+  border-color: var(--k-border-strong);
+}
+
+.k-mnt-side-card__ledger-head {
+  align-items: center;
+  display: flex;
+  gap: var(--k-space-8);
+}
+
+.k-mnt-side-card__ledger-label {
+  color: var(--k-text-primary);
+  flex: none;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-emphasis);
+}
+
+.k-mnt-side-card__ledger-head .k-mnt-side-card__standing,
+.k-mnt-side-card__revision-line .k-mnt-side-card__standing {
+  font-weight: var(--k-weight-emphasis);
+}
+
+.k-mnt-side-card__ledger-date {
+  flex: none;
+  margin-left: auto;
+}
+
+/* The open-detail hit, drawn into the tile's inset as the frame does. */
+.k-mnt-side-card__ledger-open {
+  margin: -2px -4px -2px 0;
+}
+
+.k-mnt-side-card__ledger-open .k-icon {
+  height: 14px;
+  width: 14px;
+}
+
+/* The pick control while comparing: the existing pressed button, drawn as
+   a 16px square at the head's left; pressed, it fills with the accent. */
+.k-mnt-side-card__ledger-pick {
+  background: var(--k-bg-surface);
+  border: 1px solid var(--k-border-strong);
+  border-radius: var(--k-radius-xs);
+  box-sizing: border-box;
+  cursor: pointer;
+  flex: none;
+  height: 16px;
+  padding: 0;
+  width: 16px;
+}
+
+.k-mnt-side-card__ledger-pick[aria-pressed='true'] {
+  background: var(--k-accent);
+  border-color: var(--k-accent);
+  box-shadow: inset 0 0 0 2px var(--k-bg-surface);
+}
+
+.k-mnt-side-card__ledger-pick:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 1px;
+}
+
+/* The note, clamped at two lines. Only a note the clamp truncates is a
+   control (the text itself); open, it shows whole. */
+.k-mnt-side-card__ledger-note {
+  background: none;
+  border: 0;
+  color: var(--k-text-secondary);
+  display: -webkit-box;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-base);
+  margin: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  padding: 0;
+  text-align: left;
+  text-wrap: pretty;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.k-mnt-side-card__ledger-note--toggle {
+  border-radius: var(--k-radius-xs);
+  cursor: pointer;
+}
+
+.k-mnt-side-card__ledger-note--toggle:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 2px;
+}
+
+.k-mnt-side-card__ledger-note[aria-expanded='true'] {
+  display: block;
+  -webkit-line-clamp: none;
+}
+
+.k-mnt-side-card__ledger-author {
+  white-space: normal;
+}
+
+/* The comparison's controls, below the ledger at the tile's spacing. */
+.k-mnt-side-card__comparison-controls {
+  border-top: 1px solid var(--k-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-6);
+  margin: 0 var(--k-space-10) var(--k-space-12);
+  padding: var(--k-space-8) var(--k-space-10) 0;
+}
+
+.k-mnt-side-card__comparison-controls .k-mnt-side-card__frame-btn {
+  align-self: flex-start;
+}
+
+.k-mnt-side-card__comparison-controls p {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  margin: 0;
+}
+
+/* The Drawing field: the field family's label over its select, which wears
+   `.k-input` (light.css). */
+.k-mnt-side-card__comparison-controls label {
+  color: var(--k-text-primary);
+  display: flex;
+  flex-direction: column;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-base);
+  gap: var(--k-field-label-gap);
+}
+
+.k-mnt-side-card .k-mnt-takeover {
+  min-width: 0;
+  transition-property: none;
+}
+
+/* Every rung of the takeover column, and every flex row on one: the head,
+   the faces bar, the scrolling body, the composer and the feet all stop at
+   the card's width and let their own text truncate or wrap (G4 fix 3). */
+.k-mnt-side-card .k-mnt-takeover > *,
+.k-mnt-side-card .k-mnt-takeover__head > *,
+.k-mnt-side-card__issue-faces-bar > *,
+.k-mnt-side-card__status-foot > *,
+.k-mnt-side-card__thread-foot > *,
+.k-mnt-side-card__reply-controls > *,
+.k-mnt-side-card__close-ask > * {
+  min-width: 0;
+}
+
+/* The recipe already carries the takeover's column, its scrolling body and
+   the head's hairline, gap and inline padding. Only the head's block
+   padding differs from the sheet, so only that is corrected here. */
+.k-mnt-side-card .k-mnt-takeover__head {
+  padding: var(--k-space-8) var(--k-space-12) var(--k-space-8) var(--k-space-8);
+}
+
+.k-mnt-side-card .k-mnt-takeover__head h3 {
+  color: var(--k-text-primary);
+  flex: 1;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-emphasis);
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k-mnt-side-card__takeover-back .k-icon {
+  height: 12px;
+  transform: rotate(180deg);
+  width: 12px;
+}
+
+/* A head that seats a glyph before its title (the thread view, 6B-a): the
+   heading becomes the row, the 16px tertiary glyph leads, and only the text
+   truncates. */
+.k-mnt-side-card .k-mnt-takeover__head h3.k-mnt-side-card__takeover-title--led {
+  align-items: center;
+  display: flex;
+  gap: var(--k-space-6);
+}
+
+.k-mnt-side-card__takeover-lead {
+  color: var(--k-text-tertiary);
+  display: inline-flex;
+  flex: none;
+}
+
+.k-mnt-side-card__takeover-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The verbs at the head's right, in the frame's order: the pin control,
+   then the overflow hit. */
+.k-mnt-side-card__takeover-verbs {
+  align-items: center;
+  display: flex;
+  flex: none;
+  gap: var(--k-space-4);
+  margin-left: auto;
+}
+
+/* The revision detail (MNT Card Regions 3E-a): the standing pair with the
+   date and author at the right, then the whole note; no rows and no foot.
+   The lifecycle action rides the head's right slot. */
+.k-mnt-side-card__revision-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-12);
+  padding: var(--k-space-16);
+}
+
+.k-mnt-side-card__revision-line {
+  align-items: center;
+  display: flex;
+  gap: var(--k-space-8);
+}
+
+.k-mnt-side-card__revision-when {
+  flex: none;
+  margin-left: auto;
+}
+
+/* The record line under the detail's head (R82). */
+.k-mnt-side-card__revision-record {
+  margin: 0;
+}
+
+.k-mnt-side-card__revision-note {
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-base);
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.k-mnt-side-card__revision-note--none {
+  color: var(--k-text-tertiary);
+}
+
+/* The file detail (MNT Side Card v2 4G-a): the type glyph beside the full
+   filename, wrapping rather than truncating, then the metadata rows on a
+   92px rail-label column. */
+.k-mnt-side-card__file-detail {
+  display: flex;
+  flex-direction: column;
+}
+
+.k-mnt-side-card__file-head {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--k-space-10);
+  padding: var(--k-space-16) var(--k-space-16) var(--k-space-4);
+}
+
+.k-mnt-side-card__file-glyph {
+  color: var(--k-text-tertiary);
+  display: inline-flex;
+  flex: none;
+  margin-top: 2px;
+}
+
+.k-mnt-side-card__file-glyph svg {
+  height: var(--k-icon);
+  width: var(--k-icon);
+}
+
+.k-mnt-side-card__file-name {
+  color: var(--k-text-primary);
+  font: var(--k-text-body);
+  font-weight: var(--k-weight-emphasis);
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.k-mnt-side-card__file-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-10);
+  margin: 0;
+  padding: var(--k-space-12) var(--k-space-16);
+}
+
+.k-mnt-side-card__file-meta-row {
+  align-items: baseline;
+  display: flex;
+  gap: var(--k-space-12);
+}
+
+.k-mnt-side-card__file-meta-row .k-mnt-side-card__rail-label {
+  flex: none;
+  width: 92px;
+}
+
+.k-mnt-side-card__file-meta dd {
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The detail's foot: a hairline, then the verbs where the reading ends.
+   Download would lead with the accent fill; Replace is a ghost on the
+   model; Delete sits last, quiet, at the far right. A dead verb keeps its
+   place and its reason and takes no hover. The visitor's foot carries the
+   view-only line, which brings its own inset. */
+.k-mnt-side-card__takeover-foot {
+  align-items: center;
+  border-top: 1px solid var(--k-border-subtle);
+  display: flex;
+  flex: none;
+  gap: var(--k-space-8);
+  padding: var(--k-space-10) var(--k-space-12);
+}
+
+.k-mnt-side-card__takeover-foot--note {
+  padding: 0;
+}
+
+.k-mnt-side-card__file-download {
+  gap: var(--k-space-4);
+}
+
+.k-mnt-side-card__upload-takeover {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-10);
+  padding: var(--k-space-16);
+}
+
+.k-mnt-side-card__file-input {
+  height: 1px;
+  left: -10000px;
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+}
+
+.k-mnt-side-card__dropzone {
+  align-items: center;
+  background: var(--k-bg-surface);
+  border: 1px dashed var(--k-border-strong);
+  border-radius: var(--k-radius-lg);
+  color: var(--k-text-secondary);
+  cursor: pointer;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--k-space-6);
+  justify-content: center;
+  min-height: 190px;
+  padding: var(--k-space-24);
+}
+
+.k-mnt-side-card__dropzone:hover,
+.k-mnt-side-card__dropzone[data-active='true'] {
+  background: var(--k-state-hover);
+  border-color: var(--k-accent);
+}
+
+.k-mnt-side-card__dropzone .k-icon {
+  color: var(--k-text-tertiary);
+  height: var(--k-space-24);
+  width: var(--k-space-24);
+}
+
+.k-mnt-side-card__dropzone strong {
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-emphasis);
+}
+
+.k-mnt-side-card__dropzone span {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+}
+
+.k-mnt-side-card__upload-list {
+  border: 1px solid var(--k-border-subtle);
+  border-radius: var(--k-radius-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.k-mnt-side-card__upload-list[data-active='true'] {
+  background: var(--k-state-hover);
+  border-color: var(--k-accent);
+}
+
+.k-mnt-side-card__upload-summary {
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+  margin: 0;
+  padding: var(--k-space-8) var(--k-space-10);
+}
+
+.k-mnt-side-card__upload-item {
+  align-items: center;
+  background: linear-gradient(
+    90deg,
+    var(--k-state-hover) var(--k-upload-progress, 0%),
+    transparent var(--k-upload-progress, 0%)
+  );
+  border-top: 1px solid var(--k-border-subtle);
+  display: flex;
+  gap: var(--k-space-8);
+  min-height: 52px;
+  padding: var(--k-space-8) var(--k-space-10);
+}
+
+.k-mnt-side-card__upload-item[data-status$='failed'] {
+  background: color-mix(in srgb, var(--k-sev-critical) 8%, transparent);
+}
+
+.k-mnt-side-card__upload-item-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.k-mnt-side-card__upload-item-copy strong {
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k-mnt-side-card__upload-item-copy span {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+}
+
+/* The classification select: the field family's look (`.k-input`) at the
+   row's compact 24. */
+.k-mnt-side-card__upload-item select {
+  font: var(--k-text-mini);
+  height: var(--k-control-sm);
+  max-width: 96px;
+  padding-inline: var(--k-space-6);
+}
+
+.k-mnt-side-card__drop-beat {
+  align-items: center;
+  background: var(--k-accent);
+  color: var(--k-bg-surface);
+  display: flex;
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+  inset: 0;
+  justify-content: center;
+  position: absolute;
+}
+
+.k-mnt-side-card__append-files {
+  align-self: flex-start;
+  color: var(--k-text-secondary);
+  gap: var(--k-space-4);
+}
+
+.k-mnt-side-card__upload-foot {
+  justify-content: space-between;
+}
+
+.k-mnt-side-card__file-replace {
+  gap: var(--k-space-4);
+  padding: 0 var(--k-space-8);
+}
+
+.k-mnt-side-card__file-delete {
+  color: var(--k-text-tertiary);
+  font-weight: var(--k-weight-base);
+  gap: var(--k-space-4);
+  margin-left: auto;
+  padding: 0 var(--k-space-8);
+}
+
+.k-mnt-side-card__file-replace .k-icon,
+.k-mnt-side-card__file-delete .k-icon {
+  height: 13px;
+  width: 13px;
+}
+
+.k-mnt-side-card__file-replace[aria-disabled='true'],
+.k-mnt-side-card__file-delete[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.k-mnt-side-card__file-replace[aria-disabled='true']:hover,
+.k-mnt-side-card__file-delete[aria-disabled='true']:hover {
+  background: transparent;
+}
+
+.k-mnt-side-card__action-reason {
+  color: var(--k-text-tertiary);
+  flex-basis: 100%;
+  font: var(--k-text-mini);
+  margin: 0;
+}
+
+/* The compose takeover (MNT Side Card v2 6C-a). The stage holds the head and
+   the form; the form is the takeover's column: the scrolling body, then the
+   foot with its hairline. The section is the frame the guard's dim covers. */
+.k-mnt-side-card__compose {
+  position: relative;
+}
+
+.k-mnt-side-card__compose-stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.k-mnt-side-card__compose-form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.k-mnt-side-card__compose-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-12);
+  padding: var(--k-space-12);
+}
+
+.k-mnt-side-card__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-field-label-gap);
+}
+
+/* The sheet's `.rail-label` rung, rendered uppercase here. */
+.k-mnt-side-card__rail-label {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+  text-transform: uppercase;
+}
+
+/* A form field's label takes the field family's: 13 at base weight in the
+   primary ink (the compose, task and pin forms, the close and Verify asks).
+   Only editable fields: their label is a `<label>` or names its picker by id.
+   A read-only label/value pair (a task's Who, Previous finding, Result) has
+   no id and keeps the small uppercase rail label. */
+.k-mnt-side-card__field > .k-mnt-side-card__rail-label[id],
+.k-mnt-side-card__label-row > .k-mnt-side-card__rail-label,
+.k-mnt-side-card__close-ask > .k-mnt-side-card__rail-label,
+label.k-mnt-side-card__rail-label {
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-base);
+  text-transform: none;
+}
+
+/* The sheet's `.badge` rung: the chip that names the file the thread is
+   about. `--hit` is the chooser: it opens the menu of the revision's files. */
+.k-mnt-side-card__badge {
+  align-items: center;
+  align-self: flex-start;
+  background: var(--k-fill-subtle);
+  border: 0;
+  border-radius: var(--k-radius-full);
+  color: var(--k-text-primary);
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 500;
+  gap: var(--k-space-4);
+  height: var(--k-chip);
+  line-height: 16px;
+  max-width: 100%;
+  padding: 0 var(--k-space-10);
+}
+
+.k-mnt-side-card__badge > .k-icon {
+  color: var(--k-text-tertiary);
+  flex: none;
+  height: 13px;
+  width: 13px;
+}
+
+.k-mnt-side-card__badge > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k-mnt-side-card__badge--hit {
+  cursor: pointer;
+}
+
+.k-mnt-side-card__badge--hit:hover {
+  box-shadow: inset 0 0 0 999px var(--k-state-hover);
+}
+
+.k-mnt-side-card__badge--hit:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 1px;
+}
+
+/* KIND: four small tabs on the tab row's rungs, the chosen one raised. */
+.k-mnt-side-card__kind-tabs {
+  display: flex;
+  gap: var(--k-space-4);
+}
+
+.k-mnt-side-card__kind-tab {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: var(--k-radius-full);
+  color: var(--k-text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+  gap: var(--k-space-4);
+  height: var(--k-control-sm);
+  padding: 0 var(--k-space-8);
+}
+
+.k-mnt-side-card__kind-tab[aria-checked='true'] {
+  background: var(--k-bg-raised);
+  box-shadow: var(--k-elevation-control);
+  color: var(--k-text-primary);
+}
+
+.k-mnt-side-card__kind-tab:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 1px;
+}
+
+.k-mnt-side-card__kind-tab .k-mnt-side-card__kind-glyph {
+  height: 13px;
+  width: 13px;
+}
+
+/* TITLE and BODY wear the field family (`.k-input`, light.css): edge,
+   hover, focus ring and halo, error, locked fill at full opacity. These
+   rules set size only. */
+.k-mnt-side-card__compose-input {
+  width: 100%;
+}
+
+/* BODY: the composer's 96px, in the body type. */
+.k-mnt-side-card__compose-textarea {
+  font: var(--k-text-body);
+  height: auto;
+  min-height: 96px;
+  padding-block: var(--k-space-8);
+  resize: none;
+  width: 100%;
+}
+
+/* IMAGES: the 44px dashed add cell and the help line beneath. */
+.k-mnt-side-card__image-cells {
+  display: flex;
+  gap: var(--k-space-6);
+}
+
+.k-mnt-side-card__image-add {
+  align-items: center;
+  background: none;
+  border: 1px dashed var(--k-connector);
+  border-radius: var(--k-radius-sm);
+  color: var(--k-text-tertiary);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  height: 44px;
+  justify-content: center;
+  padding: 0;
+  width: 44px;
+}
+
+.k-mnt-side-card__image-add:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 1px;
+}
+
+.k-mnt-side-card__image-add svg {
+  height: 14px;
+  width: 14px;
+}
+
+.k-mnt-side-card__image-queue {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-space-6);
+  width: 100%;
+}
+
+.k-mnt-side-card__image-intent {
+  align-items: center;
+  display: flex;
+  gap: var(--k-space-4);
+  min-width: 0;
+}
+
+.k-mnt-side-card__image-preview {
+  align-items: center;
+  background: var(--k-fill-subtle);
+  border: 1px solid var(--k-border-subtle);
+  border-radius: var(--k-radius-sm);
+  display: inline-flex;
+  height: 44px;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  width: 44px;
+}
+
+.k-mnt-side-card__image-preview img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.k-mnt-side-card__image-preview > .k-icon,
+.k-mnt-side-card__image-preview > .k-mnt-loading {
+  background: color-mix(in srgb, var(--k-bg-surface) 82%, transparent);
+  border-radius: 999px;
+  inset: 12px;
+  padding: 2px;
+  position: absolute;
+}
+
+.k-mnt-side-card__image-name {
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k-mnt-side-card__image-failure {
+  align-items: center;
+  background: var(--k-status-error-bg);
+  border: 1px solid var(--k-status-error);
+  border-radius: var(--k-radius-sm);
+  display: grid;
+  gap: var(--k-space-6);
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  padding: var(--k-space-6) var(--k-space-8);
+  width: 100%;
+}
+
+.k-mnt-side-card__image-failure-glyph {
+  color: var(--k-status-error);
+  display: inline-flex;
+}
+
+.k-mnt-side-card__image-failure-copy {
+  color: var(--k-text-secondary);
+  display: flex;
+  flex-direction: column;
+  font: var(--k-text-mini);
+  min-width: 0;
+}
+
+.k-mnt-side-card__image-failure-copy strong {
+  color: var(--k-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k-mnt-side-card__image-failure-actions {
+  display: flex;
+  gap: var(--k-space-4);
+}
+
+/* The sheet's `.field-help` rung. */
+.k-mnt-side-card__field-help {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+}
+
+/* A 3D pin's New issue (5.3, 39 P1A cell A3): the target line under About's locked badge, the pin glyph first. */
+.k-mnt-side-card__pin-target {
+  align-items: center;
+  display: flex;
+  gap: var(--k-space-4);
+}
+
+.k-mnt-side-card__pin-target > svg {
+  flex: none;
+  height: 12px;
+  width: 12px;
+}
+
+/* The foot: a hairline above, the image hit, then Cancel and Post
+   right-aligned; every control 24px. */
+.k-mnt-side-card__compose-foot {
+  align-items: center;
+  border-top: 1px solid var(--k-border-subtle);
+  display: flex;
+  flex: none;
+  gap: var(--k-space-6);
+  padding: var(--k-space-8) var(--k-space-12);
+}
+
+.k-mnt-side-card__compose-image svg {
+  height: 14px;
+  width: 14px;
+}
+
+.k-mnt-side-card__compose-actions {
+  display: flex;
+  gap: var(--k-space-6);
+  margin-left: auto;
+}
+
+/* The guard (7C-a): a window over the composer on the scoped dim
+   (`.overlay-backdrop.is-scoped`), Discard as the ghost and Keep as draft as
+   the primary, both on the foot's 24px rungs. */
+.k-mnt-side-card__guard-backdrop {
+  align-items: center;
+  background: var(--k-backdrop-dim);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: var(--k-space-16);
+  position: absolute;
+  z-index: var(--k-z-content);
+}
+
+.k-mnt-side-card__guard {
+  background: var(--k-bg-raised);
+  border-radius: var(--k-radius-lg);
+  box-shadow: var(--k-elevation-overlay);
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-8);
+  max-width: 100%;
+  padding: var(--k-space-12);
+  width: 100%;
+}
+
+.k-mnt-side-card__guard h4 {
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-emphasis);
+  margin: 0;
+}
+
+.k-mnt-side-card__guard p {
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.k-mnt-side-card__guard-actions {
+  display: flex;
+  gap: var(--k-space-6);
+  justify-content: flex-end;
+  margin-top: var(--k-space-4);
+}
+
+/* The kept draft's tile (6I-a): the sheet's `.tag` as its corner mark, and
+   the glyph slot held open so its title lines up with the others. */
+.k-mnt-side-card__tag {
+  align-items: center;
+  background: var(--k-accent-subtle-bg);
+  border-radius: var(--k-radius-full);
+  color: var(--k-text-primary);
+  display: inline-flex;
+  flex: none;
+  font: var(--k-text-micro);
+  font-weight: var(--k-weight-emphasis);
+  height: var(--k-tag);
+  padding: 0 var(--k-space-6);
+}
+
+.k-mnt-side-card__tile--draft .k-mnt-side-card__tile-glyph {
+  min-width: var(--k-icon);
+}
+
+/* Drawn and dead (the sheet's `.s-disabled`): the add cell and the image hit
+   while the command takes no images. They stay focusable so their reason
+   reads, and take no hover. */
+.k-mnt-side-card__image-add[aria-disabled='true'],
+.k-mnt-side-card__compose-image[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.k-mnt-side-card__compose-image[aria-disabled='true']:hover {
+  background: transparent;
+  color: var(--k-text-tertiary);
+}
+
+.k-mnt-side-card__compose-cancel {
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-base);
+  height: var(--k-control-sm);
+  min-height: var(--k-control-sm);
+  padding: 0 var(--k-space-10);
+}
+
+.k-mnt-side-card__compose-post {
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+  height: var(--k-control-sm);
+  min-height: var(--k-control-sm);
+  padding: 0 var(--k-space-12);
+}
+
+/* The thread view (MNT Side Card v2 6B-a). The original post is pinned
+   first on its own block with a hairline under it. */
+.k-mnt-side-card__post {
+  border-bottom: 1px solid var(--k-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-8);
+  padding: var(--k-space-12);
+}
+
+/* 6B-b: when the head truncates the title, the block leads with the full
+   title at 15/24 weight 600, free to wrap. */
+.k-mnt-side-card__post-title {
+  color: var(--k-text-primary);
+  font: var(--k-text-body);
+  font-weight: var(--k-weight-heading);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* The sheet's `.thread-item`: the 21px avatar (11/14 initials) beside the
+   copy column. */
+.k-mnt-side-card__thread-item {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--k-space-8);
+}
+
+.k-mnt-side-card__avatar--post {
+  font: var(--k-text-micro);
+  font-weight: var(--k-weight-heading);
+  height: 21px;
+  margin-top: var(--k-space-4);
+  width: 21px;
+}
+
+.k-mnt-side-card__thread-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--k-space-2);
+  min-width: 0;
+}
+
+/* `.thread-who`, `.thread-name`, `.thread-meta` and `.thread-body`. */
+.k-mnt-side-card__thread-who {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-space-6);
+}
+
+.k-mnt-side-card__thread-name {
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-emphasis);
+}
+
+.k-mnt-side-card__thread-meta {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  font-variant-numeric: tabular-nums;
+}
+
+.k-mnt-side-card__thread-body {
+  color: var(--k-text-secondary);
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-base);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  /* 5.31 (R5-5): a Shift+Enter new line shows as typed; the composer keeps the `\n`. */
+  white-space: pre-wrap;
+}
+
+/* 6B-c: image previews on the original and replies, with the image glyph as
+   the quiet loading/failure fallback. */
+.k-mnt-side-card__thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-space-6);
+  margin-top: var(--k-space-6);
+}
+
+.k-mnt-side-card__thumb {
+  align-items: center;
+  background: var(--k-fill-subtle);
+  border-radius: var(--k-radius-sm);
+  box-shadow: inset 0 0 0 1px var(--k-border-subtle);
+  color: var(--k-text-tertiary);
+  display: inline-flex;
+  flex: none;
+  height: 44px;
+  justify-content: center;
+  width: 44px;
+}
+
+.k-mnt-side-card__thumb svg {
+  height: 14px;
+  width: 14px;
+}
+
+.k-mnt-side-card__thumb img {
+  border-radius: inherit;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.k-mnt-side-card__thumb-hit {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+.k-mnt-side-card__thumb-hit:focus-visible {
+  border-radius: var(--k-radius-sm);
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 2px;
+}
+
+/* 6E-c / 6G-a: on a closed thread the outcome row, the sheet's `.resolved`
+   ground, sits between the original and the replies. */
+.k-mnt-side-card__outcome {
+  align-items: flex-start;
+  background: var(--k-fill-subtle);
+  border-radius: var(--k-radius-sm);
+  display: flex;
+  gap: var(--k-space-8);
+  margin: var(--k-space-10) var(--k-space-12);
+  padding: var(--k-space-6) var(--k-space-8);
+}
+
+.k-mnt-side-card__outcome-tick {
+  color: var(--k-text-tertiary);
+  height: 14px;
+  margin-top: var(--k-space-2);
+  width: 14px;
+}
+
+.k-mnt-side-card__outcome-line {
+  color: var(--k-text-primary);
+  flex: 1;
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.k-mnt-side-card__outcome-message {
+  color: var(--k-text-secondary);
+  font: var(--k-text-ui);
+  margin-top: var(--k-space-2);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* In the Issue view the row sits on the view's content edges, a space-12
+   from the blocks around it (the middle's own gap), with the first post's
+   frame radius (DF9). */
+.mnt-viewer-issue-list__detail .k-mnt-side-card__outcome {
+  border-radius: var(--k-radius-lg);
+  flex: none;
+  margin: 0;
+}
+
+/* A reopened issue keeps the outcome it was closed with and dims it
+   (p.js:4270), on the card's own dim rung. */
+.k-mnt-side-card__outcome--past {
+  opacity: 0.5;
+}
+
+/* The close ask (§2.10, H:1105-1112): it stands in the status foot's place,
+   on the same hairline and padding, and its field is the sheet's `input`. */
+.k-mnt-side-card__close-ask {
+  border-top: 1px solid var(--k-border-subtle);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--k-space-8);
+  padding: var(--k-space-10) var(--k-space-12);
+}
+
+.k-mnt-side-card__close-ask-head {
+  align-items: center;
+  color: var(--k-text-primary);
+  display: flex;
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+  gap: var(--k-space-6);
+}
+
+.k-mnt-side-card__close-ask-scrap {
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+  text-wrap: pretty;
+}
+
+.k-mnt-side-card__close-ask-foot {
+  display: flex;
+  gap: var(--k-space-6);
+  justify-content: flex-end;
+}
+
+/* The button that was pressed keeps the focus while its command is out and
+   after it is refused: `disabled` hands the focus back to the body, so the
+   line written under it lands nowhere and the retry it asks for has to be
+   found again (G4 fix 5). Dead is said with `aria-disabled` and an ignored
+   click, as the Queue row and the stage's verbs say it, and the dead look is
+   the app's own. */
+.k-mnt-side-card__close-ask-foot .k-button[aria-disabled='true'],
+.k-mnt-side-card__comment-edit-foot .k-button[aria-disabled='true'],
+.k-button.k-mnt-side-card__status-verb[aria-disabled='true'],
+.k-button.k-mnt-side-card__confirm-verb[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.k-mnt-side-card__close-ask-foot .k-button--primary[aria-disabled='true']:hover,
+.k-mnt-side-card__comment-edit-foot .k-button--primary[aria-disabled='true']:hover {
+  background: var(--k-accent);
+}
+
+.k-button--danger.k-mnt-side-card__confirm-verb[aria-disabled='true']:hover {
+  box-shadow: none;
+}
+
+.k-button--secondary.k-mnt-side-card__status-verb[aria-disabled='true']:hover {
+  box-shadow: var(--k-elevation-control);
+}
+
+/* The delete confirm's two growing rungs (G4 fix 8): the task line arrives
+   in two stages and the refusal line arrives on a press, so both stand at
+   their full height from the start and nothing under them moves. `lh` is the
+   element's own line box, so neither carries a picked size (R278). */
+.k-mnt-side-card__delete-tasks {
+  min-height: calc(2 * 1lh);
+}
+
+.k-mnt-side-card__confirm-refusal {
+  min-height: 1lh;
+}
+
+/* Delete…, the ⋯ menu's one destructive row, on the app's danger rung. */
+.k-menu__item.k-mnt-side-card__menu-row--danger,
+.k-menu__item.k-mnt-side-card__menu-row--danger[data-highlighted] {
+  color: var(--k-status-error);
+}
+
+/* The replies, flat and oldest first, in the sheet's `.thread` column. No
+   reply carries an overflow: the client has no edit or delete operation. */
+.k-mnt-side-card__replies {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-12);
+  list-style: none;
+  margin: 0;
+  padding: var(--k-space-12);
+}
+
+/* The rest of the comments, above the first one drawn: the card's quiet
+   ghost hit, centred on its own rung (G4 fix 5). */
+.k-mnt-side-card__earlier-comments {
+  display: flex;
+  justify-content: center;
+}
+
+/* 6B-h: the visitor's foot, the view-only line under the hairline; the
+   archived foot is the same rung with Restore to comment at its right. */
+.k-mnt-side-card__thread-foot {
+  align-items: center;
+  border-top: 1px solid var(--k-border-subtle);
+  display: flex;
+  flex: none;
+}
+
+.k-mnt-side-card__restore-thread {
+  flex: none;
+  margin-right: var(--k-space-12);
+}
+
+/* The status rung: the refusal line for Close and Reopen sits over the
+   button that was pressed, so the foot carries the hairline for both
+   (G4 fix 8). */
+.k-mnt-side-card__status-block {
+  border-top: 1px solid var(--k-border-subtle);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.k-mnt-side-card__status-block .k-mnt-side-card__status-foot {
+  border-top: 0;
+}
+
+.k-mnt-side-card__status-refusal {
+  padding: var(--k-space-8) var(--k-space-12) 0;
+}
+
+/* §2.10: the status foot, last: where the issue stands, and the one verb. */
+.k-mnt-side-card__status-foot {
+  align-items: center;
+  border-top: 1px solid var(--k-border-subtle);
+  display: flex;
+  flex: none;
+  padding-right: var(--k-space-12);
+}
+
+.k-mnt-side-card__status-foot .k-mnt-side-card__foot-note {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.k-mnt-side-card__status-verb {
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-mnt-side-card[data-mode='overlay'] {
+    transition: none;
+  }
+}
+
+/* F5: a comment's own row. The overflow sits at the row's top right, as the
+   prototype draws it (H:1084), and the row holds it. */
+.k-mnt-side-card__reply {
+  position: relative;
+}
+
+.k-mnt-side-card__reply-verbs {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+/* One refusal line, where the press was made: under the comment, under the
+   edit field, or under the reply composer (principle 13). */
+.k-mnt-side-card__row-refusal {
+  color: var(--k-status-error);
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The edit in place (H:1075-1079): the field, then Cancel · Save at the right. */
+.k-mnt-side-card__comment-edit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-4);
+}
+
+/* Content-sized on open and input, with the shared form-control minimum. */
+.k-mnt-side-card__comment-edit-field {
+  min-height: var(--k-control-form);
+  overflow-y: hidden;
+  width: 100%;
+}
+
+.k-mnt-side-card__comment-edit-foot {
+  display: flex;
+  min-height: var(--k-control-md);
+  gap: var(--k-space-6);
+  justify-content: flex-end;
+}
+
+/* The people menu, anchored to the field it belongs to (H:1169-1176). */
+.k-mnt-side-card__mention-anchor {
+  min-width: 0;
+  position: relative;
+}
+
+.k-mnt-side-card__reply-controls .k-mnt-side-card__mention-anchor {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.k-mnt-side-card__mention-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-space-4);
+  min-width: 0;
+  padding-top: var(--k-space-4);
+}
+
+.k-mnt-side-card__mention-token {
+  color: var(--k-accent);
+  font: var(--k-text-mini);
+  overflow: hidden;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The people menu's own scroll box: about six rows, and wide enough for a
+   name. The sheet's menu rung is a maximum width only (smoothness 18). */
+.k-mnt-side-card__mention-menu {
+  left: 0;
+  max-height: 200px;
+  max-width: 100%;
+  min-width: 200px;
+  overflow-y: auto;
+  position: absolute;
+  scroll-padding-block: var(--k-space-4);
+  top: calc(100% + var(--k-space-4));
+  width: max-content;
+  z-index: 7;
+}
+
+.k-mnt-side-card__mention-anchor--above .k-mnt-side-card__mention-menu {
+  bottom: calc(100% + var(--k-space-4));
+  top: auto;
+}
+
+.k-mnt-side-card__mention-rows {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--k-space-4);
+}
+
+.k-mnt-side-card__mention-row {
+  cursor: pointer;
+}
+
+.k-mnt-side-card__mention-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+   The Tasks face, the task view and the task form (21-issues-tasks F7, §2.10).
+   Tokens and the card's own recipes only: the tile, the switcher rung, the
+   rail label and the close ask's foot are all the ones already here.
+   ------------------------------------------------------------------------ */
+
+/* Task states use the sheet icon rung; the open dot sits at its centre. */
+.k-mnt-side-card__task-mark {
+  align-items: center;
+  color: var(--k-text-tertiary);
+  display: inline-flex;
+  flex: none;
+  height: var(--k-icon);
+  justify-content: center;
+  width: var(--k-icon);
+}
+
+.k-mnt-side-card__task-mark svg {
+  height: var(--k-icon);
+  width: var(--k-icon);
+}
+
+.k-mnt-side-card__task-dot {
+  background: var(--k-text-tertiary);
+  border-radius: var(--k-radius-full);
+  display: inline-block;
+  height: calc(var(--k-icon) / 2);
+  width: calc(var(--k-icon) / 2);
+}
+
+/* The tile, laid out as a row: the mark, the two lines, then the due cell. */
+.k-mnt-side-card__task-tile {
+  align-items: center;
+  flex-direction: row;
+  gap: var(--k-space-8);
+}
+
+.k-mnt-side-card__task-lines {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The type's glyph before the tile's title (E2). */
+.k-mnt-side-card__task-title-line {
+  align-items: center;
+  display: flex;
+  gap: var(--k-space-6);
+  min-width: 0;
+}
+
+.k-mnt-side-card__task-title-line > .k-mnt-side-card__tile-title {
+  min-width: 0;
+}
+
+.k-mnt-side-card__task-type-glyph {
+  color: var(--k-text-secondary);
+  flex: none;
+  height: 13px;
+  width: 13px;
+}
+
+.k-mnt-side-card__task-tile[data-state='open'] .k-mnt-side-card__tile-title {
+  color: var(--k-text-primary);
+}
+
+.k-mnt-side-card__task-tile:not([data-state='open']) .k-mnt-side-card__tile-title {
+  color: var(--k-text-secondary);
+}
+
+.k-mnt-side-card__task-face {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The viewer keeps its task journey inside the Issue sidecard. The list and
+   task body scroll while the navigation and command foot remain available. */
+/* The Comments · Tasks track hugs its two tabs, as the status switcher
+   above it and the canvas faces bar do, with the rung's own gap. */
+.mnt-viewer-issue-list__section-tabs {
+  align-self: flex-start;
+  display: flex;
+}
+
+.mnt-viewer-issue-list__detail[data-face] {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* The head holds the chrome at its own height while there is room. In a
+   short window it gives way first, down to one title line over the
+   Comments · Tasks row; the middle keeps its minimum and the foot never
+   covers anything. The title, the tags and the head's notices and confirms
+   scroll in their own area, and the row sits under that area on its own
+   (viewer-takeover.css), so nothing is ever drawn under the row. The row
+   carries a space-4 of room for the switcher's focus ring as its bottom
+   padding, which the bottom margin gives back. */
+.mnt-viewer-issue-list__detail-head {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  margin-bottom: calc(-1 * var(--k-space-4));
+  min-height: calc(var(--k-space-24) + 2 * var(--k-space-4) + var(--k-space-8) + var(--k-control-md) + var(--k-space-4));
+}
+
+/* The head's scroll area. Its top padding is room for the title field's
+   focus ring (the Issue view starts a space-4 higher to give it back,
+   viewer-takeover.css); its bottom padding and scroll padding keep a
+   focused tag and its 3px halo in full view; its side padding is room for
+   the halos at the content edges, which its margins reach past. A hairline
+   marks its foot while its content overflows it. */
+.mnt-viewer-issue-list__head-scroll {
+  flex: 0 1 auto;
+  margin-inline: calc(-1 * var(--k-space-16));
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: var(--k-space-4) var(--k-space-16);
+  scroll-padding-block: var(--k-space-4);
+}
+
+.mnt-viewer-issue-list__head-scroll[data-overflowing='true'] {
+  box-shadow: 0 1px 0 var(--k-border-subtle);
+}
+
+/* On the canvas "‹ Issues", ⓘ and the Issue's "…" are the head's first row,
+   which never scrolls (DF9): a hairline across the view under it, as the
+   viewer's sidecard header has, the back control a space-16 under the node
+   header as before, and the title a space-16 under the hairline, as in the
+   viewer. The head's floor grows by the row, so a short window still keeps
+   one title line over the Comments · Tasks row. */
+.mnt-viewer-issue-list__detail-head > .mnt-viewer-issue-list__header {
+  border-bottom: 1px solid var(--k-border-subtle);
+  flex: none;
+  margin-inline: calc(-1 * var(--k-space-16));
+  padding: var(--k-space-4) var(--k-space-16) var(--k-space-12);
+}
+
+.mnt-viewer-issue-list__detail-head > .mnt-viewer-issue-list__header + .mnt-viewer-issue-list__head-scroll {
+  margin-top: var(--k-space-12);
+}
+
+.mnt-viewer-issue-list__detail-head:has(> .mnt-viewer-issue-list__header + .mnt-viewer-issue-list__head-scroll) {
+  min-height: calc(var(--k-space-24) + 2 * var(--k-space-4) + var(--k-space-8) + var(--k-control-md) + var(--k-space-4)
+    + var(--k-space-4) + var(--k-control-md) + var(--k-space-12) + 1px + var(--k-space-12));
+}
+
+/* While the Issue loads, or when it is unavailable, the head is the back
+   row alone (DF10): no floor for a title and no room given back for a
+   Comments · Tasks row. */
+.mnt-viewer-issue-list__detail-head:not(:has(> .mnt-viewer-issue-list__head-scroll)) {
+  margin-bottom: 0;
+  min-height: 0;
+}
+
+.mnt-viewer-issue-list__detail-chrome {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--k-space-12);
+}
+
+/* The middle grows into the room left and never shrinks below ten space-16
+   rungs (160px). */
+.mnt-viewer-issue-list__detail-scroll {
+  flex: 1 0 calc(10 * var(--k-space-16));
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.mnt-viewer-issue-list__detail-scroll[data-face='comments'] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-12);
+}
+
+.mnt-viewer-issue-list__detail-scroll[data-face='tasks'] {
+  display: flex;
+  overflow: hidden;
+}
+
+.mnt-viewer-issue-list__pin-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-6);
+}
+
+.mnt-viewer-issue-list__pin-actions > h4,
+.mnt-viewer-issue-list__pin-actions > p {
+  margin: 0;
+}
+
+.mnt-viewer-issue-list__pin-action {
+  align-items: flex-start;
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--k-space-4);
+  max-width: 100%;
+}
+
+.mnt-viewer-issue-list__pin-action[data-disabled-reason='true']:focus-visible {
+  border-radius: var(--k-radius-sm);
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 2px;
+}
+
+.mnt-viewer-issue-list__pin-action-reason {
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.mnt-viewer-issue-tasks,
+.mnt-viewer-issue-tasks > .k-mnt-takeover,
+.mnt-viewer-issue-tasks .k-mnt-side-card__compose-stage,
+.mnt-viewer-issue-tasks .k-mnt-side-card__compose-form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* The count line, the list and the + Task foot start on the Issue view's
+   content edge, as every other block there does. */
+.mnt-viewer-issue-tasks__head,
+.mnt-viewer-issue-tasks__foot {
+  background: var(--k-bg-surface);
+  flex: none;
+  padding: var(--k-space-10) 0;
+}
+
+/* "X of Y complete" on its own line over the All · Scrapped · Completed
+   filter, both on the content edge, a space-8 between. */
+.mnt-viewer-issue-tasks__head {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-8);
+}
+
+.mnt-viewer-issue-tasks__head > strong {
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+}
+
+/* "No tasks yet": one quiet line where the count line would stand. */
+.mnt-viewer-issue-tasks__empty {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-ui);
+  margin: 0;
+  padding: var(--k-space-10) 0;
+}
+
+.mnt-viewer-issue-tasks__head .k-mnt-side-card__task-filter {
+  margin: 0;
+  max-width: 100%;
+}
+
+.mnt-viewer-issue-tasks__list,
+.mnt-viewer-issue-tasks .k-mnt-takeover__body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.mnt-viewer-issue-tasks__rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mnt-viewer-issue-tasks__rows > li + li {
+  border-top: 1px solid var(--k-border-subtle);
+}
+
+.mnt-viewer-issue-tasks__rows .k-mnt-side-card__task-tile {
+  width: 100%;
+}
+
+.mnt-viewer-issue-tasks__list details > summary {
+  padding: var(--k-space-10) 0;
+}
+
+/* The filter, on the switcher rung the faces pill sits on. */
+.k-mnt-side-card__task-filter {
+  align-self: flex-start;
+  margin: var(--k-space-10) var(--k-space-10) 0;
+  max-width: calc(100% - var(--k-space-20));
+}
+
+.k-mnt-side-card__task-filter .k-mnt-side-card__preview-tab {
+  gap: var(--k-space-4);
+}
+
+/* In the Tasks face the task tiles and "All done" start on the view's
+   content edge: the tile list keeps its rhythm, not its side padding (DF9). */
+.mnt-viewer-issue-tasks .k-mnt-side-card__tile-list,
+.mnt-viewer-issue-tasks .k-mnt-side-card__all-done {
+  padding-inline: 0;
+}
+
+/* "All done", the closing moment's one row (p.js:4257). */
+.k-mnt-side-card__all-done {
+  align-items: center;
+  color: var(--k-text-secondary);
+  display: flex;
+  font: var(--k-text-mini);
+  gap: var(--k-space-8);
+  padding: var(--k-space-6) var(--k-space-10);
+}
+
+/* The Tasks face's foot verb, the region foot's button. */
+.k-mnt-side-card__task-foot .k-mnt-side-card__add-thread {
+  width: 100%;
+}
+
+.k-mnt-side-card__task-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-10);
+  padding: var(--k-space-12);
+}
+
+.k-mnt-side-card__task-status {
+  align-items: center;
+  display: flex;
+  gap: var(--k-space-6);
+}
+
+.k-mnt-side-card__task-due {
+  margin-left: auto;
+}
+
+.k-mnt-side-card__task-read {
+  color: var(--k-text-secondary);
+  font: var(--k-text-mini);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* Made by, then completed, scrapped or reopened by, under a hairline. */
+.k-mnt-side-card__task-trail {
+  border-top: 1px solid var(--k-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-2);
+  padding-top: var(--k-space-8);
+}
+
+.k-mnt-side-card__task-verbs {
+  border-top: 1px solid var(--k-border-subtle);
+  display: flex;
+  flex: none;
+  gap: var(--k-space-8);
+  padding: var(--k-space-8) var(--k-space-12);
+}
+
+.k-mnt-side-card__task-verbs > * {
+  flex: 1;
+  justify-content: center;
+}
+
+/* WHO: the picker's hit, on the card's own form-control rung. */
+.k-mnt-side-card__owner-hit {
+  align-items: center;
+  background: var(--k-bg-surface);
+  border: 1px solid var(--k-border-subtle);
+  border-radius: var(--k-radius-lg);
+  color: var(--k-text-primary);
+  cursor: pointer;
+  display: flex;
+  font: var(--k-text-ui);
+  gap: var(--k-space-8);
+  height: var(--k-control-form);
+  padding: 0 var(--k-space-8);
+  width: 100%;
+}
+
+.k-mnt-side-card__owner-hit:hover {
+  background: var(--k-state-hover);
+}
+
+.k-mnt-side-card__owner-hit:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 1px;
+}
+
+.k-mnt-side-card__owner-placeholder {
+  color: var(--k-text-tertiary);
+  font-weight: var(--k-weight-base);
+}
+
+.k-mnt-side-card__owner-initials {
+  align-items: center;
+  background: var(--k-fill-subtle);
+  border-radius: var(--k-radius-sm);
+  color: var(--k-text-secondary);
+  display: inline-flex;
+  flex: none;
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+  height: var(--k-chip);
+  justify-content: center;
+  width: var(--k-chip);
+}
+
+.k-mnt-side-card__region-foot > .k-mnt-side-card__add-thread {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+.k-mnt-side-card__draft-wrap > .k-button {
+  display: flex;
+  margin-left: auto;
+}
+.k-mnt-side-card [data-overdue='true'] {
+  color: var(--k-status-warning);
+}
+
+.k-mnt-side-card__draft-resume {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  font: var(--k-text-ui);
+  gap: var(--k-space-6);
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+.k-mnt-side-card__draft-resume:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+}
+
+/* Task type and Verify result have no glyph: outline each unselected choice
+   with the existing input surface and border tokens. Issue KIND stays as built. */
+.k-mnt-side-card__task-radio-group .k-mnt-side-card__kind-tab {
+  background: var(--k-bg-surface);
+  border: 1px solid var(--k-border-subtle);
+}
+.k-mnt-side-card__task-radio-group .k-mnt-side-card__kind-tab[aria-checked='true'] {
+  background: var(--k-bg-raised);
+  border-color: var(--k-border-strong);
+}
+.k-mnt-side-card__issue-severity {
+  border-bottom: 1px solid var(--k-border-default);
+  padding: 8px 16px;
+  color: var(--k-text-secondary);
+  font-size: 12px;
+}
+
+.k-mnt-side-card__severity-activity {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--k-text-tertiary);
+  font-size: 12px;
+}
+
+/* The canvas's Issue view (G5b; 21 "The issue view", long words): a word too
+   long for its line wraps inside every frame and row, and no row pushes past
+   the card's border. The tags keep their own ellipsis, and the header its
+   buttons. */
+[data-issue-view] :is(
+  .mnt-viewer-issue-list__detail,
+  .mnt-viewer-issue-list__detail-head,
+  .mnt-viewer-issue-list__detail-scroll,
+  .mnt-viewer-issue-list__detail-foot,
+  .mnt-viewer-issue-list__title-line,
+  .mnt-viewer-issue-list__first-post,
+  .mnt-viewer-issue-list__replies-head,
+  .mnt-viewer-issue-list__conflict,
+  .mnt-viewer-issue-list__pin-foot,
+  .mnt-viewer-issue-list__pin-bar,
+  .mnt-viewer-issue-list__foot-status,
+  .mnt-viewer-issue-tasks,
+  .mnt-viewer-issue-tasks__head,
+  .mnt-viewer-issue-tasks__list,
+  .k-mnt-side-card__reply,
+  .k-mnt-side-card__outcome,
+  .k-mnt-side-card__comment-edit,
+  .k-mnt-side-card__close-ask,
+  .k-mnt-side-card__task-tile,
+  .k-mnt-side-card__all-done,
+  .k-mnt-side-card__row-refusal
+) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* E2: a form field's label row: the label, then "(pick below)" or
+   "· optional" in the plain note, then the red `*` of a required field in
+   the critical colour. */
+.k-mnt-side-card__label-row {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-space-4);
+}
+
+.k-mnt-side-card__label-note {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-base);
+  text-transform: none;
+}
+
+.k-mnt-side-card__required {
+  color: var(--k-sev-critical);
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+}
+
+/* E2: the task's type pills, each with its glyph: outlined at rest, the
+   picked one in the primary button's filled ink. */
+.k-mnt-side-card__task-types {
+  flex-wrap: wrap;
+  gap: var(--k-space-6);
+}
+
+.k-mnt-side-card__task-types .k-mnt-side-card__task-type {
+  background: transparent;
+  border: 1px solid var(--k-border-default);
+  color: var(--k-text-primary);
+  gap: var(--k-space-6);
+  height: var(--k-control-md);
+  padding: 0 var(--k-space-12) 0 var(--k-space-10);
+}
+
+.k-mnt-side-card__task-types .k-mnt-side-card__task-type:hover:not(:disabled):not([aria-checked='true']) {
+  background: var(--k-state-hover);
+}
+
+.k-mnt-side-card__task-types .k-mnt-side-card__task-type[aria-checked='true'] {
+  background: var(--k-text-primary);
+  border-color: var(--k-text-primary);
+  box-shadow: none;
+  color: var(--k-text-on-fill);
+}
+
+.k-mnt-side-card__task-type .k-mnt-side-card__task-type-glyph {
+  color: inherit;
+}
+
+/* E2: a task field is three lines at rest and grows with its text to about
+   eight, then scrolls (the height is set as it grows). */
+.k-mnt-side-card__compose-textarea.k-mnt-side-card__task-field {
+  min-height: 0;
+  overflow-y: hidden;
+}
+
+/* E3: the Issue KIND picked takes the task type's filled ink (the primary
+   button's fill and inverse text) and keeps its glyph; the others stay
+   plain. */
+.k-mnt-side-card__ink-tabs .k-mnt-side-card__kind-tab[aria-checked='true'] {
+  background: var(--k-text-primary);
+  box-shadow: none;
+  color: var(--k-text-on-fill);
+}
+
+/* E3: SEVERITY in its own colours. At rest each option is its name and a
+   small dot in its rim colour, no fill; picked, its tint with a 1px border
+   in that colour. */
+.k-mnt-side-card__sev-tabs .k-mnt-side-card__kind-tab {
+  background: none;
+  border: 1px solid transparent;
+  box-shadow: none;
+  gap: var(--k-space-6);
+}
+
+.k-mnt-side-card__sev-dot {
+  background: currentColor;
+  border-radius: var(--k-radius-full);
+  flex: none;
+  height: 7px;
+  width: 7px;
+}
+
+.k-mnt-side-card__sev-tabs .k-mnt-side-card__kind-tab[data-sev='critical'] {
+  color: var(--x-app-sev-critical);
+}
+
+.k-mnt-side-card__sev-tabs .k-mnt-side-card__kind-tab[data-sev='critical'][aria-checked='true'] {
+  background: var(--x-app-sev-critical-bg);
+  border-color: var(--x-app-sev-critical);
+}
+
+.k-mnt-side-card__sev-tabs .k-mnt-side-card__kind-tab[data-sev='major'] {
+  color: var(--x-app-sev-major);
+}
+
+.k-mnt-side-card__sev-tabs .k-mnt-side-card__kind-tab[data-sev='major'][aria-checked='true'] {
+  background: var(--x-app-sev-major-bg);
+  border-color: var(--x-app-sev-major);
+}
+
+.k-mnt-side-card__sev-tabs .k-mnt-side-card__kind-tab[data-sev='minor'] {
+  color: var(--x-app-sev-minor);
+}
+
+.k-mnt-side-card__sev-tabs .k-mnt-side-card__kind-tab[data-sev='minor'][aria-checked='true'] {
+  background: var(--x-app-sev-minor-bg);
+  border-color: var(--x-app-sev-minor);
+}
+
+/* EF-E1, EF-E10: a picked pill keeps its fill under the pointer, the hover
+   layer drawn over it; a pill not picked takes the hover tint. Task types,
+   the Issue KIND and SEVERITY alike. */
+.k-mnt-side-card__task-types .k-mnt-side-card__task-type[aria-checked='true']:hover:not(:disabled),
+.k-mnt-side-card__ink-tabs .k-mnt-side-card__kind-tab[aria-checked='true']:hover:not(:disabled) {
+  background: var(--k-text-primary);
+  box-shadow: inset 0 0 0 999px var(--k-state-hover);
+  color: var(--k-text-on-fill);
+}
+
+.k-mnt-side-card__ink-tabs .k-mnt-side-card__kind-tab:hover:not(:disabled):not([aria-checked='true']),
+.k-mnt-side-card__sev-tabs .k-mnt-side-card__kind-tab:hover:not(:disabled):not([aria-checked='true']) {
+  background: var(--k-state-hover);
+}
+
+.k-mnt-side-card__sev-tabs .k-mnt-side-card__kind-tab[aria-checked='true']:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 999px var(--k-state-hover);
+}
+
+/* EF-E8: where the browser sizes a field to its content, the task field
+   holds its 3 to 8 line bounds here and scrolls past the eighth line. */
+@supports (field-sizing: content) {
+  .k-mnt-side-card__compose-textarea.k-mnt-side-card__task-field {
+    field-sizing: content;
+    max-height: calc(8lh + 2 * var(--k-space-8) + 2px);
+    min-height: calc(3lh + 2 * var(--k-space-8) + 2px);
+    overflow-y: auto;
+  }
+}

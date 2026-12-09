@@ -1,0 +1,1000 @@
+/* The up-rev windows (20-uprev) on the sheet's dialog recipe: head, rail,
+   body and foot are k-mnt-uprev-dialog's; the rows are the sheet's `.row`
+   rung on the recipe's file row, the avatars its square `.avatar`, the
+   notice its info `.alert`, the counts its chips. */
+
+/* One fixed height (the recipe's 360), grown only by the Send step. */
+.k-mnt-v1-9.k-mnt-uprev-dialog.k-uprev-window[data-grow] {
+  height: auto;
+  min-height: 360px;
+}
+
+/* The prototype's box: the 16 of padding and the 12 between head, body and
+   foot the recipe leaves at 0. The 720 x 360, the radius, the rim and the
+   shadow stay the recipe's. */
+.k-mnt-v1-9.k-mnt-uprev-dialog.k-dialog.k-uprev-window {
+  gap: var(--k-space-12);
+  padding: var(--k-space-16);
+}
+
+/* The head at its own height, 32 from the title over the part number, with
+   no divider under it: the box's padding holds it off the edges. */
+.k-mnt-v1-9.k-uprev-window .k-mnt-uprev-dialog__header {
+  border-bottom: 0;
+  gap: var(--k-space-8);
+  min-height: 0;
+  padding: 0;
+}
+
+.k-mnt-v1-9.k-uprev-window[data-movable] .k-mnt-uprev-dialog__header {
+  cursor: grab;
+  user-select: none;
+}
+
+.k-mnt-v1-9.k-uprev-window[data-movable] .k-mnt-uprev-dialog__header button {
+  cursor: pointer;
+}
+
+/* While a window is dragged by its head: one grabbing cursor, nothing selects. */
+.k-window-dragging,
+.k-window-dragging * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
+
+.k-mnt-v1-9.k-uprev-window .k-mnt-uprev-dialog__identity .k-dialog__title {
+  font-weight: var(--k-weight-emphasis);
+}
+
+.k-mnt-v1-9.k-uprev-window .k-mnt-uprev-dialog__part-number {
+  font-weight: var(--k-weight-base);
+  margin-top: 0;
+}
+
+/* The pair reads grey from, near-black to, sitting on one baseline. */
+.k-mnt-v1-9.k-uprev-window .k-mnt-uprev-dialog__revision-pair {
+  align-items: baseline;
+  color: var(--k-text-tertiary);
+  font-weight: var(--k-weight-base);
+  gap: var(--k-space-4);
+}
+
+.k-mnt-v1-9.k-uprev-window .k-mnt-uprev-dialog__revision-pair strong {
+  color: var(--k-text-primary);
+  font-weight: var(--k-weight-heading);
+}
+
+.k-mnt-v1-9 .k-uprev-window__glyph {
+  color: var(--k-text-secondary);
+  flex: none;
+  height: 16px;
+  width: 16px;
+}
+
+/* The prototype's rail: 112 wide with a 16 gap to the body, no padding of
+   its own. Below 480 the recipe's own narrow rail stands. */
+@media (min-width: 480px) {
+  .k-mnt-v1-9.k-uprev-window .k-mnt-uprev-dialog__layout {
+    gap: var(--k-space-16);
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+}
+
+.k-mnt-v1-9.k-uprev-window .k-mnt-uprev-dialog__steps {
+  border-right: 0;
+  padding: var(--k-space-2) 0 0;
+}
+
+/* A step is its mark and its label on one 16 line, four of them 88 tall;
+   the step the window is on reads by its label, not by its weight. */
+.k-mnt-v1-9.k-uprev-window .k-uprev-window__step {
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: var(--k-weight-base);
+  gap: var(--k-space-10);
+  line-height: 16px;
+  min-height: 16px;
+  padding: 0;
+}
+
+.k-mnt-v1-9.k-uprev-window .k-uprev-window__step[aria-current='step'] {
+  font-weight: var(--k-weight-base);
+}
+
+.k-mnt-v1-9.k-uprev-window .k-uprev-window__step[data-done] {
+  color: var(--k-text-secondary);
+}
+
+.k-mnt-v1-9 .k-uprev-window__step {
+  white-space: nowrap;
+}
+
+/* The rail reads where the window is; only a door step (a button) lights
+   under the pointer. Matches the recipe's hover selector, plus the element. */
+.k-mnt-v1-9 span.k-mnt-uprev-dialog__step:hover:not(:disabled) {
+  background: transparent;
+}
+
+.k-mnt-v1-9 button.k-uprev-window__step {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+/* A door step at 16 tall has no room for a filled block, so the pointer
+   only darkens its label; the focus ring stays the recipe's. */
+.k-mnt-v1-9.k-uprev-window button.k-uprev-window__step:hover:not(:disabled) {
+  background: transparent;
+  color: var(--k-text-primary);
+}
+
+/* The mark is a bare 16 cell. Current and upcoming draw the same 10.4
+   hollow ring in it; a passed step shows the green check alone. */
+.k-mnt-v1-9.k-uprev-window .k-mnt-uprev-dialog__step.k-uprev-window__step > span:first-child {
+  background: transparent;
+  border: 0;
+  color: var(--k-status-success-rim);
+  height: 16px;
+  width: 16px;
+}
+
+.k-mnt-v1-9.k-uprev-window .k-uprev-window__step > span:first-child:empty::before {
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.6px var(--k-border-strong);
+  content: '';
+  flex: none;
+  height: 10.4px;
+  width: 10.4px;
+}
+
+.k-mnt-v1-9 .k-uprev-window__step > span:first-child .k-icon {
+  height: 12px;
+  width: 12px;
+}
+
+/* The body carries no padding of its own: the box's 16 already holds it
+   off the rim, and the content starts at the left of its 558 column. The
+   scroller bleeds 4 past its box and pads the same 4 back, so a control's
+   ring and its focus outline at offset 2 paint whole while the content
+   column keeps its x, its 558 and its 242. */
+.k-mnt-v1-9.k-uprev-window .k-mnt-uprev-dialog__body {
+  margin: calc(-1 * var(--k-space-4));
+  padding: var(--k-space-4);
+  scroll-padding: var(--k-space-4);
+}
+
+/* The column takes the body's whole 242 instead of standing only as tall as
+   its content, so a `margin-top: auto` child has the foot to reach. A step
+   whose content runs past the 242 grows as before: the floor is a minimum. */
+.k-mnt-v1-9.k-uprev-window .k-mnt-uprev-dialog__fields {
+  margin-inline: 0;
+  max-width: none;
+  min-height: 100%;
+}
+
+/* The commit window's step body lays nothing out: its fields stand in the
+   body's column, and it only hears the step's Enter (03c). */
+.k-mnt-v1-9 .k-uprev-window__step-body {
+  display: contents;
+}
+
+/* The commit window's Files step stands on the New part zone (F-a): its
+   blocks sit the field family's 16 apart, as New part's step does. */
+.k-mnt-v1-9 .k-uprev-window__files {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-field-gap);
+  min-width: 0;
+}
+
+/* Files dragged over the commit window on its Files step (03c `.x-over`):
+   a 2px dashed accent outline inset 6px; the drop adds by type. */
+.k-mnt-v1-9.k-uprev-window.is-files-over {
+  outline: 2px dashed var(--k-accent);
+  outline-offset: -6px;
+}
+
+/* The prototype's Note field: 512 wide at 15/24, 176 tall and growing with
+   a long note to a cap; the body scrolls past it. The moved-line notice
+   shortens it to 96. Edge, hover, focus, error and locked come from the
+   field family (light.css); this rule sets size only. */
+.k-mnt-v1-9.k-uprev-window .k-uprev-window__textarea {
+  field-sizing: content;
+  font-size: 15px;
+  line-height: 24px;
+  max-height: 320px;
+  max-width: 100%;
+  min-height: 176px;
+  resize: none;
+  width: 512px;
+}
+
+.k-mnt-v1-9 .k-uprev-window__textarea[data-short] {
+  min-height: 96px;
+}
+
+/* "What has to change?": the Note field's size on a field that takes the
+   whole 558 column and starts at 76, in the window and the dock alike. The
+   look is the field family's. */
+.k-mnt-v1-9 .k-mnt-uprev-dialog__textarea.k-uprev-window__reply {
+  font-size: 15px;
+  line-height: 24px;
+  min-height: 76px;
+  resize: none;
+  width: 100%;
+}
+
+/* The prototype's `.field-help`: the line under the Note and under two
+   picked approvers, 12/16 at the field's own 4. */
+.k-mnt-v1-9 .k-uprev-window__help {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-base);
+  margin: 0;
+  max-width: 512px;
+}
+
+.k-mnt-v1-9 .k-uprev-window__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-4);
+  max-width: 512px;
+  min-width: 0;
+}
+
+/* The prototype's rows on the recipe's file row: 512 wide at the left of
+   the 558 column, on the subtle rim, a file row 26 tall over its 16 line
+   and a person row 34 for the 24 avatar it carries. */
+.k-mnt-v1-9 .k-mnt-uprev-dialog__file-row.k-uprev-window__row {
+  border-color: var(--k-border-subtle);
+  flex-wrap: nowrap;
+  max-width: 512px;
+  min-height: 26px;
+  padding-block: var(--k-space-4);
+}
+
+.k-mnt-v1-9 .k-mnt-uprev-dialog__file-row.k-uprev-window__row[data-person] {
+  min-height: 34px;
+}
+
+.k-mnt-v1-9 .k-uprev-window__avatar {
+  align-items: center;
+  background: var(--k-avatar-bg);
+  border-radius: var(--k-radius-sm);
+  box-shadow: inset 0 0 0 1px var(--k-avatar-ring);
+  color: var(--k-avatar-text);
+  display: inline-flex;
+  flex: none;
+  font: var(--k-text-micro);
+  font-weight: var(--k-weight-heading);
+  height: 24px;
+  justify-content: center;
+  width: 24px;
+}
+
+.k-mnt-v1-9 .k-uprev-window__row-glyph {
+  color: var(--k-text-tertiary);
+  flex: none;
+  height: 16px;
+  width: 16px;
+}
+
+.k-mnt-v1-9 .k-uprev-window__row-label {
+  color: var(--k-text-secondary);
+  flex: 1;
+  font: var(--k-text-ui);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.k-mnt-v1-9 .k-uprev-window__row-meta {
+  color: var(--k-text-tertiary);
+  flex: none;
+  font: var(--k-text-mini);
+}
+
+.k-mnt-v1-9 .k-uprev-window__remove {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--k-radius-sm);
+  color: var(--k-text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  height: var(--k-control-sm);
+  justify-content: center;
+  width: var(--k-control-sm);
+}
+
+.k-mnt-v1-9 .k-uprev-window__remove .k-icon {
+  height: 13px;
+  width: 13px;
+}
+
+.k-mnt-v1-9 .k-uprev-window__remove:hover:not(:disabled) {
+  background: var(--k-state-hover);
+}
+
+.k-mnt-v1-9 .k-uprev-window__remove:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 1px;
+}
+
+/* The ghost row spanning the rows above it: Upload File, Add approver. It
+   stands 26 on the same 16 line and the same rim as a file row. */
+.k-mnt-v1-9 .k-uprev-window__add {
+  align-items: center;
+  background: transparent;
+  border: 1px solid var(--k-border-subtle);
+  border-radius: var(--k-radius-lg);
+  color: var(--k-text-secondary);
+  cursor: pointer;
+  display: flex;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-emphasis);
+  gap: var(--k-space-8);
+  max-width: 512px;
+  min-height: 26px;
+  padding: var(--k-space-4) var(--k-space-8);
+  width: 100%;
+}
+
+.k-mnt-v1-9 .k-uprev-window__add .k-icon {
+  height: 16px;
+  width: 16px;
+}
+
+.k-mnt-v1-9 .k-uprev-window__add:hover:not(:disabled) {
+  background: var(--k-state-hover);
+  color: var(--k-text-primary);
+}
+
+/* The pointer parked on the trigger while its panel is open keeps no fill. */
+.k-mnt-v1-9 .k-uprev-window__add[data-popup-open]:hover:not(:disabled) {
+  background: transparent;
+}
+
+.k-mnt-v1-9 .k-uprev-window__add:disabled {
+  cursor: default;
+  opacity: var(--k-soft-opacity);
+}
+
+.k-mnt-v1-9 .k-uprev-window__add:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 1px;
+}
+
+.k-mnt-v1-9 .k-uprev-window__text {
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  line-height: var(--k-space-20);
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.k-mnt-v1-9 .k-uprev-window__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-space-6);
+}
+
+.k-mnt-v1-9 .k-uprev-window__chip {
+  align-items: center;
+  border: 1px solid var(--k-border-subtle);
+  border-radius: var(--k-radius-full);
+  color: var(--k-text-tertiary);
+  display: inline-flex;
+  flex: none;
+  font: var(--k-text-mini);
+  gap: var(--k-space-4);
+  min-height: var(--k-chip);
+  padding: var(--k-space-2) var(--k-space-8) var(--k-space-2) var(--k-space-6);
+  white-space: nowrap;
+}
+
+.k-mnt-v1-9 .k-uprev-window__chip .k-icon {
+  color: var(--k-text-tertiary);
+  height: 12px;
+  width: 12px;
+}
+
+/* The sheet's info `.alert`: the moved line, 512 x 36 on the info ground
+   with no rim of its own, in the body and never in the foot's row (R337). */
+.k-mnt-v1-9 .k-uprev-window__notice {
+  align-items: flex-start;
+  background: var(--k-sev-info-bg);
+  border-radius: var(--k-radius-lg);
+  color: var(--k-text-primary);
+  display: flex;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-base);
+  gap: var(--k-space-8);
+  margin: 0;
+  max-width: 512px;
+  padding: var(--k-space-10) var(--k-space-12);
+}
+
+/* The box opens on the ringed "i", the sentence taking what it leaves. */
+.k-mnt-v1-9 .k-uprev-window__notice .k-icon {
+  color: var(--k-text-primary);
+}
+
+.k-mnt-v1-9 .k-uprev-window__notice > span {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Pushed to the foot of the step's body: the Send step's Files rows, and
+   the Note step's moved-line notice under its field. */
+.k-mnt-v1-9 .k-uprev-window__foot-field {
+  margin-top: auto;
+}
+
+/* The prototype's panel under Add approver, at its own width; the shared
+   picker's own sheet is another window's, so the shape is set from here. */
+.k-mnt-v1-9 .k-uprev-window__picker {
+  max-width: calc(100vw - var(--k-space-24));
+  padding: var(--k-space-6);
+  width: 258px;
+}
+
+/* Four whole rows: a row stands 34 here and the list has no gap, so the
+   scroller ends on a row's edge instead of through the fifth row's email. */
+.k-mnt-v1-9 .k-uprev-window__picker .k-approver-picker__list {
+  max-height: 136px;
+}
+
+.k-mnt-v1-9 .k-uprev-window__picker .k-approver-picker__row {
+  border-radius: var(--k-radius-lg);
+  min-height: 34px;
+  padding: var(--k-space-4) var(--k-space-8);
+}
+
+.k-mnt-v1-9 .k-uprev-window__picker .k-approver-picker__avatar {
+  border-radius: var(--k-radius-sm);
+  height: 24px;
+  width: 24px;
+}
+
+.k-mnt-v1-9 .k-uprev-window__picker .k-approver-picker__name {
+  font-size: 13px;
+  font-weight: var(--k-weight-base);
+  line-height: 16px;
+}
+
+/* The sheet's `.tile` rung: a Blocker raised since, or the send back's sentence. */
+.k-mnt-v1-9 .k-uprev-window__tile {
+  background: var(--k-bg-surface);
+  border: 1px solid var(--k-border-subtle);
+  border-radius: var(--k-radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-4);
+  max-width: 512px;
+  min-width: 0;
+  padding: var(--k-space-8) var(--k-space-10);
+}
+
+.k-mnt-v1-9 .k-uprev-window__tile-head {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--k-space-8);
+}
+
+.k-mnt-v1-9 .k-uprev-window__tile-head .k-icon {
+  color: var(--k-text-tertiary);
+  flex: none;
+  margin-top: var(--k-space-2);
+}
+
+.k-mnt-v1-9 .k-uprev-window__tile-title {
+  color: var(--k-text-primary);
+  flex: 1;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-emphasis);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The severity mark: a Blocker reads critical, the app's one Critical (5.31). */
+.k-mnt-v1-9 .k-uprev-window__sev {
+  background: var(--x-app-sev-critical);
+  border-radius: var(--k-radius-full);
+  flex: none;
+  height: var(--k-space-8);
+  margin-top: var(--k-space-6);
+  width: var(--k-space-8);
+}
+
+.k-mnt-v1-9 .k-uprev-window__tile-meta {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  padding-left: calc(var(--k-icon) + var(--k-space-8));
+}
+
+.k-mnt-v1-9 .k-uprev-window__answered {
+  align-items: center;
+  color: var(--k-status-success-rim);
+  display: inline-flex;
+  gap: var(--k-space-4);
+}
+
+.k-mnt-v1-9 .k-uprev-window__answered .k-icon {
+  height: 12px;
+  width: 12px;
+}
+
+/* The foot's dead status: "Pending approval". */
+.k-mnt-v1-9 .k-uprev-window__status {
+  align-items: center;
+  color: var(--k-text-primary);
+  display: inline-flex;
+  flex: none;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-emphasis);
+  gap: var(--k-space-6);
+}
+
+.k-mnt-v1-9 .k-uprev-window__status .k-icon {
+  height: 14px;
+  width: 14px;
+}
+
+/* The ended ask's one sentence in place of the body. */
+.k-mnt-v1-9 .k-uprev-window__ended {
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  margin: 0;
+}
+
+/* The guard and the Withdraw confirm: the prototype's 290 panel, over a dim
+   that reads across the window alone. The confirm is portalled to the body,
+   so the frame lays the dim inside its own box and the panel, centred on the
+   viewport as the window is, lands centred on the window. */
+.k-mnt-v1-9.k-mnt-compact-dialog.k-uprev-guard.k-dialog {
+  width: 290px;
+}
+
+.k-mnt-v1-9 .k-uprev-window__scrim {
+  background: var(--k-backdrop-dim);
+  border-radius: var(--k-radius-xl);
+  inset: 0;
+  position: absolute;
+}
+
+/* The Review step's door to the Pending window, where Withdraw is: a plain
+   link in the foot, never a button's fill. */
+.k-mnt-v1-9 .k-uprev-window__quiet-link {
+  background: transparent;
+  border: 0;
+  color: var(--k-text-tertiary);
+  cursor: pointer;
+  flex: none;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-base);
+  line-height: 16px;
+  padding-inline: var(--k-space-8);
+}
+
+.k-mnt-v1-9 .k-uprev-window__quiet-link:hover {
+  text-decoration: underline;
+}
+
+.k-mnt-v1-9 .k-uprev-window__quiet-link:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 1px;
+}
+
+/* A foot with no Cancel: its actions sit at the end. */
+.k-mnt-v1-9 .k-uprev-window__foot-end {
+  margin-left: auto;
+}
+
+/* The foot at its own height, 28 from the buttons, with no divider over
+   it: the box's padding holds it off the edges. */
+.k-mnt-v1-9.k-uprev-window .k-mnt-uprev-dialog__footer {
+  border-top: 0;
+  min-height: 0;
+  padding: 0;
+}
+
+/* The line is the footer's first child and takes the space the buttons
+   leave (R83), so the last group keeps the right-hand end. */
+.k-mnt-v1-9.k-uprev-window .k-mnt-uprev-dialog__footer > :last-child {
+  order: 2;
+}
+
+/* The Pending foot sets its status off the button it stands beside. */
+.k-mnt-v1-9.k-uprev-window .k-uprev-window__foot-wide {
+  gap: var(--k-space-12);
+}
+
+/* Review's left pair reads as one group. */
+.k-mnt-v1-9.k-uprev-window .k-uprev-window__foot-tight {
+  gap: var(--k-space-4);
+}
+
+/* The line's own look, shared with the docked review, where it sits in the
+   foot's row too: it takes the space the buttons leave and wraps inside it,
+   never pushing them out of a 360 dock. */
+.k-mnt-v1-9 .k-uprev-window__foot-line {
+  align-items: center;
+  color: var(--k-status-error);
+  display: flex;
+  flex: 1;
+  font: var(--k-text-mini);
+  min-width: 0;
+  order: 1;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.k-mnt-v1-9 .k-uprev-window__foot-line[data-tone='info'] {
+  color: var(--k-text-primary);
+}
+
+/* An ask that ended under the window: its one sentence, tertiary, as the
+   prototype's 6C writes it beside Close. */
+.k-mnt-v1-9 .k-uprev-window__foot-line[data-tone='quiet'] {
+  color: var(--k-text-tertiary);
+}
+
+/* A read still out: the sheet's skeleton rows in the fixed frame. */
+.k-mnt-v1-9 .k-uprev-window__loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-8);
+}
+
+.k-mnt-v1-9 .k-uprev-window__skeleton-label {
+  min-height: var(--k-space-12);
+  width: 40%;
+}
+
+/* A refused read or upload: its one line, then Retry. */
+.k-mnt-v1-9 .k-uprev-window__retry {
+  align-items: center;
+  color: var(--k-status-error);
+  display: flex;
+  flex-wrap: wrap;
+  font: var(--k-text-mini);
+  gap: var(--k-space-8);
+}
+
+/* The Pending window's two views share one cell, so the window keeps one
+   height as the rail moves between them (the taller one sets it). */
+.k-mnt-v1-9 .k-uprev-window__views {
+  display: grid;
+}
+
+.k-mnt-v1-9 .k-uprev-window__view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-12);
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.k-mnt-v1-9 .k-uprev-window__view[data-hidden] {
+  visibility: hidden;
+}
+
+/* Decide: the two tiles, Approve and Send back, picked like a radio. */
+.k-mnt-v1-9 .k-uprev-window__choices {
+  display: grid;
+  gap: var(--k-space-12);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+/* A tile is one 16 line in its 8/10: the glyph, the verb and the radio all
+   centred on it, so the pair stands 34 and not the tile rung's 36. */
+.k-mnt-v1-9 .k-uprev-window__choice {
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  min-height: 34px;
+  text-align: start;
+}
+
+.k-mnt-v1-9 .k-uprev-window__choice .k-uprev-window__tile-head {
+  align-items: center;
+}
+
+.k-mnt-v1-9 .k-uprev-window__choice .k-uprev-window__tile-head .k-icon,
+.k-mnt-v1-9 .k-uprev-window__choice .k-uprev-window__radio {
+  margin-top: 0;
+}
+
+.k-mnt-v1-9 .k-uprev-window__choice:hover:not(:disabled) {
+  background: var(--k-state-hover);
+}
+
+.k-mnt-v1-9 .k-uprev-window__choice[data-picked] {
+  border-color: var(--k-text-primary);
+}
+
+.k-mnt-v1-9 .k-uprev-window__choice[data-picked] .k-icon {
+  color: var(--k-text-primary);
+}
+
+.k-mnt-v1-9 .k-uprev-window__choice:focus-visible {
+  outline: 2px solid var(--k-focus-ring);
+  outline-offset: 1px;
+}
+
+.k-mnt-v1-9 .k-uprev-window__radio {
+  align-items: center;
+  border: 1px solid var(--k-border-default);
+  border-radius: var(--k-radius-full);
+  display: inline-flex;
+  flex: none;
+  height: var(--k-space-12);
+  justify-content: center;
+  margin-top: var(--k-space-2);
+  width: var(--k-space-12);
+}
+
+.k-mnt-v1-9 .k-uprev-window__choice[data-picked] .k-uprev-window__radio {
+  border-color: var(--k-text-primary);
+}
+
+.k-mnt-v1-9 .k-uprev-window__choice[data-picked] .k-uprev-window__radio::after {
+  background: var(--k-text-primary);
+  border-radius: var(--k-radius-full);
+  content: '';
+  height: var(--k-space-6);
+  width: var(--k-space-6);
+}
+
+
+/* The docked review (F5; R152; the prototype's 6B-a, 6B-b): the viewer's
+   side panel at the side card's width, its head the window's, the decision
+   at the foot of the body and Back to review starting the foot at the left. */
+.k-mnt-v1-9.k-uprev-dock {
+  background: var(--k-bg-surface);
+  border-left: 1px solid var(--k-border-subtle);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  min-height: 0;
+  width: min(var(--k-w-side-card), 100%);
+}
+
+.k-mnt-v1-9 .k-uprev-dock__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--k-space-12);
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--k-space-8) var(--k-space-16);
+}
+
+/* The decision sits at the foot of the scroller, the send-back field under
+   it: the note and the chips keep the top. */
+.k-mnt-v1-9 .k-uprev-dock__decide {
+  margin-top: auto;
+}
+
+/* The dock's pair of tiles stands closer than the window's. */
+.k-mnt-v1-9 .k-uprev-dock__decide .k-uprev-window__choices {
+  gap: var(--k-space-8);
+}
+
+/* The head at its own height, with no divider under it, as the window's. */
+.k-mnt-v1-9 .k-uprev-dock__head {
+  border-bottom: 0;
+  gap: var(--k-space-8);
+  min-height: 0;
+  padding: var(--k-space-12) var(--k-space-12) var(--k-space-8) var(--k-space-16);
+}
+
+.k-mnt-v1-9 .k-uprev-dock__head .k-dialog__title {
+  font-weight: var(--k-weight-emphasis);
+  margin: 0;
+}
+
+.k-mnt-v1-9 .k-uprev-dock__head .k-mnt-uprev-dialog__part-number {
+  font-weight: var(--k-weight-base);
+  margin-top: 0;
+}
+
+.k-mnt-v1-9 .k-uprev-dock__head .k-mnt-uprev-dialog__revision-pair {
+  align-items: baseline;
+  color: var(--k-text-tertiary);
+  font-weight: var(--k-weight-base);
+  gap: var(--k-space-4);
+}
+
+.k-mnt-v1-9 .k-uprev-dock__head .k-mnt-uprev-dialog__revision-pair strong {
+  color: var(--k-text-primary);
+  font-weight: var(--k-weight-heading);
+}
+
+/* The foot carries the line in its own row, so the verb takes the right-hand
+   end and Back to review stands alone at the left before a pick. */
+.k-mnt-v1-9 .k-uprev-dock__foot {
+  border-top: 0;
+  padding: var(--k-space-12) var(--k-space-16);
+}
+
+.k-mnt-v1-9 .k-uprev-dock__verb {
+  order: 2;
+}
+
+.k-mnt-v1-9 .k-uprev-dock__back-glyph {
+  transform: scaleX(-1);
+}
+
+/* Approved (6A-c, 6B-c): the check in the success rim over "Rev 3 approved". */
+.k-mnt-v1-9 .k-uprev-window__approved {
+  align-items: center;
+  color: var(--k-text-primary);
+  display: inline-flex;
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-base);
+  gap: var(--k-space-8);
+  margin: 0;
+}
+
+.k-mnt-v1-9 .k-uprev-window__approved .k-icon {
+  color: var(--k-status-success-rim);
+  height: 12px;
+  width: 12px;
+}
+
+/* A narrow window (smoothness 17): the dock goes under the viewer at full
+   width rather than squeezing the model to a sliver beside it. */
+@media (max-width: 720px) {
+  .mnt-project-file-route__body:has(> .k-uprev-dock),
+  .mnt-viewer-takeover__body:has(> .k-uprev-dock) {
+    flex-direction: column;
+  }
+
+  .k-mnt-v1-9.k-uprev-dock {
+    border-left: 0;
+    border-top: 1px solid var(--k-border-subtle);
+    max-height: 55%;
+    width: 100%;
+  }
+}
+
+/* A one-step window draws no rail: the body takes the window's one column
+   (the New draft window, 03b S1). */
+.k-mnt-v1-9.k-mnt-uprev-dialog.k-uprev-window[data-one-step] .k-mnt-uprev-dialog__layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* The New draft window (03b, pick S1 w352 fg16 pf16 fp6): 352 wide, as tall
+   as its fields, on the New part frame. Printed CSS, `.x-draft` in the pick. */
+.k-mnt-v1-9.k-mnt-uprev-dialog.k-dialog.k-uprev-window.k-new-draft {
+  height: auto;
+  max-width: none;
+  min-height: 0;
+  overflow: visible;
+  padding-inline: 16px;
+  width: 352px;
+}
+
+.k-mnt-v1-9.k-mnt-uprev-dialog.k-dialog.k-uprev-window.k-new-draft .k-mnt-uprev-dialog__body,
+.k-mnt-v1-9.k-mnt-uprev-dialog.k-dialog.k-uprev-window.k-new-draft .k-mnt-uprev-dialog__fields {
+  overflow: visible;
+}
+
+.k-mnt-v1-9.k-mnt-uprev-dialog.k-dialog.k-uprev-window.k-new-draft .k-mnt-uprev-dialog__footer {
+  padding-top: 6px;
+}
+
+/* The step: the New part step's column, 16 between the fields. */
+.k-mnt-v1-9 .k-new-draft__step {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 100%;
+  min-width: 0;
+}
+
+/* Based on + Becomes side by side: Based on 60% of the row (`.x-pair`). */
+.k-mnt-v1-9.k-mnt-uprev-dialog.k-dialog.k-uprev-window.k-new-draft .k-new-draft__pair {
+  gap: 12px;
+  max-width: none;
+}
+
+.k-mnt-v1-9.k-mnt-uprev-dialog.k-dialog.k-uprev-window.k-new-draft .k-new-draft__pair > .k-create-window__parent {
+  flex: 0 0 calc((100% - 12px) * 0.6);
+  min-width: 0;
+}
+
+.k-mnt-v1-9.k-mnt-uprev-dialog.k-dialog.k-uprev-window.k-new-draft .k-new-draft__pair > .k-create-window__revision {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+
+.k-mnt-v1-9.k-mnt-uprev-dialog.k-dialog.k-uprev-window.k-new-draft .k-new-draft__pair .k-create-window__parent-trigger {
+  width: 100%;
+}
+
+/* " · latest" reads as plain text in the trigger and the menu row (lt-text);
+   only the trigger's value greys it, the menu row keeps the name's colour. */
+.k-mnt-v1-9.k-mnt-uprev-dialog.k-dialog.k-uprev-window.k-new-draft .k-create-window__parent-value .k-new-draft__tail {
+  color: var(--k-text-tertiary);
+}
+
+/* The skip line under the pair, right aligned, in the warning tone (skB sc-warn). */
+.k-mnt-v1-9.k-mnt-uprev-dialog.k-dialog.k-uprev-window.k-new-draft .k-new-draft__skip {
+  color: var(--k-status-warning);
+  margin-top: -8px;
+  max-width: none;
+  text-align: right;
+}
+
+.k-mnt-v1-9 .k-new-draft__skip[hidden] {
+  display: none;
+}
+
+/* The Based on menu (`.x-revpop`): the Parent assembly menu with no search,
+   as wide as the trigger, rows 24 tall at least (rh24 rp6 rg2). */
+.k-mnt-v1-9.k-mnt-uprev-popover.k-new-draft__menu .k-create-window__parent-menu[data-slot='popover-content'] {
+  animation: none;
+  box-sizing: border-box;
+  width: var(--anchor-width);
+}
+
+.k-mnt-v1-9.k-mnt-uprev-popover.k-new-draft__menu .k-create-window__parent-list {
+  gap: 2px;
+}
+
+.k-mnt-v1-9.k-mnt-uprev-popover.k-new-draft__menu .k-create-window__parent-text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Highlight A (hl-A ck-r ckc-a mo-both t100): the picked row keeps a check;
+   one fill, shared by pointer and keys, fades both ways over 100ms. The
+   menu's own hover and selected fills are off here, so only it paints. */
+.k-mnt-v1-9.k-mnt-uprev-popover.k-new-draft__menu .k-create-window__parent-list .k-create-window__parent-row {
+  background-color: transparent;
+  min-height: 24px;
+  outline: none;
+  padding-bottom: 6px;
+  padding-top: 6px;
+  transition:
+    background-color var(--k-speed-quick) var(--k-ease-out-quad),
+    box-shadow var(--k-speed-quick) var(--k-ease-out-quad);
+}
+
+.k-mnt-v1-9.k-mnt-uprev-popover.k-new-draft__menu .k-create-window__parent-list .k-create-window__parent-row[data-active] {
+  background-color: var(--k-state-selected);
+}
+
+.k-mnt-v1-9 .k-new-draft__check {
+  align-items: center;
+  color: var(--k-accent);
+  display: inline-flex;
+  flex: none;
+  height: 16px;
+  justify-content: center;
+  margin-left: auto;
+  visibility: hidden;
+  width: 16px;
+}
+
+.k-mnt-v1-9 .k-new-draft__check .k-icon {
+  height: 14px;
+  width: 14px;
+}
+
+.k-mnt-v1-9 .k-create-window__parent-row[aria-selected='true'] .k-new-draft__check {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-mnt-v1-9.k-mnt-uprev-popover.k-new-draft__menu .k-create-window__parent-list .k-create-window__parent-row {
+    transition: none;
+  }
+}

@@ -1,0 +1,21 @@
+.git
+.github
+.venv
+**/__pycache__
+.pytest_cache
+**/*.pyc
+*.egg-info
+packages/*/build/
+.env
+.env.*
+data
+openspec
+CLAUDE.md
+AGENTS.md
+# Local seed and stress tools (dev accounts, local paths); never in the image
+scripts/seed_rebuild.py
+scripts/stress_rebuild.py
+scripts/stress_rebuild_push.py
+# The converter's golden gate: suite, corpus (Git LFS) and goldens. CI mounts it into the built image;
+# it is never part of it (add-converter-golden-gate, design Decision 1).
+packages/kyumi-cad-service/golden

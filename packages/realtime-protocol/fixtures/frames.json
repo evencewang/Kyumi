@@ -1,0 +1,317 @@
+{
+  "description": "Client frames for protocol v1 guards. Each valid case lists the parsed frame the relay must produce (unknown and spoofed fields dropped).",
+  "valid": [
+    {
+      "name": "heartbeat",
+      "raw": "{\"v\":1,\"t\":\"hb\"}",
+      "frame": {
+        "v": 1,
+        "t": "hb"
+      }
+    },
+    {
+      "name": "leave",
+      "raw": "{\"v\":1,\"t\":\"leave\"}",
+      "frame": {
+        "v": 1,
+        "t": "leave"
+      }
+    },
+    {
+      "name": "presence on a 2D sheet",
+      "raw": "{\"v\":1,\"t\":\"presence\",\"loc\":{\"file\":\"1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d\",\"fv\":\"9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f\",\"surf\":\"2d\",\"page\":3},\"st\":\"active\"}",
+      "frame": {
+        "v": 1,
+        "t": "presence",
+        "loc": {
+          "file": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+          "fv": "9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f",
+          "surf": "2d",
+          "page": 3
+        },
+        "st": "active"
+      }
+    },
+    {
+      "name": "presence status only",
+      "raw": "{\"v\":1,\"t\":\"presence\",\"st\":\"away\"}",
+      "frame": {
+        "v": 1,
+        "t": "presence",
+        "st": "away"
+      }
+    },
+    {
+      "name": "presence nowhere",
+      "raw": "{\"v\":1,\"t\":\"presence\",\"loc\":null}",
+      "frame": {
+        "v": 1,
+        "t": "presence",
+        "loc": null
+      }
+    },
+    {
+      "name": "spoofed identity is dropped",
+      "raw": "{\"v\":1,\"t\":\"presence\",\"st\":\"idle\",\"uid\":\"00000000-0000-4000-8000-000000000000\",\"name\":\"Eve\",\"conn\":\"x\"}",
+      "frame": {
+        "v": 1,
+        "t": "presence",
+        "st": "idle"
+      }
+    },
+    {
+      "name": "2D cursor",
+      "raw": "{\"v\":1,\"t\":\"cursor\",\"c\":{\"surf\":\"2d\",\"fv\":\"9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f\",\"pg\":2,\"x\":4123,\"y\":7710}}",
+      "frame": {
+        "v": 1,
+        "t": "cursor",
+        "c": {
+          "surf": "2d",
+          "fv": "9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f",
+          "pg": 2,
+          "x": 4123,
+          "y": 7710
+        }
+      }
+    },
+    {
+      "name": "3D cursor on a face",
+      "raw": "{\"v\":1,\"t\":\"cursor\",\"c\":{\"surf\":\"3d\",\"fv\":\"9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f\",\"gen\":\"g-77\",\"part\":\"/model/solid-1\",\"k\":\"face\",\"i\":212,\"pl\":[12.41,-3.1,0.55],\"w\":[112.4,40.2,9.7]}}",
+      "frame": {
+        "v": 1,
+        "t": "cursor",
+        "c": {
+          "surf": "3d",
+          "fv": "9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f",
+          "gen": "g-77",
+          "part": "/model/solid-1",
+          "k": "face",
+          "i": 212,
+          "pl": [
+            12.41,
+            -3.1,
+            0.55
+          ],
+          "w": [
+            112.4,
+            40.2,
+            9.7
+          ]
+        }
+      }
+    },
+    {
+      "name": "3D cursor, world point only",
+      "raw": "{\"v\":1,\"t\":\"cursor\",\"c\":{\"surf\":\"3d\",\"fv\":\"9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f\",\"gen\":null,\"w\":[1,2,3]}}",
+      "frame": {
+        "v": 1,
+        "t": "cursor",
+        "c": {
+          "surf": "3d",
+          "fv": "9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f",
+          "gen": null,
+          "w": [
+            1,
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "name": "hidden cursor",
+      "raw": "{\"v\":1,\"t\":\"cursor\",\"c\":null}",
+      "frame": {
+        "v": 1,
+        "t": "cursor",
+        "c": null
+      }
+    },
+    {
+      "name": "uppercase ids are normalized",
+      "raw": "{\"v\":1,\"t\":\"cursor\",\"c\":{\"surf\":\"2d\",\"fv\":\"9F8E7D6C-5B4A-4C3D-9E2F-1A0B9C8D7E6F\",\"pg\":1,\"x\":0,\"y\":10000}}",
+      "frame": {
+        "v": 1,
+        "t": "cursor",
+        "c": {
+          "surf": "2d",
+          "fv": "9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f",
+          "pg": 1,
+          "x": 0,
+          "y": 10000
+        }
+      }
+    },
+    {
+      "name": "renewal",
+      "raw": "{\"v\":1,\"t\":\"reauth\",\"ticket\":\"aGVhZGVy.cGF5bG9hZA.c2ln\"}",
+      "frame": {
+        "v": 1,
+        "t": "reauth",
+        "ticket": "aGVhZGVy.cGF5bG9hZA.c2ln"
+      }
+    },
+    {
+      "name": "presence ids are lowercased",
+      "raw": "{\"v\":1,\"t\":\"presence\",\"loc\":{\"file\":\"1A2B3C4D-5E6F-4A7B-8C9D-0E1F2A3B4C5D\",\"fv\":\"9F8E7D6C-5B4A-4C3D-9E2F-1A0B9C8D7E6F\",\"surf\":\"3d\",\"page\":null}}",
+      "frame": {
+        "v": 1,
+        "t": "presence",
+        "loc": {
+          "file": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+          "fv": "9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f",
+          "surf": "3d",
+          "page": null
+        }
+      }
+    },
+    {
+      "name": "spoofed identity inside a cursor is dropped",
+      "raw": "{\"v\":1,\"t\":\"cursor\",\"uid\":\"00000000-0000-4000-8000-000000000000\",\"conn\":\"x\",\"c\":{\"surf\":\"2d\",\"fv\":\"9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f\",\"pg\":1,\"x\":5,\"y\":6,\"uid\":\"x\"}}",
+      "frame": {
+        "v": 1,
+        "t": "cursor",
+        "c": {
+          "surf": "2d",
+          "fv": "9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f",
+          "pg": 1,
+          "x": 5,
+          "y": 6
+        }
+      }
+    }
+  ],
+  "ignored": [
+    {
+      "name": "unknown frame type from a newer client",
+      "raw": "{\"v\":1,\"t\":\"view\",\"camera\":{}}"
+    }
+  ],
+  "invalid": [
+    {
+      "name": "not JSON",
+      "raw": "{nope",
+      "reason": "malformed"
+    },
+    {
+      "name": "array",
+      "raw": "[1,2]",
+      "reason": "malformed"
+    },
+    {
+      "name": "missing type",
+      "raw": "{\"v\":1}",
+      "reason": "malformed"
+    },
+    {
+      "name": "unsupported version",
+      "raw": "{\"v\":2,\"t\":\"hb\"}",
+      "reason": "unsupported_version"
+    },
+    {
+      "name": "2D x out of range",
+      "raw": "{\"v\":1,\"t\":\"cursor\",\"c\":{\"surf\":\"2d\",\"fv\":\"9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f\",\"pg\":1,\"x\":10001,\"y\":5}}",
+      "reason": "invalid_field"
+    },
+    {
+      "name": "2D fractional x",
+      "raw": "{\"v\":1,\"t\":\"cursor\",\"c\":{\"surf\":\"2d\",\"fv\":\"9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f\",\"pg\":1,\"x\":1.5,\"y\":5}}",
+      "reason": "invalid_field"
+    },
+    {
+      "name": "2D sheet zero",
+      "raw": "{\"v\":1,\"t\":\"cursor\",\"c\":{\"surf\":\"2d\",\"fv\":\"9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f\",\"pg\":0,\"x\":1,\"y\":5}}",
+      "reason": "invalid_field"
+    },
+    {
+      "name": "file version not a uuid",
+      "raw": "{\"v\":1,\"t\":\"cursor\",\"c\":{\"surf\":\"2d\",\"fv\":\"drawing.pdf\",\"pg\":1,\"x\":1,\"y\":5}}",
+      "reason": "invalid_field"
+    },
+    {
+      "name": "3D without world point",
+      "raw": "{\"v\":1,\"t\":\"cursor\",\"c\":{\"surf\":\"3d\",\"fv\":\"9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f\",\"gen\":null}}",
+      "reason": "invalid_field"
+    },
+    {
+      "name": "3D non-finite point",
+      "raw": "{\"v\":1,\"t\":\"cursor\",\"c\":{\"surf\":\"3d\",\"fv\":\"9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f\",\"gen\":null,\"w\":[1,2,1e400]}}",
+      "reason": "invalid_field"
+    },
+    {
+      "name": "3D part with control characters",
+      "raw": "{\"v\":1,\"t\":\"cursor\",\"c\":{\"surf\":\"3d\",\"fv\":\"9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f\",\"gen\":null,\"part\":\"/a\\u0007b\",\"w\":[1,2,3]}}",
+      "reason": "invalid_field"
+    },
+    {
+      "name": "3D bad entity kind",
+      "raw": "{\"v\":1,\"t\":\"cursor\",\"c\":{\"surf\":\"3d\",\"fv\":\"9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f\",\"gen\":null,\"part\":\"/model/solid-1\",\"k\":\"body\",\"i\":1,\"w\":[1,2,3]}}",
+      "reason": "invalid_field"
+    },
+    {
+      "name": "unknown surface",
+      "raw": "{\"v\":1,\"t\":\"cursor\",\"c\":{\"surf\":\"4d\",\"fv\":\"9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f\"}}",
+      "reason": "invalid_field"
+    },
+    {
+      "name": "presence with nothing",
+      "raw": "{\"v\":1,\"t\":\"presence\"}",
+      "reason": "invalid_field"
+    },
+    {
+      "name": "presence bad status",
+      "raw": "{\"v\":1,\"t\":\"presence\",\"st\":\"busy\"}",
+      "reason": "invalid_field"
+    },
+    {
+      "name": "3D location with a page",
+      "raw": "{\"v\":1,\"t\":\"presence\",\"loc\":{\"file\":\"1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d\",\"fv\":\"9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f\",\"surf\":\"3d\",\"page\":2}}",
+      "reason": "invalid_field"
+    },
+    {
+      "name": "renewal that is not a JWS",
+      "raw": "{\"v\":1,\"t\":\"reauth\",\"ticket\":\"not a ticket\"}",
+      "reason": "invalid_field"
+    },
+    {
+      "name": "3D entity without a part",
+      "raw": "{\"v\":1,\"t\":\"cursor\",\"c\":{\"surf\":\"3d\",\"fv\":\"9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f\",\"gen\":null,\"k\":\"face\",\"i\":1,\"w\":[1,2,3]}}",
+      "reason": "invalid_field"
+    },
+    {
+      "name": "3D part-local point without a part",
+      "raw": "{\"v\":1,\"t\":\"cursor\",\"c\":{\"surf\":\"3d\",\"fv\":\"9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f\",\"gen\":null,\"pl\":[1,2,3],\"w\":[1,2,3]}}",
+      "reason": "invalid_field"
+    },
+    {
+      "name": "3D index without a kind",
+      "raw": "{\"v\":1,\"t\":\"cursor\",\"c\":{\"surf\":\"3d\",\"fv\":\"9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f\",\"gen\":null,\"part\":\"/model/solid-1\",\"i\":4,\"w\":[1,2,3]}}",
+      "reason": "invalid_field"
+    },
+    {
+      "name": "3D kind without an index",
+      "raw": "{\"v\":1,\"t\":\"cursor\",\"c\":{\"surf\":\"3d\",\"fv\":\"9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f\",\"gen\":null,\"part\":\"/model/solid-1\",\"k\":\"edge\",\"w\":[1,2,3]}}",
+      "reason": "invalid_field"
+    },
+    {
+      "name": "3D generation too long",
+      "raw": "{\"v\":1,\"t\":\"cursor\",\"c\":{\"surf\":\"3d\",\"fv\":\"9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f\",\"gen\":\"ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg\",\"w\":[1,2,3]}}",
+      "reason": "invalid_field"
+    },
+    {
+      "name": "3D generation not a string",
+      "raw": "{\"v\":1,\"t\":\"cursor\",\"c\":{\"surf\":\"3d\",\"fv\":\"9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f\",\"gen\":7,\"w\":[1,2,3]}}",
+      "reason": "invalid_field"
+    },
+    {
+      "name": "3D part of 161 characters",
+      "raw": "{\"v\":1,\"t\":\"cursor\",\"c\":{\"surf\":\"3d\",\"fv\":\"9f8e7d6c-5b4a-4c3d-9e2f-1a0b9c8d7e6f\",\"gen\":null,\"part\":\"ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp\",\"w\":[1,2,3]}}",
+      "reason": "invalid_field"
+    },
+    {
+      "name": "unknown type with a bad version",
+      "raw": "{\"v\":9,\"t\":\"view\"}",
+      "reason": "unsupported_version"
+    }
+  ]
+}

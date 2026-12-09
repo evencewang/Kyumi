@@ -1,0 +1,23 @@
+# Kyumi Source-Available License 1.0
+
+Copyright © 2026 Evence Wang. All rights reserved except as granted below.
+
+### Permission
+
+You may download, copy, build, install, run, configure, back up, and restore the first-party Kyumi software supplied with this license, without a license fee, for your own personal use or your organization's internal operations. Internal operations includes use by your personnel and contractors working on your behalf for those operations. You may deploy the software on premises or on infrastructure you control, including infrastructure rented from a cloud provider. Keep the copyright and license notices with copies of the software. You may use and share your own data and reports.
+
+### Conditions
+
+The permission covers the software as supplied. You may change documented configuration, including deployment settings, without changing the application code. You may not otherwise modify or create derivative works of the software, distribute or sublicense it, resell it, include it as part of a paid product or service, or operate it as a service for others, whether paid or free. You may copy it to accounts and infrastructure operated for you solely to exercise the permission above. Explicit permissions supplied by the repository hosting service for use within that service and rights provided by applicable law still apply.
+
+### Scope
+
+This license covers only the first-party Kyumi materials to which the licensor applies it. Third-party components, assets, and dependencies have their own license terms. This license grants no rights to Kyumi names, logos, or trademarks beyond leaving existing notices and branding in place while exercising the license.
+
+### Termination
+
+Your permission under this license ends if you breach it and do not cure the breach within 30 days after you learn of it. This does not affect rights you have independently under other licenses or applicable law.
+
+### Warranty and liability
+
+The software is provided as is and as available, without warranties or conditions of any kind, including implied warranties of merchantability, fitness for a particular purpose, and noninfringement. To the extent permitted by applicable law, the licensor is not liable for any claim, damages, or other liability arising from or related to use of this software or this license.

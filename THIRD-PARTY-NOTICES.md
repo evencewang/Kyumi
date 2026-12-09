@@ -1,0 +1,10 @@
+# Third-party notices
+
+The Kyumi Source-Available License applies to Kyumi's first-party materials. Third-party code and assets retain their own terms.
+
+- The source tree includes the MIT-licensed viewport gizmo. [Viewport gizmo license](packages/three-viewport-gizmo/LICENSE)
+- The CAD viewer identifies source and symbols reused from third parties. [CAD engine notices](packages/cad-engine/THIRD-PARTY-NOTICES.txt)
+- The backend builds against Open CASCADE Technology 7.9.3 under LGPL-2.1 with its exception and pythonocc-core 7.9.3 under LGPL-3.0. [OCCT license](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_3/LICENSE_LGPL_21.txt) · [OCCT exception](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_3/OCCT_LGPL_EXCEPTION.txt) · [pythonocc-core license](https://github.com/tpaviot/pythonocc-core/blob/7.9.3/LICENSE)
+- PDF work uses WeasyPrint under BSD-3-Clause, Pillow under its MIT-CMU terms, and pypdfium2 under BSD-3-Clause and Apache-2.0. The pypdfium2 wheels include PDFium and its dependency notices. [WeasyPrint](https://pypi.org/project/weasyprint/70.0/) · [Pillow](https://github.com/python-pillow/Pillow/blob/main/LICENSE) · [pypdfium2](https://pypi.org/project/pypdfium2/5.15.2/)
+
+The source install obtains dependencies from their upstream registries. The frontend lockfile and backend project and environment files record those dependencies. Use each upstream package's notices for its terms. [Frontend lockfile](package-lock.json) · [Backend dependencies](backend/pyproject.toml) · [Linux CAD environment](backend/deploy/conda-linux-64.lock)

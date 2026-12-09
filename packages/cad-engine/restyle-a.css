@@ -1,0 +1,68 @@
+/* Card L33 (port 2.17): restyle A, an optional sheet only the app imports; the lab page never loads it (Q1A, CC17).
+   DECISIONS round 32 item 4, "Restyle: A": the lab's markup drawn with the app's styles (buttons, menus, tabs, fields,
+   switches), on the lab's own colour values (round 27 item 10). Source: the approved restyleA(scope) in
+   verification/ui-surfaces/port-mockups/combined/page/picked.js, written out for the module's box `.kcv` (design.md
+   "Scope": createViewer adds the class kcv to its root). The app's recipes (design-system/light.css .k-button .k-input
+   .k-checkbox .k-switch .k-segmented .k-menu; features/_shared/toolbar/workspace-viewer-chrome.css
+   .k-viewer-markup-toolbar .k-viewer-navigation .k-viewer-tool .k-split-button) on the LAB's tokens, so Dark follows the
+   lab's own `.dark` values with no rule of its own. Import it after the module's stylesheet.
+   Port 2.6 (CC44 amended): the module's sheets are scoped to `.kcv` at build (kcv-css.js), which gives every lab rule the
+   one class restyle A had over them on the boards. So restyle A is written raised one class, `.kcv.kcv X`, keeps that
+   margin, stays out of the scoping and is imported last. */
+
+/* Tool row = the app's CAD strip: surface, a bottom hairline, 4 between tools. */
+.kcv.kcv .tool-row { background: var(--bg-surface); gap: var(--space-4); padding-inline: var(--space-16); border-color: var(--border-default); }
+.kcv.kcv .tool-row-tools { gap: var(--space-4); }
+/* Its buttons = .k-viewer-tool: ghost, radius sm, 8 inline; pressed or open = state-selected. */
+.kcv.kcv .tool-row .btn, .kcv.kcv .tool-row .x-split, .kcv.kcv .tool-row .x-split .btn {
+  background: transparent; box-shadow: none; color: var(--text-secondary); border-radius: var(--radius-sm);
+  height: var(--control-md); font: var(--text-ui); font-weight: var(--weight-emphasis); }
+.kcv.kcv .tool-row .btn:not(.icon-btn):not(.split-tail) { padding-inline: var(--space-8); }
+.kcv.kcv .tool-row .icon-btn { width: var(--control-md); padding: 0; }
+.kcv.kcv .tool-row .split-label, .kcv.kcv .tool-row .row-mode-word { color: inherit; }
+.kcv.kcv .tool-row .btn[aria-pressed='true'], .kcv.kcv .tool-row .btn[aria-expanded='true'],
+.kcv.kcv .tool-row .x-split.x-snap-on .split-main { background: var(--state-selected); color: var(--text-primary); }
+/* Split = .k-split-button: main half squared on the right; a 20 wide chevron half with a 16 tall hairline. */
+.kcv.kcv .x-split .split-main { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.kcv.kcv .x-split .split-tail { position: relative; width: var(--space-20); min-width: 0; padding: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; box-shadow: none; }
+.kcv.kcv .x-split .split-tail::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 1px; height: var(--space-16); background: var(--border-default); }
+/* Menus = .k-menu surface: raised, default hairline, radius xl, overlay shadow. */
+.kcv.kcv .tool-settings.panel-canvas { background: var(--bg-raised); border: 1px solid var(--border-default); border-radius: var(--radius-xl); box-shadow: var(--elevation-overlay); }
+/* Segmented = .k-segmented. */
+.kcv.kcv .segmented { background: var(--fill-subtle); border-radius: var(--radius-lg); gap: 2px; padding: 2px; box-shadow: none; }
+.kcv.kcv .segmented .tab { border-radius: var(--radius-sm); height: var(--control-sm); padding: 0 var(--space-10); font: var(--text-ui); color: var(--text-secondary); box-shadow: none; background: transparent; white-space: nowrap; }
+.kcv.kcv .segmented .tab.s-active, .kcv.kcv .segmented .tab[aria-pressed='true'], .kcv.kcv .segmented .tab[aria-checked='true'] {
+  background: var(--bg-raised); box-shadow: var(--elevation-control); color: var(--text-primary); font-weight: var(--weight-emphasis); }
+/* Fields = .k-input (pickers take the same recipe). */
+.kcv.kcv .input, .kcv.kcv .select { background: var(--bg-raised); border: none; border-radius: var(--radius-lg); box-shadow: var(--elevation-control); color: var(--text-primary); font: var(--text-ui); height: var(--control-form); }
+.kcv.kcv .input { padding-inline: var(--space-10); }
+/* Buttons in menus = .k-button. */
+.kcv.kcv .tool-settings .btn:not(.icon-btn):not(.tab) { border-radius: var(--radius-full); font: var(--text-ui); font-weight: var(--weight-emphasis); gap: var(--space-6); }
+.kcv.kcv .tool-settings .btn-secondary { background: var(--bg-raised); box-shadow: var(--elevation-control); color: var(--text-secondary); }
+/* Checkbox = .k-checkbox. */
+.kcv.kcv input[type='checkbox']:not([role='switch']) { appearance: none; -webkit-appearance: none; margin: 0; flex: none; width: var(--icon); height: var(--icon);
+  background: var(--bg-surface) center / 12px 12px no-repeat; border: 1px solid var(--border-strong); border-radius: var(--radius-xs); }
+.kcv.kcv input[type='checkbox']:not([role='switch']):checked { background-color: var(--accent); border-color: var(--accent); }
+/* X3 bug fix (DECISIONS round 39 Extras X3, CC8; combined/X3-SPEC-NOTE.md): the tick is the lab's --text-on-fill, as
+   .k-checkbox[data-checked] draws it (color: --k-text-on-fill) and the lab's .checkbox.s-checked does: Light #ffffff on
+   the ink accent #143642, Dark #0a0a0a on the light accent #f2f2f2 (a white tick there was invisible). The mockup wrote the
+   two values into two data-URI SVGs; here the tick is a pseudo-element filled with the token through the same SVG as a
+   mask, so it follows the theme by itself (the lab already draws on its checkbox inputs' pseudo-elements: row.css
+   .x-switch::after). Same box as the mockup's background: the 14 px inside the 1 px border, the 12 px tick centred. */
+.kcv.kcv input[type='checkbox']:not([role='switch']):checked::before { content: ''; display: block; width: 100%; height: 100%;
+  background: var(--text-on-fill);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; }
+/* Switch = .k-switch: 28 x 16, strong track off, accent on, a 12 raised thumb. */
+.kcv.kcv input.x-switch { appearance: none; -webkit-appearance: none; margin: 0; flex: none; position: relative; width: 28px; height: var(--icon);
+  border-radius: var(--radius-full); background: var(--border-strong); border: 0; box-shadow: none;
+  background-image: radial-gradient(circle at 8px 50%, var(--bg-raised) 5.5px, transparent 6px); }
+.kcv.kcv input.x-switch::before, .kcv.kcv input.x-switch::after { content: none; }
+.kcv.kcv input.x-switch:checked { background-color: var(--accent); background-image: radial-gradient(circle at 20px 50%, var(--bg-raised) 5.5px, transparent 6px); }
+/* Bottom pill = the app's island (.k-viewer-navigation); its tools .k-viewer-tool, its splits .k-split-button. */
+.kcv.kcv .pill { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-xl); box-shadow: var(--elevation-canvas); gap: var(--space-6); padding: var(--space-6); }
+.kcv.kcv .pill .btn { color: var(--text-secondary); font: var(--text-ui); font-weight: var(--weight-emphasis); border-radius: var(--radius-sm); height: var(--control-md); box-shadow: none; }
+.kcv.kcv .pill .pill-tool { padding-inline: var(--space-8); }
+.kcv.kcv .pill .btn[aria-pressed='true'], .kcv.kcv .pill .icon-btn.s-selected { background: var(--state-selected); color: var(--text-primary); }
+.kcv.kcv .pill .pill-chevron { position: relative; width: var(--space-20); box-shadow: none; }
+.kcv.kcv .pill .pill-chevron::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 1px; height: var(--space-16); background: var(--border-default); }

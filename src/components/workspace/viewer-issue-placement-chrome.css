@@ -1,0 +1,565 @@
+.viewer-issue-placement-chrome {
+  border-radius: inherit;
+  container-type: size;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  z-index: 20;
+}
+
+.viewer-issue-placement-chrome__decoration {
+  border-radius: inherit;
+  inset-block: 0;
+  inset-inline-end: var(--viewer-issue-chrome-inline-end-inset, 0px);
+  inset-inline-start: 0;
+  opacity: .85;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 200ms ease-out;
+}
+
+@starting-style {
+  .viewer-issue-placement-chrome__decoration {
+    opacity: 0;
+  }
+}
+
+.viewer-issue-placement-chrome__hairline,
+.viewer-issue-placement-chrome__halo-far,
+.viewer-issue-placement-chrome__halo-near,
+.viewer-issue-placement-chrome__rim,
+.viewer-issue-placement-chrome__rim-tone {
+  border-radius: inherit;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* Light is the app's default theme; Dark is the `.dark` root class. */
+.viewer-issue-placement-chrome__hairline {
+  border: 1px solid rgba(20, 54, 66, .16);
+}
+
+.dark .viewer-issue-placement-chrome__hairline {
+  display: none;
+}
+
+/* Gradient B, after the sRGB seven-stop fallback for browsers without OKLCH interpolation. */
+.viewer-issue-placement-chrome__halo-far,
+.viewer-issue-placement-chrome__halo-near,
+.viewer-issue-placement-chrome__rim-drift,
+.viewer-issue-placement-chrome__flash {
+  background: conic-gradient(
+    from 0deg,
+    #1edbcb,
+    #1fdad1,
+    #1fd8d7,
+    #20d7dd,
+    #21d6e2,
+    #21d4e8,
+    #22d3ee,
+    #1edbcb
+  );
+  background: conic-gradient(
+    in oklch from 30deg,
+    #12c4b6,
+    #1edbcb,
+    #4fe6d8,
+    #22d3ee,
+    #15b9d6,
+    #22d3ee,
+    #4fe6d8,
+    #1edbcb,
+    #12c4b6
+  );
+}
+
+.viewer-issue-placement-chrome__halo-far,
+.viewer-issue-placement-chrome__halo-near {
+  mask:
+    linear-gradient(
+      180deg,
+      #000 0%,
+      rgb(0 0 0 / .86) 9%,
+      rgb(0 0 0 / .72) 18%,
+      rgb(0 0 0 / .58) 27%,
+      rgb(0 0 0 / .45) 36%,
+      rgb(0 0 0 / .33) 45%,
+      rgb(0 0 0 / .23) 55%,
+      rgb(0 0 0 / .15) 64%,
+      rgb(0 0 0 / .09) 73%,
+      rgb(0 0 0 / .05) 82%,
+      rgb(0 0 0 / .02) 91%,
+      transparent 100%
+    ) top / 100% var(--viewer-issue-placement-halo-depth) no-repeat,
+    linear-gradient(
+      0deg,
+      #000 0%,
+      rgb(0 0 0 / .86) 9%,
+      rgb(0 0 0 / .72) 18%,
+      rgb(0 0 0 / .58) 27%,
+      rgb(0 0 0 / .45) 36%,
+      rgb(0 0 0 / .33) 45%,
+      rgb(0 0 0 / .23) 55%,
+      rgb(0 0 0 / .15) 64%,
+      rgb(0 0 0 / .09) 73%,
+      rgb(0 0 0 / .05) 82%,
+      rgb(0 0 0 / .02) 91%,
+      transparent 100%
+    ) bottom / 100% var(--viewer-issue-placement-halo-depth) no-repeat,
+    linear-gradient(
+      90deg,
+      #000 0%,
+      rgb(0 0 0 / .86) 9%,
+      rgb(0 0 0 / .72) 18%,
+      rgb(0 0 0 / .58) 27%,
+      rgb(0 0 0 / .45) 36%,
+      rgb(0 0 0 / .33) 45%,
+      rgb(0 0 0 / .23) 55%,
+      rgb(0 0 0 / .15) 64%,
+      rgb(0 0 0 / .09) 73%,
+      rgb(0 0 0 / .05) 82%,
+      rgb(0 0 0 / .02) 91%,
+      transparent 100%
+    ) left / var(--viewer-issue-placement-halo-depth) 100% no-repeat,
+    linear-gradient(
+      270deg,
+      #000 0%,
+      rgb(0 0 0 / .86) 9%,
+      rgb(0 0 0 / .72) 18%,
+      rgb(0 0 0 / .58) 27%,
+      rgb(0 0 0 / .45) 36%,
+      rgb(0 0 0 / .33) 45%,
+      rgb(0 0 0 / .23) 55%,
+      rgb(0 0 0 / .15) 64%,
+      rgb(0 0 0 / .09) 73%,
+      rgb(0 0 0 / .05) 82%,
+      rgb(0 0 0 / .02) 91%,
+      transparent 100%
+    ) right / var(--viewer-issue-placement-halo-depth) 100% no-repeat;
+  mask-composite: add;
+  will-change: opacity;
+}
+
+.viewer-issue-placement-chrome__halo-far {
+  --viewer-issue-placement-halo-depth: clamp(10px, 1.75cqmin, 28px);
+  animation: viewer-issue-placement-halo-far-breathe 3s cubic-bezier(.37, 0, .63, 1) infinite;
+  opacity: 0;
+}
+
+.viewer-issue-placement-chrome__halo-near {
+  --viewer-issue-placement-halo-depth: clamp(6px, 1cqmin, 16px);
+  animation: viewer-issue-placement-halo-near-breathe 3s cubic-bezier(.37, 0, .63, 1) infinite;
+  opacity: .16;
+}
+
+.viewer-issue-placement-chrome__rim {
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  animation: viewer-issue-placement-rim-breathe 3s cubic-bezier(.37, 0, .63, 1) infinite;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: .40;
+  overflow: hidden;
+  padding: clamp(1.5px, .18cqmin, 2.5px);
+  will-change: opacity;
+}
+
+/* A square covering the rim's diagonal; the chrome root is the size container. */
+.viewer-issue-placement-chrome__rim-drift {
+  animation: viewer-issue-placement-rim-drift 24s linear infinite;
+  block-size: 142cqmax;
+  inline-size: 142cqmax;
+  inset-block-start: calc(50% - 71cqmax);
+  inset-inline-start: calc(50% - 71cqmax);
+  pointer-events: none;
+  position: absolute;
+  will-change: transform;
+}
+
+.viewer-issue-placement-chrome__rim-tone {
+  animation: viewer-issue-placement-rim-tone-breathe 3s cubic-bezier(.37, 0, .63, 1) infinite;
+  background: conic-gradient(in oklch from 0deg, #22d3ee, #4bdcf2, #1fc6e6, #4bdcf2, #22d3ee);
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* The flash: gradient B in the rim's geometry, clear until a pulse plays it. */
+.viewer-issue-placement-chrome__flash {
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  border-radius: inherit;
+  inset: 0;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  padding: clamp(1.5px, .18cqmin, 2.5px);
+  pointer-events: none;
+  position: absolute;
+}
+
+/* Crisper on 1x screens; after both base rules, so the flash stays the rim's width. */
+@media (resolution < 2dppx) {
+  .viewer-issue-placement-chrome__rim,
+  .viewer-issue-placement-chrome__flash {
+    padding: clamp(2px, .2cqmin, 3px);
+  }
+}
+
+/* Once on mount, after the 200 ms fade-in. Its opacity animations promote it
+   only while they run. */
+.viewer-issue-placement-chrome__flash--arrive {
+  animation: viewer-issue-placement-flash-arrive 900ms ease-out 200ms;
+}
+
+/* Each new miss, on a fresh element so it replays from the start. */
+.viewer-issue-placement-chrome__flash--miss {
+  animation: viewer-issue-placement-flash-miss 450ms ease-out;
+}
+
+/* The placing toast: the design-system toast in the accent tint, centred in the
+   exposed viewer (the lane stops at the sidecard's inset) and 12 px below its top
+   edge, so the border shows along the whole top edge behind it. */
+.viewer-issue-placement-chrome__toast-lane {
+  display: flex;
+  inset-block-start: var(--k-space-12);
+  inset-inline-end: var(--viewer-issue-chrome-inline-end-inset, 0px);
+  inset-inline-start: 0;
+  justify-content: center;
+  min-inline-size: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.viewer-issue-placement-chrome__toast {
+  align-items: center;
+  background: var(--k-accent-subtle-bg);
+  border-radius: var(--k-radius-xl);
+  box-shadow: var(--k-elevation-overlay), inset 0 0 0 1px var(--k-border-default);
+  box-sizing: border-box;
+  color: var(--k-text-primary);
+  cursor: default;
+  display: flex;
+  font: var(--k-text-ui);
+  gap: var(--k-space-12);
+  inline-size: min(var(--k-w-toast), calc(100% - var(--k-space-24)));
+  min-inline-size: 0;
+  padding: var(--k-space-10) var(--k-space-10) var(--k-space-10) calc(var(--k-space-8) + var(--k-space-6));
+  pointer-events: auto;
+  transition: opacity 260ms cubic-bezier(.2, .8, .2, 1), transform 260ms cubic-bezier(.2, .8, .2, 1);
+}
+
+@starting-style {
+  .viewer-issue-placement-chrome__toast {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+/* The faint ring is Light's; Dark's overlay elevation already carries its own. */
+.dark .viewer-issue-placement-chrome__toast {
+  box-shadow: var(--k-elevation-overlay);
+}
+
+.viewer-issue-placement-chrome__mark {
+  align-items: center;
+  background: var(--k-text-primary);
+  block-size: 26px;
+  border-radius: var(--k-radius-full);
+  color: var(--k-accent-subtle-bg);
+  display: inline-flex;
+  flex: none;
+  inline-size: 26px;
+  justify-content: center;
+}
+
+.viewer-issue-placement-chrome__mark svg {
+  block-size: var(--k-icon);
+  inline-size: var(--k-icon);
+}
+
+.viewer-issue-placement-chrome__text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.viewer-issue-placement-chrome__summary {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-inline-size: 0;
+}
+
+.viewer-issue-placement-chrome__title,
+.viewer-issue-placement-chrome__instruction {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.viewer-issue-placement-chrome__title {
+  flex: 1 1 160px;
+  font-weight: var(--k-weight-emphasis);
+}
+
+.viewer-issue-placement-chrome__severity {
+  align-items: center;
+  color: var(--k-text-secondary);
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.viewer-issue-placement-chrome__severity-mark {
+  block-size: 8px;
+  border-radius: var(--k-radius-full);
+  flex: none;
+  inline-size: 8px;
+}
+
+.viewer-issue-placement-chrome__instruction {
+  inline-size: 100%;
+  font: var(--k-text-ui);
+}
+
+/* A miss reads in the warning tone (the refusal red where the MNT scope is absent). */
+.viewer-issue-placement-chrome__instruction--invalid {
+  color: var(--k-status-warning, var(--k-status-error));
+}
+
+.viewer-issue-placement-chrome__actions {
+  align-items: center;
+  display: flex;
+  flex: none;
+}
+
+.viewer-issue-placement-chrome__cancel {
+  flex: none;
+}
+
+.viewer-issue-placement-chrome__key {
+  background: var(--k-fill-subtle);
+  border-radius: var(--k-radius-xs);
+  color: var(--k-text-tertiary);
+  flex: none;
+  font: var(--k-text-mini);
+  padding-inline: var(--k-space-4);
+}
+
+/* Dark's deep teal: every line in the toast reads in Dark's primary text colour,
+   the warning tone and the secondary greys included. */
+.dark .viewer-issue-placement-chrome__severity,
+.dark .viewer-issue-placement-chrome__instruction--invalid,
+.dark .viewer-issue-placement-chrome__cancel {
+  color: var(--k-text-primary);
+}
+
+/* An ended placement: the toast lifts and the border fades, both 160 ms, while
+   the chrome stays mounted and takes no input. The toast's box still catches
+   pointer hits (its contents are inert) so a quick second click on Stop placing
+   stops there instead of reaching the stage; the rest stays pass-through. */
+.viewer-issue-placement-chrome--leaving .viewer-issue-placement-chrome__decoration {
+  opacity: 0;
+  transition-duration: 160ms;
+}
+
+.viewer-issue-placement-chrome--leaving .viewer-issue-placement-chrome__toast {
+  opacity: 0;
+  transform: translateY(-14px);
+  transition-duration: 160ms;
+}
+
+/* The disabled Stop placing fades with its toast instead of dimming first. */
+.viewer-issue-placement-chrome--leaving .viewer-issue-placement-chrome__cancel:disabled {
+  opacity: 1;
+}
+
+/* The stage while a viewer placement is armed: a pin over the placeable surface
+   (24 x 32, hotspot at the tip; a dark pin with a white ring and dot reads on light
+   and dark models), not-allowed off it. Only the stage's own empty surface takes it:
+   the 3D model canvas, and in 2D the drawing (the host marks it with its crosshair
+   class) and the empty margin holding it. Existing pins, the view cube, the toast
+   and every other control keep their own cursors. */
+.viewer-issue-placement-cursor--pin .viewer-issue-placement-cursor__surface canvas,
+.viewer-issue-placement-cursor--pin .cursor-crosshair {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='32' viewBox='0 0 24 32'%3E%3Cpath d='M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 7.6 10.5 18.5 10.5 18.5S22.5 19.6 22.5 12C22.5 6.2 17.8 1.5 12 1.5z' fill='%23143642' stroke='%23fff' stroke-linejoin='round' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3.5' fill='%23fff'/%3E%3C/svg%3E") 12 31, crosshair;
+}
+
+.viewer-issue-placement-cursor--blocked .viewer-issue-placement-cursor__surface canvas,
+.viewer-issue-placement-cursor--blocked .cursor-crosshair,
+.viewer-issue-placement-cursor--blocked :has(> .cursor-crosshair) {
+  cursor: not-allowed;
+}
+
+/* The 3D pins share the model canvas's layer and stay clickable while placing. */
+.viewer-issue-placement-cursor .viewer-issue-placement-cursor__surface button {
+  cursor: pointer;
+}
+
+@keyframes viewer-issue-placement-halo-far-breathe {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: .28;
+  }
+}
+
+@keyframes viewer-issue-placement-halo-near-breathe {
+  0%,
+  100% {
+    opacity: .16;
+  }
+
+  50% {
+    opacity: .10;
+  }
+}
+
+@keyframes viewer-issue-placement-rim-breathe {
+  0%,
+  100% {
+    opacity: .40;
+  }
+
+  50% {
+    opacity: .70;
+  }
+}
+
+@keyframes viewer-issue-placement-rim-tone-breathe {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: .6;
+  }
+}
+
+@keyframes viewer-issue-placement-rim-drift {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes viewer-issue-placement-flash-arrive {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  30% {
+    opacity: .9;
+  }
+}
+
+@keyframes viewer-issue-placement-flash-miss {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No slide, pulse or flash: the toast and the border appear and disappear
+     with a 120 ms opacity fade. */
+  .viewer-issue-placement-chrome__decoration,
+  .viewer-issue-placement-chrome--leaving .viewer-issue-placement-chrome__decoration,
+  .viewer-issue-placement-chrome__toast,
+  .viewer-issue-placement-chrome--leaving .viewer-issue-placement-chrome__toast {
+    transition: opacity 120ms ease-out;
+  }
+
+  .viewer-issue-placement-chrome--leaving .viewer-issue-placement-chrome__toast {
+    transform: none;
+  }
+
+  .viewer-issue-placement-chrome__flash {
+    display: none;
+  }
+
+  .viewer-issue-placement-chrome__halo-far,
+  .viewer-issue-placement-chrome__halo-near,
+  .viewer-issue-placement-chrome__rim,
+  .viewer-issue-placement-chrome__rim-drift,
+  .viewer-issue-placement-chrome__rim-tone {
+    animation: none;
+    will-change: auto;
+  }
+
+  .viewer-issue-placement-chrome__halo-far {
+    opacity: .14;
+  }
+
+  .viewer-issue-placement-chrome__halo-near {
+    opacity: .13;
+  }
+
+  .viewer-issue-placement-chrome__rim {
+    opacity: .55;
+  }
+
+  .viewer-issue-placement-chrome__rim-tone {
+    opacity: .3;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .viewer-issue-placement-chrome__halo-far,
+  .viewer-issue-placement-chrome__halo-near {
+    display: none;
+  }
+
+  .viewer-issue-placement-chrome__rim {
+    animation: none;
+    opacity: 1;
+    will-change: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  .viewer-issue-placement-chrome__decoration {
+    opacity: 1;
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .viewer-issue-placement-chrome__hairline,
+  .viewer-issue-placement-chrome__halo-far,
+  .viewer-issue-placement-chrome__halo-near,
+  .viewer-issue-placement-chrome__rim,
+  .viewer-issue-placement-chrome__flash {
+    display: none;
+  }
+
+  /* The toast's shadow drops in forced colors; a system outline edges it. */
+  .viewer-issue-placement-chrome__toast {
+    outline: 1px solid CanvasText;
+  }
+}

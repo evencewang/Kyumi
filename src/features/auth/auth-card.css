@@ -1,0 +1,176 @@
+/* The signed-out screens and the organisation step (R303): the card centred
+   on the canvas; anything under it takes the card's width. */
+.k-auth-page {
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: var(--k-space-16);
+}
+
+.k-auth-page__column {
+  display: grid;
+  gap: var(--k-space-16);
+  max-width: 100%;
+}
+
+.k-auth-card__switch {
+  align-items: center;
+  color: var(--k-text-secondary);
+  display: flex;
+  gap: var(--k-space-4);
+  justify-content: center;
+  margin: 0;
+}
+
+.k-auth-dev {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-8);
+  min-width: 0;
+}
+
+.k-auth-dev__title {
+  color: var(--k-text-tertiary);
+  font: var(--k-text-mini);
+  font-weight: var(--k-weight-emphasis);
+  margin: 0;
+}
+
+.k-auth-dev .k-button {
+  justify-content: flex-start;
+}
+
+/* The field family (02b): fields sit 16 apart on every auth form. */
+.k-auth-page .k-mnt-v1-9 .k-mnt-compact-dialog__body,
+.k-auth-code {
+  gap: var(--k-field-gap);
+}
+
+/* The show and hide toggle sits inside the field's end; the field keeps the
+   family's edge, focus, error and locked looks. */
+.k-password-field {
+  display: flex;
+  position: relative;
+}
+
+.k-password-field .k-input {
+  flex: 1;
+  min-width: 0;
+  padding-inline-end: calc(var(--k-control-md) + var(--k-space-2));
+}
+
+.k-password-field__toggle.k-icon-button {
+  inset-block: 0;
+  inset-inline-end: var(--k-space-2);
+  margin-block: auto;
+  position: absolute;
+}
+
+.k-auth-status {
+  color: var(--k-text-secondary);
+  font: var(--k-text-ui);
+  margin: 0;
+}
+
+.k-auth-status strong {
+  color: var(--k-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.k-auth-code {
+  display: flex;
+  flex-direction: column;
+}
+
+.k-auth-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-space-4);
+  justify-content: space-between;
+}
+
+/* Sign-up consents: two quiet checkboxes, the label's text wrapping beside the box. */
+.k-auth-consent {
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-8);
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+/* Names the group for assistive tech; the boxes need no visible heading. */
+.k-auth-consent__legend {
+  block-size: 1px;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+}
+
+.k-auth-consent .k-checkbox-label {
+  align-items: center;
+}
+
+/* Marks the box that holds Create account until it is ticked. */
+.k-auth-consent__required {
+  color: var(--k-status-error);
+  margin-inline-start: var(--k-space-2);
+}
+
+/* An agreement's name, opening its dialog. */
+.k-auth-legal-link {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.k-auth-legal-link:focus-visible {
+  border-radius: var(--k-radius-sm, 2px);
+  outline: 2px solid var(--k-focus-ring, currentColor);
+  outline-offset: 2px;
+}
+
+.k-auth-legal {
+  color: var(--k-text-tertiary);
+  display: flex;
+  flex-wrap: wrap;
+  font: var(--k-text-mini);
+  gap: var(--k-space-4) var(--k-space-12);
+  /* Takes the card's width without widening the column to its own links. */
+  inline-size: 0;
+  justify-content: center;
+  min-inline-size: 100%;
+}
+
+/* The agreement dialog: a wider reading column that scrolls. */
+.k-mnt-v1-9.k-mnt-compact-dialog.k-legal-dialog.k-dialog {
+  width: 560px;
+}
+
+.k-legal-dialog__body {
+  color: var(--k-text-secondary);
+  font: var(--k-text-ui);
+  gap: var(--k-space-16);
+}
+
+.k-legal-dialog__body p {
+  margin: 0 0 var(--k-space-8);
+}
+
+.k-legal-dialog__heading {
+  color: var(--k-text-primary);
+  font: var(--k-text-ui);
+  font-weight: var(--k-weight-emphasis);
+  margin: 0 0 var(--k-space-4);
+}

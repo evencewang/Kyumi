@@ -1,0 +1,200 @@
+name: kyumi
+
+x-worker: &worker
+  image: ${KYUMI_API_IMAGE:-kyumi-api:local}
+  network_mode: service:web
+  init: true
+  restart: unless-stopped
+  stop_grace_period: 120s
+
+services:
+  db:
+    image: postgres:17.12-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run init.py}
+      AUTH_DATABASE_PASSWORD: ${AUTH_DATABASE_PASSWORD:?run init.py for the PostgreSQL installation}
+      STORAGE_DATABASE_PASSWORD: ${STORAGE_DATABASE_PASSWORD:?run init.py for the PostgreSQL installation}
+    volumes:
+      - kyumi-db-data:/var/lib/postgresql/data
+      - type: bind
+        source: ./provider-roles.sql
+        target: /docker-entrypoint-initdb.d/00-kyumi-roles.sql
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./blob-schema.sql
+        target: /docker-entrypoint-initdb.d/01-blob-schema.sql
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./auth-schema.sql
+        target: /docker-entrypoint-initdb.d/02-auth-schema.sql
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-h", "127.0.0.1"]
+      start_period: 30s
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  auth:
+    image: ${KYUMI_API_IMAGE:-kyumi-api:local}
+    init: true
+    restart: unless-stopped
+    command: ["/opt/conda/bin/uvicorn", "app.identity:app", "--host", "0.0.0.0", "--port", "9999", "--no-access-log"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      KYUMI_PUBLIC_URL: ${KYUMI_PUBLIC_URL:?run init.py}
+      AUTH_SIGNING_SECRET: ${AUTH_SIGNING_SECRET:?run init.py for Kyumi sign-in}
+      DATABASE_URL: postgres://supabase_auth_admin:${AUTH_DATABASE_PASSWORD}@db:5432/postgres
+      KYUMI_SMTP_HOST: ${SMTP_HOST:?set SMTP_HOST in .env}
+      KYUMI_SMTP_PORT: ${SMTP_PORT:-587}
+      KYUMI_SMTP_USERNAME: ${SMTP_USER:-}
+      KYUMI_SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      KYUMI_SMTP_SECURITY: ${SMTP_SECURITY:-starttls}
+      KYUMI_MAIL_FROM: Kyumi <${SMTP_FROM:?set SMTP_FROM in .env}>
+    healthcheck:
+      test: ["CMD", "/opt/conda/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9999/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 25
+
+  storage:
+    image: ${KYUMI_API_IMAGE:-kyumi-api:local}
+    init: true
+    restart: unless-stopped
+    command: ["/opt/conda/bin/uvicorn", "app.blob_storage:app", "--host", "0.0.0.0", "--port", "5000", "--no-access-log"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SERVICE_ROLE_KEY: ${SERVICE_ROLE_KEY:?run init.py}
+      STORAGE_SIGNING_SECRET: ${STORAGE_SIGNING_SECRET:?run init.py for native storage}
+      DATABASE_URL: postgres://supabase_storage_admin:${STORAGE_DATABASE_PASSWORD}@db:5432/postgres
+      FILE_STORAGE_BACKEND_PATH: /var/lib/storage
+      KYUMI_BLOB_BACKEND: ${KYUMI_BLOB_BACKEND:-file}
+      KYUMI_S3_BUCKET: ${KYUMI_S3_BUCKET:-}
+      KYUMI_S3_ENDPOINT: ${KYUMI_S3_ENDPOINT:-}
+      KYUMI_S3_REGION: ${KYUMI_S3_REGION:-us-east-1}
+      KYUMI_S3_PREFIX: ${KYUMI_S3_PREFIX:-kyumi}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      AWS_SESSION_TOKEN: ${AWS_SESSION_TOKEN:-}
+    volumes:
+      - blob-data:/var/lib/storage
+    healthcheck:
+      test: ["CMD", "/opt/conda/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/status', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 25
+
+  migrate:
+    image: ${KYUMI_MIGRATE_IMAGE:-kyumi-migrate:local}
+    depends_on:
+      auth:
+        condition: service_healthy
+      storage:
+        condition: service_healthy
+    environment:
+      MIGRATION_DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@db:5432/postgres
+      # The database connection stays inside the private Compose network.
+      PGSSLMODE: disable
+      APP_RUNTIME_PASSWORD: ${APP_RUNTIME_PASSWORD:?run init.py}
+      PROCESSING_WORKER_PASSWORD: ${PROCESSING_WORKER_PASSWORD:?run init.py}
+      ASSEMBLY_WORKER_PASSWORD: ${ASSEMBLY_WORKER_PASSWORD:?run init.py}
+      REPORT_WORKER_PASSWORD: ${REPORT_WORKER_PASSWORD:?run init.py}
+      EVENT_DISPATCHER_PASSWORD: ${EVENT_DISPATCHER_PASSWORD:?run init.py}
+
+  web:
+    image: ${KYUMI_WEB_IMAGE:-kyumi-web:local}
+    restart: unless-stopped
+    environment:
+      KYUMI_PUBLIC_URL: ${KYUMI_PUBLIC_URL}
+      ANON_KEY: ${ANON_KEY:?run init.py}
+    networks:
+      default:
+        aliases: ["${KYUMI_PUBLIC_HOST:?run init.py}"]
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - tls-data:/data
+      - tls-config:/config
+
+  api:
+    <<: *worker
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      geometry:
+        condition: service_started
+    environment:
+      KYUMI_PUBLIC_URL: ${KYUMI_PUBLIC_URL}
+      KYUMI_STORAGE_SERVICE_KEY: ${SERVICE_ROLE_KEY}
+      KYUMI_IDENTITY_URL: http://auth:9999
+      AUTH_SIGNING_SECRET: ${AUTH_SIGNING_SECRET}
+      DATABASE_RUNTIME_URL: postgresql+asyncpg://app_runtime:${APP_RUNTIME_PASSWORD}@db:5432/postgres?ssl=disable
+      PROCESSING_WORKER_DATABASE_URL: postgresql+asyncpg://processing_worker:${PROCESSING_WORKER_PASSWORD}@db:5432/postgres?ssl=disable
+      ASSEMBLY_WORKER_DATABASE_URL: postgresql+asyncpg://assembly_worker:${ASSEMBLY_WORKER_PASSWORD}@db:5432/postgres?ssl=disable
+      REPORT_WORKER_DATABASE_URL: postgresql+asyncpg://report_worker:${REPORT_WORKER_PASSWORD}@db:5432/postgres?ssl=disable
+      EVENT_DISPATCHER_DATABASE_URL: postgresql+asyncpg://event_dispatcher:${EVENT_DISPATCHER_PASSWORD}@db:5432/postgres?ssl=disable
+      EVENT_CURSOR_SECRET: ${EVENT_CURSOR_SECRET:?run init.py}
+      KYUMI_APP_URL: ${KYUMI_PUBLIC_URL}
+      KYUMI_CORS_ALLOW_ORIGINS: ${KYUMI_PUBLIC_URL}
+      KYUMI_SMTP_HOST: ${SMTP_HOST}
+      KYUMI_SMTP_PORT: ${SMTP_PORT:-587}
+      KYUMI_SMTP_USERNAME: ${SMTP_USER:-}
+      KYUMI_SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      KYUMI_SMTP_SECURITY: ${SMTP_SECURITY:-starttls}
+      KYUMI_MAIL_FROM: Kyumi <${SMTP_FROM}>
+      CAD_BUNDLE_ENABLED: "true"
+      CAD_BUNDLE_WORKER_IN_API: "false"
+      CAD_QUERY_ENABLED: "true"
+      CAD_QUERY_SERVICE_URL: http://127.0.0.1:10100
+      CAD_QUERY_HMAC_SECRET: ${CAD_QUERY_HMAC_SECRET:?run init.py}
+    healthcheck:
+      test: ["CMD", "/opt/conda/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:10000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 25
+
+  conversion:
+    <<: *worker
+    depends_on:
+      api:
+        condition: service_healthy
+    command: ["/opt/conda/bin/python", "-m", "app.workers.cad_conversion"]
+    environment:
+      KYUMI_PUBLIC_URL: ${KYUMI_PUBLIC_URL}
+      KYUMI_STORAGE_SERVICE_KEY: ${SERVICE_ROLE_KEY}
+      ASSEMBLY_WORKER_DATABASE_URL: postgresql+asyncpg://assembly_worker:${ASSEMBLY_WORKER_PASSWORD}@db:5432/postgres?ssl=disable
+      CAD_BUNDLE_ENABLED: "true"
+
+  geometry:
+    <<: *worker
+    command:
+      - /opt/conda/bin/uvicorn
+      - app.geometry_query.server:app
+      - --host
+      - 127.0.0.1
+      - --port
+      - "10100"
+      - --log-config
+      - app/geometry_query/log_config.json
+    environment:
+      CAD_QUERY_HMAC_SECRET: ${CAD_QUERY_HMAC_SECRET}
+      CAD_QUERY_STORAGE_ORIGIN: ${KYUMI_PUBLIC_URL}
+
+volumes:
+  kyumi-db-data:
+  blob-data:
+  tls-data:
+  tls-config:

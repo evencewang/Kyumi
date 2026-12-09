@@ -1,0 +1,562 @@
+/*
+ * Rail tree (rail-tree-final, S3, option 5): the tree box, its rows and their
+ * guide lines. Moved out of browse-shell.css; search, head and drawer stay
+ * there. Scoped to .mnt-browse-rail and .mnt-browse-rail__tree, never
+ * .k-mnt-rail (the drawer lacks it), so the drawer below 1280px looks the same.
+ *
+ * Layers: the tree is the only stacking context. Rows and the guides span are
+ * never stacking contexts (no isolation, z-index, opacity below 1, transform).
+ *   z 0  the row's own elbow (tee, end) and its own line down (down)
+ *   z 1  the fill (__surface)
+ *   z 2  passing lines (pipe)
+ *   z 3  the ring layer (the row's ::after)
+ *   z 4  the row's content
+ * One rule paints the fill and one the ring; states only set --rail-* locals.
+ * DOM-only attributes (hooks write them, React never renders them):
+ * data-trail, data-hot, data-hot-owner, data-hot-parent, data-scrolling,
+ * data-snap, data-input (use-rail-pointer), data-menu-target,
+ * data-mirror-hover, data-pulse.
+ */
+
+.mnt-browse-rail__tree {
+  --rail-pad: var(--k-space-8);
+  --rail-indent: var(--k-space-16);
+  --rail-slot: var(--k-space-16);
+  --rail-g1: var(--k-space-4);
+  --rail-g2: var(--k-space-6);
+  --rail-h: var(--k-row-group);
+  --rail-r: 5px;
+  --rail-down-gap: 7px;
+  --rail-line: var(--k-border-strong);
+  --rail-line-lit: color-mix(in srgb, var(--k-text-tertiary) 75%, var(--k-bg-surface));
+  --rail-line-hot: color-mix(in srgb, var(--k-text-secondary) 70%, var(--k-bg-surface));
+  flex: 1;
+  isolation: isolate;
+  min-height: 0;
+  overflow-anchor: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--k-space-6) var(--k-space-4);
+}
+
+.mnt-browse-rail__tree[data-density='compact'] {
+  --rail-h: var(--k-control-sm);
+}
+
+/* ---- Rows: one flat grid, tracks for indent, slot, glyph and name ---- */
+
+.mnt-browse-rail-row {
+  --rail-slot-x: calc(var(--rail-pad) + (var(--mnt-rail-level) - 1) * var(--rail-indent));
+  /* The pill (fill and ring): parents dock 4px before the chevron slot. */
+  --rail-pill-left: calc(var(--rail-slot-x) - var(--k-space-4));
+  --rail-pulse-tint: var(--k-state-hover);
+  align-items: center;
+  border: 0;
+  color: var(--k-text-secondary);
+  display: grid;
+  font: var(--k-text-ui);
+  gap: 0;
+  grid-template-columns:
+    calc((var(--mnt-rail-level) - 1) * var(--rail-indent)) var(--rail-slot) var(--rail-g1)
+    var(--k-icon) var(--rail-g2) minmax(0, 1fr) auto calc(var(--k-space-6) + var(--k-control-sm));
+  height: var(--rail-h);
+  margin: 0;
+  min-height: 0;
+  padding: 0 var(--k-space-4) 0 var(--rail-pad);
+  position: relative;
+}
+
+/* Leaves dock 6px before the glyph. */
+.mnt-browse-rail-row:not([aria-expanded]) {
+  --rail-pill-left: calc(
+    var(--rail-slot-x) + var(--rail-slot) + var(--rail-g1) - var(--k-space-6)
+  );
+}
+
+.mnt-browse-rail-row__indent {
+  grid-column: 1;
+  pointer-events: none;
+}
+
+.mnt-browse-rail-row__disclosure,
+.mnt-browse-rail-row__leaf {
+  grid-column: 2;
+  height: var(--rail-slot);
+  width: var(--rail-slot);
+}
+
+.mnt-browse-rail-row__kind {
+  grid-column: 4;
+}
+
+.mnt-browse-rail-row__identity {
+  grid-column: 6;
+  min-width: 0;
+}
+
+.mnt-browse-rail-row__revision--text {
+  grid-column: 7;
+  margin-left: var(--k-space-6);
+}
+
+.mnt-browse-rail-row__actions {
+  grid-column: 8;
+  justify-self: end;
+}
+
+/* Row content above the ring layer. */
+.mnt-browse-rail-row__disclosure,
+.mnt-browse-rail-row__leaf,
+.mnt-browse-rail-row__kind,
+.mnt-browse-rail-row__identity,
+.mnt-browse-rail-row__revision,
+.mnt-browse-rail-row__actions {
+  position: relative;
+  z-index: 4;
+}
+
+/* ---- Fill channel, z 1: one rule; states set --rail-fill and --rail-surf-sh ---- */
+
+.mnt-browse-rail-row__surface {
+  background-color: var(--rail-fill, transparent);
+  border-radius: var(--k-radius-lg);
+  bottom: 0;
+  box-shadow: var(--rail-surf-sh, none);
+  left: var(--rail-pill-left);
+  pointer-events: none;
+  position: absolute;
+  right: var(--k-space-2);
+  top: 0;
+  z-index: 1;
+}
+
+/* ---- Ring channel, z 3: selection, focus and pulse, above every fill and line ---- */
+
+.mnt-browse-rail-row::after {
+  border-radius: var(--k-radius-lg);
+  bottom: 0;
+  box-shadow: var(--rail-ring, none);
+  content: '';
+  left: var(--rail-pill-left);
+  outline: var(--rail-ring-outline, 0 solid transparent);
+  outline-offset: 0;
+  pointer-events: none;
+  position: absolute;
+  right: var(--k-space-2);
+  top: 0;
+  z-index: 3;
+}
+
+/* ---- States (static looks); rings never animate ---- */
+
+/* Selected: raised fill, primary ink, 1.5px ring and halo (01f G1A). The
+   outline is invisible; it is the ring in forced colours. */
+.mnt-browse-rail-row[aria-selected='true'] {
+  --rail-fill: var(--k-bg-raised);
+  --rail-ring: 0 0 0 1.5px var(--k-focus-ring), 0 0 var(--k-space-8) var(--k-focus-halo);
+  --rail-ring-outline: 1.5px solid transparent;
+  color: var(--k-text-primary);
+}
+
+/* The ring layer owns focus; the ring is written first in every value. */
+.mnt-browse-rail-row:focus-visible {
+  --rail-ring: 0 0 0 2px var(--k-focus-ring);
+  --rail-ring-outline: 2px solid transparent;
+  outline: none;
+}
+
+.mnt-browse-rail-row[aria-selected='true']:focus-visible {
+  --rail-ring: 0 0 0 2px var(--k-focus-ring), var(--k-elevation-control);
+}
+
+/* Hover, a hot line's owner and the right-click target: a see-through tint
+   (the lines read through it), never on the selected row (H2). */
+.mnt-browse-rail-row:is(:hover, [data-hot-parent], [data-menu-target='true']):not([aria-selected='true']) {
+  --rail-fill: var(--k-state-hover);
+  --rail-pulse-tint: transparent;
+}
+
+/* 01f (G2A), mark B: a hovered stage card marks its row with the tint and a
+   thin strong edge. */
+.mnt-browse-rail-row[data-mirror-hover='true']:not([aria-selected='true']) {
+  --rail-fill: var(--k-state-hover);
+  --rail-pulse-tint: transparent;
+  --rail-surf-sh: inset 0 0 0 1px var(--k-border-strong);
+}
+
+/* While a line is hot only its owner is tinted. */
+.mnt-browse-rail__tree[data-hot-owner] .mnt-browse-rail-row:hover:not([data-hot-parent], [data-menu-target='true'], [data-mirror-hover='true'], [aria-selected='true']) {
+  --rail-fill: transparent;
+}
+
+/* Touch: no hover look (a tap leaves a sticky :hover on hybrid laptops). The
+   tree's data-input is written by use-rail-pointer. */
+.mnt-browse-rail__tree[data-input='touch'] .mnt-browse-rail-row:hover:not([aria-selected='true'], [data-menu-target='true'], [data-mirror-hover='true']) {
+  --rail-fill: transparent;
+}
+
+@media (hover: none) {
+  .mnt-browse-rail-row:hover:not([aria-selected='true'], [data-menu-target='true'], [data-mirror-hover='true']) {
+    --rail-fill: transparent;
+  }
+}
+
+/* H2 with Y4: hover in is instant; only the row the pointer just left
+   (data-trail) fades out, over 100ms. The selected row never animates its
+   fill (a selection snaps). Rules below the trail rule win by order:
+   transition-property none, not the default "all 0s", cancels an older row's
+   running fade; no fade while the tree scrolls or a selection snaps. */
+@media (prefers-reduced-motion: no-preference) {
+  .mnt-browse-rail-row[data-trail]:not([aria-selected='true']) > .mnt-browse-rail-row__surface {
+    transition: background-color var(--k-speed-quick) var(--k-ease-out-quad);
+  }
+
+  .mnt-browse-rail-row[data-trail]:not([aria-selected='true']) > .mnt-browse-rail-row__actions {
+    transition: opacity var(--k-speed-quick) var(--k-ease-out-quad);
+  }
+
+  .mnt-browse-rail-row:is(:hover, [data-hot-parent], [data-menu-target='true'], [data-mirror-hover='true']):not([aria-selected='true']) > :is(.mnt-browse-rail-row__surface, .mnt-browse-rail-row__actions),
+  .mnt-browse-rail-row:not([data-trail]) > :is(.mnt-browse-rail-row__surface, .mnt-browse-rail-row__actions),
+  .mnt-browse-rail-row:focus-within:not([aria-selected='true']) > .mnt-browse-rail-row__actions,
+  .mnt-browse-rail__tree:is([data-scrolling], [data-snap]) .mnt-browse-rail-row:not([aria-selected='true']) > :is(.mnt-browse-rail-row__surface, .mnt-browse-rail-row__actions) {
+    transition: none;
+  }
+}
+
+/* ---- Growth (M2 with Y5): rows the person opens grow ---- */
+
+/* The Rail renders data-motion: "on" for a commit that grows (the person's own
+   open of 40 rows or fewer) or adds no rows, "off" for every other open, swap
+   and the first mount. New rows grow from 0 over 140ms and their content fades
+   in as one block, no stagger (Y5); rows below follow by layout. Collapse is
+   instant. The guides, the fill and the ⋯ never fade (an opacity below 1
+   would make the guides span a stacking context). */
+@media (prefers-reduced-motion: no-preference) {
+  .mnt-browse-rail__tree[data-motion='on'] .mnt-browse-rail-row {
+    transition: height var(--k-speed-field) var(--k-ease-out-cubic);
+  }
+
+  .mnt-browse-rail__tree[data-motion='on'] .mnt-browse-rail-row > :not(.mnt-browse-rail-row__guides, .mnt-browse-rail-row__surface, .mnt-browse-rail-row__actions) {
+    transition: opacity var(--k-speed-field) var(--k-ease-out-quad);
+  }
+
+  @starting-style {
+    .mnt-browse-rail__tree[data-motion='on'] .mnt-browse-rail-row {
+      height: 0;
+    }
+
+    .mnt-browse-rail__tree[data-motion='on'] .mnt-browse-rail-row > :not(.mnt-browse-rail-row__guides, .mnt-browse-rail-row__surface, .mnt-browse-rail-row__actions) {
+      opacity: 0;
+    }
+  }
+}
+
+/* An instant commit turns no chevron either. */
+.mnt-browse-rail__tree[data-motion='off'] .mnt-browse-rail-row__disclosure .k-icon {
+  transition: none;
+}
+
+/* A growing row clips its content vertically only; the selected and the
+   focused row never clip (their rings reach outside the row; fix 2.1-4). */
+.mnt-browse-rail-row[data-entering]:not([aria-selected='true'], :focus-visible) {
+  overflow-x: visible;
+  overflow-y: clip;
+}
+
+/* 01g: "Show in rail" pulses the row on the ring layer. No 100% step: it
+   eases back to the row's own ring (fix 2.1-5). */
+.mnt-browse-rail-row[data-pulse='true']::after {
+  animation: k-mnt-pulse-row 1.2s var(--k-ease-out-quad);
+}
+
+@keyframes k-mnt-pulse-row {
+  0%, 60% { background-color: var(--rail-pulse-tint); box-shadow: 0 0 0 2px var(--k-focus-ring); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mnt-browse-rail-row[data-pulse='true']::after {
+    animation-duration: 0.01ms;
+  }
+}
+
+/* ---- Lines: one piece per ancestor column, out of the row's grid ---- */
+
+.mnt-browse-rail-row__guides {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* Column d sits under its parent's chevron centre: 8px + (d - 1) x 16px + 8px.
+   Colours per part: the line (v), the elbow's upright (el) and its arm (eb). */
+.mnt-browse-rail-row__guide {
+  --rail-x: calc(var(--rail-pad) + (var(--rail-depth) - 1) * var(--rail-indent) + var(--rail-slot) / 2);
+  --rail-v: var(--rail-line);
+  --rail-el: var(--rail-line);
+  --rail-eb: var(--rail-line);
+  border-left: 1px solid var(--rail-v);
+  bottom: 0;
+  display: block;
+  left: calc(var(--rail-x) - 0.5px);
+  position: absolute;
+  top: 0;
+  width: 0;
+  z-index: 2;
+}
+
+.mnt-browse-rail-row__guide[data-g='blank'] {
+  display: none;
+}
+
+.mnt-browse-rail-row__guide[data-g='tee'],
+.mnt-browse-rail-row__guide[data-g='end'],
+.mnt-browse-rail-row__guide[data-g='down'] {
+  z-index: 0;
+}
+
+/* An end piece hides its line with a style, never a transparent colour
+   (forced colours). */
+.mnt-browse-rail-row__guide[data-g='end'] {
+  border-left-style: none;
+  margin-left: 1px;
+}
+
+/* An open parent's own line starts 7px under its row's middle. */
+.mnt-browse-rail-row__guide[data-g='down'] {
+  top: calc(50% + var(--rail-down-gap));
+}
+
+/* The rounded elbow docks into the row's pill; its corner rides the middle of
+   a growing row (fix 2.1-2). */
+.mnt-browse-rail-row__guide[data-g='tee']::before,
+.mnt-browse-rail-row__guide[data-g='end']::before {
+  border-bottom: 1px solid var(--rail-eb);
+  border-bottom-left-radius: min(var(--rail-r), calc(var(--rail-pill-left) - var(--rail-x)));
+  border-left: 1px solid var(--rail-el);
+  box-sizing: border-box;
+  content: '';
+  height: calc(50% + 0.5px);
+  left: -1px;
+  position: absolute;
+  top: 0;
+  width: calc(var(--rail-pill-left) - var(--rail-x) + 0.5px);
+}
+
+/* Precedence by order, one attribute each: rest, then lit, then hot. A lit
+   piece lights its line and upright; the elbow into the on-path child (reach)
+   lights the whole elbow and leaves the line below it at rest. */
+.mnt-browse-rail-row__guide[data-lit] {
+  --rail-v: var(--rail-line-lit);
+  --rail-el: var(--rail-line-lit);
+}
+
+.mnt-browse-rail-row__guide[data-reach] {
+  --rail-v: var(--rail-line);
+  --rail-eb: var(--rail-line-lit);
+}
+
+.mnt-browse-rail-row__guide[data-hot] {
+  --rail-v: var(--rail-line-hot);
+  --rail-el: var(--rail-line-hot);
+  --rail-eb: var(--rail-line-hot);
+}
+
+/* Line hit areas (line click A): each piece's own 8px strip, no measuring.
+   The union of one owner's pieces is its line, and it grows with the rows.
+   use-rail-pointer lights the owner's pieces and collapses it on a click. */
+.mnt-browse-rail-row__guide::after {
+  bottom: 0;
+  content: '';
+  cursor: pointer;
+  left: -4px;
+  pointer-events: auto;
+  position: absolute;
+  right: -4px;
+  top: 0;
+}
+
+/* Fix 2.1-1: an end piece's line stops at its elbow, so its hit area does too. */
+.mnt-browse-rail-row__guide[data-g='end']::after {
+  bottom: 50%;
+}
+
+/* ---- Row parts ---- */
+
+.mnt-browse-rail-row__disclosure,
+.mnt-browse-rail-row__actions {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--k-radius-sm);
+  color: var(--k-text-tertiary);
+  display: inline-flex;
+  justify-content: center;
+  padding: 0;
+}
+
+.mnt-browse-rail-row__actions {
+  height: var(--k-control-sm);
+  width: var(--k-control-sm);
+}
+
+.mnt-browse-rail-row__disclosure .k-icon {
+  height: var(--k-space-12);
+  transition: transform var(--k-speed-quick) var(--k-ease-out-quad);
+  width: var(--k-space-12);
+}
+
+.mnt-browse-rail-row__disclosure .is-expanded {
+  transform: rotate(90deg);
+}
+
+.mnt-browse-rail-row__name,
+.mnt-browse-rail-row__number {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mnt-browse-rail-row__name {
+  display: block;
+}
+
+.mnt-browse-rail-row__metadata {
+  align-items: baseline;
+  color: var(--k-text-tertiary);
+  display: flex;
+  font: var(--k-text-mini);
+  gap: var(--k-space-6);
+  min-width: 0;
+}
+
+.mnt-browse-rail-row__number {
+  min-width: 0;
+}
+
+.mnt-browse-rail-row__revision {
+  color: var(--k-text-tertiary);
+  flex: none;
+  font: var(--k-text-mini);
+  white-space: nowrap;
+}
+
+/* R342: this place shows a revision older than the node's latest, in the same
+   warning tone the card's tag wears. Currency, not severity. */
+.mnt-browse-rail-row__revision[data-stale='true'] {
+  background: var(--k-status-warning-bg);
+  border-radius: var(--k-radius-sm);
+  color: var(--k-status-warning);
+  padding: 0 var(--k-space-4);
+}
+
+/* Compact's one-line revision text, after the revision's font shorthand. */
+.mnt-browse-rail-row__revision--text {
+  font-variant-numeric: tabular-nums;
+}
+
+.mnt-browse-rail-row__actions {
+  opacity: 0;
+}
+
+/* A selected row keeps its menu after the pointer leaves (3d-C). */
+.mnt-browse-rail-row[aria-selected='true'] .mnt-browse-rail-row__actions,
+.mnt-browse-rail-row:hover .mnt-browse-rail-row__actions,
+.mnt-browse-rail-row:focus-within .mnt-browse-rail-row__actions {
+  opacity: 1;
+}
+
+/* While a line is hot the row under the pointer is not the subject: no tint
+   (above) and no ⋯. */
+.mnt-browse-rail__tree[data-hot-owner] .mnt-browse-rail-row:hover:not([data-hot-parent], [data-menu-target='true'], [aria-selected='true'], :focus-within) .mnt-browse-rail-row__actions {
+  opacity: 0;
+}
+
+/* 01g: the right-click target keeps its ⋯ on the tint. */
+.mnt-browse-rail-row[data-menu-target='true'] .mnt-browse-rail-row__actions {
+  opacity: 1;
+}
+
+/* ---- Rail menus hold their row (Y6, Y7) ---- */
+
+/* Y6: while its ⋯ menu is open the row keeps the hover tint and its ⋯, with
+   no fade (data-popup-open is Base UI's). On close use-rail-pointer hands the
+   row data-trail, so the tint then fades over 100ms. */
+.mnt-browse-rail-row:has(> .mnt-browse-rail-row__actions[data-popup-open]):not([aria-selected='true']) {
+  --rail-fill: var(--k-state-hover);
+  --rail-pulse-tint: transparent;
+}
+
+.mnt-browse-rail-row:has(> .mnt-browse-rail-row__actions[data-popup-open]) > :is(.mnt-browse-rail-row__surface, .mnt-browse-rail-row__actions) {
+  transition: none;
+}
+
+.mnt-browse-rail-row__actions[data-popup-open] {
+  opacity: 1;
+}
+
+/* Y7: while a row's right-click menu is open no other row lights, and a
+   hovered row shows no ⋯. */
+.mnt-browse-rail__tree:has(.mnt-browse-rail-row[data-menu-target='true']) .mnt-browse-rail-row:hover:not([data-menu-target='true'], [aria-selected='true']) {
+  --rail-fill: transparent;
+}
+
+.mnt-browse-rail__tree:has(.mnt-browse-rail-row[data-menu-target='true']) .mnt-browse-rail-row:hover:not([data-menu-target='true'], [aria-selected='true'], :focus-within) .mnt-browse-rail-row__actions {
+  opacity: 0;
+}
+
+/* ---- Glyphs off (fix 2.1-9): the glyph track and its gap go; leaves dock
+   6px before the name ---- */
+
+.mnt-browse-rail__tree[data-show-glyphs='false'] .mnt-browse-rail-row {
+  --rail-g1: 0px;
+  grid-template-columns:
+    calc((var(--mnt-rail-level) - 1) * var(--rail-indent)) var(--rail-slot) 0px 0px var(--rail-g2)
+    minmax(0, 1fr) auto calc(var(--k-space-6) + var(--k-control-sm));
+}
+
+.mnt-browse-rail__tree[data-show-glyphs='false'] .mnt-browse-rail-row:not([aria-expanded]) {
+  --rail-pill-left: calc(
+    var(--rail-slot-x) + var(--rail-slot) + var(--rail-g2) - var(--k-space-6)
+  );
+}
+
+.mnt-browse-rail__tree[data-show-glyphs='false'] .mnt-browse-rail-row__kind {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mnt-browse-rail-row__disclosure .k-icon {
+    transition: none;
+  }
+}
+
+/* ---- Forced colours (Windows) ---- */
+
+@media (forced-colors: active) {
+  .mnt-browse-rail-row__guide[data-lit]:not([data-reach]),
+  .mnt-browse-rail-row__guide[data-lit]::before,
+  .mnt-browse-rail-row__guide[data-reach]::before,
+  .mnt-browse-rail-row__guide[data-hot],
+  .mnt-browse-rail-row__guide[data-hot]::before {
+    border-color: Highlight;
+  }
+
+  .mnt-browse-rail-row[aria-selected='true']::after {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .mnt-browse-rail-row:focus-visible::after {
+    outline: 2px solid CanvasText;
+  }
+
+  .mnt-browse-rail-row:is(:hover, [data-hot-parent], [data-menu-target='true']):not([aria-selected='true'])::after {
+    outline: 1px dashed CanvasText;
+    outline-offset: -1px;
+  }
+
+  /* While a line is hot only its owner is marked (01j), as in normal mode. */
+  .mnt-browse-rail__tree[data-hot-owner] .mnt-browse-rail-row:hover:not([data-hot-parent], [data-menu-target='true'], [aria-selected='true'], :focus-visible)::after {
+    outline: none;
+  }
+}
