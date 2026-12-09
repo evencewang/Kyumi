@@ -135,7 +135,7 @@ services:
       migrate:
         condition: service_completed_successfully
       geometry:
-        condition: service_started
+        condition: service_healthy
     environment:
       KYUMI_PUBLIC_URL: ${KYUMI_PUBLIC_URL}
       KYUMI_STORAGE_SERVICE_KEY: ${SERVICE_ROLE_KEY}
@@ -192,6 +192,12 @@ services:
     environment:
       CAD_QUERY_HMAC_SECRET: ${CAD_QUERY_HMAC_SECRET}
       CAD_QUERY_STORAGE_ORIGIN: ${KYUMI_PUBLIC_URL}
+    healthcheck:
+      test: ["CMD", "/opt/conda/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:10100/health', timeout=3)"]
+      start_period: 30s
+      interval: 5s
+      timeout: 5s
+      retries: 25
 
 volumes:
   kyumi-db-data:

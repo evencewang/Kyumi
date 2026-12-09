@@ -32,8 +32,8 @@ from pwdlib.hashers.argon2 import Argon2Hasher
 from pwdlib.hashers.bcrypt import BcryptHasher
 from pydantic import BaseModel, Field
 
-from app.core.smtp_recipients import normalize_mailbox, parse_smtp_recipients
-from app.services.mailer import SmtpSettings, build_message, deliver_once
+from app.core.smtp_recipients import normalize_mailbox
+from app.services.mailer import build_message, deliver_once, smtp_settings_from_env
 
 ACCESS_SECONDS = 15 * 60
 EMAIL_SECONDS = 15 * 60
@@ -58,15 +58,7 @@ async def lifespan(app: FastAPI):
     app.state.secret = os.environ["AUTH_SIGNING_SECRET"].encode()
     if len(app.state.secret) < 32:
         raise RuntimeError("Auth requires a deployment-generated signing secret")
-    smtp_security = os.environ.get("KYUMI_SMTP_SECURITY", "starttls")
-    if smtp_security not in {"ssl", "starttls", "none"}:
-        raise RuntimeError("Invalid SMTP security setting")
-    app.state.smtp = SmtpSettings(
-        host=os.environ["KYUMI_SMTP_HOST"], port=int(os.environ.get("KYUMI_SMTP_PORT", "587")),
-        security=smtp_security, username=os.environ.get("KYUMI_SMTP_USERNAME", ""),
-        password=os.environ.get("KYUMI_SMTP_PASSWORD", ""),
-        allowed_recipients=parse_smtp_recipients(os.environ.get("KYUMI_SMTP_ALLOWED_RECIPIENTS", "")),
-    )
+    app.state.smtp = smtp_settings_from_env()
     app.state.sender = os.environ["KYUMI_MAIL_FROM"]
     app.state.password_workers = anyio.CapacityLimiter(4)
     app.state.dummy_password = _passwords.hash(secrets.token_urlsafe(24))

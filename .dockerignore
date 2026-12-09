@@ -4,9 +4,11 @@
 .claude
 **/node_modules
 **/dist
-.env*
-self-host/.env*
+**/.env*
 self-host/backups
+**/deployment.env
+**/postgres.tar
+**/storage.tar
 test
 openspec
 docs

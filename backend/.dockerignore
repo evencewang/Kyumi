@@ -6,8 +6,11 @@
 **/*.pyc
 *.egg-info
 packages/*/build/
-.env
-.env.*
+**/.env
+**/.env.*
+**/deployment.env
+**/postgres.tar
+**/storage.tar
 data
 openspec
 CLAUDE.md

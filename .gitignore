@@ -10,3 +10,6 @@ __pycache__/
 *.egg-info/
 backend/data/
 self-host/backups/
+deployment.env
+postgres.tar
+storage.tar

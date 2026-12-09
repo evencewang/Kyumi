@@ -1,6 +1,8 @@
 # Self-host Kyumi
 
-Run Kyumi on one AMD64 Linux host with Docker Engine, Docker Compose v2, and Python 3. Allow at least 8 GB RAM and 40 GB of free disk space. CAD jobs and uploads need additional space as usage grows. Set up a DNS name for the host and allow incoming TCP 80 and 443. Caddy obtains and renews the HTTPS certificate for that name.
+Run Kyumi on one AMD64 Linux host with Docker Engine, Docker Compose, and Python 3. Allow at least 8 GB RAM and 40 GB of free disk space. CAD jobs and uploads need additional space as usage grows. Set up a DNS name for the host, make TCP 80 and 443 available to Kyumi, and allow both through your firewall. Caddy obtains and renews the HTTPS certificate for that name. The tested Linux setup uses Ubuntu 24.04 and Docker Compose 2.40.3.
+
+To evaluate Kyumi on the machine running Docker, use [Try Kyumi locally](#try-kyumi-locally) for a private test inbox and loopback access.
 
 ## Install
 
@@ -12,31 +14,71 @@ docker image load -i images.tar.gz
 python3 init.py https://kyumi.example.com
 ```
 
+Follow [Configure SMTP](#configure-smtp), then run `docker compose config --quiet` and [Start and verify Kyumi](#start-and-verify-kyumi).
+
+### Configure SMTP
+
 Set `SMTP_HOST`, `SMTP_PORT`, and `SMTP_FROM` in the generated `.env`. Add `SMTP_USER` and `SMTP_PASSWORD` if the relay requires authentication. Use a sender address that your mail server authorizes. Kyumi uses this relay for sign-in codes, password resets, and team invitations. Use port 587 with STARTTLS for an authenticated relay, or set `SMTP_SECURITY=ssl` and port 465 for implicit TLS. `SMTP_SECURITY=none` is for an isolated test relay. Use single quotes for dotenv values containing a literal dollar sign.
 
+### Start and verify Kyumi
+
+After building or loading the images, check the configured SMTP connection from the Auth image. The check connects, negotiates the configured TLS mode, and tests authentication when configured. Delivery and sender approval are checked by the signup below.
+
 ```sh
-docker compose up -d --wait
+docker compose run --rm --no-deps -T auth /opt/conda/bin/python -m app.smtp_check \
+  && docker compose up -d --wait \
+  && curl -fsS https://kyumi.example.com/auth/v1/health
 ```
 
-Docker downloads the official PostgreSQL image on the first start. The migration service applies app migrations and configures PostgreSQL roles. Sign up at your HTTPS origin, follow the emailed confirmation link, and create an organization. Invite teammates from organization settings. Teammates with project access can open shared files and findings after they accept.
+Use your own HTTPS origin in the last command. Docker downloads the official PostgreSQL image on first start. The migration service applies the schema and configures roles. Open your site, sign up, follow the emailed confirmation link, and create an organization. From a project, upload the [sample STEP file](https://github.com/evencewang/Kyumi/blob/v1.1.0/backend/packages/kyumi-cad-service/kyumi_cad_service/tests/fixtures/box-mm.step), open the converted model, and save a finding. Invite a teammate from organization settings to share the review.
 
-Upload STEP files in the project workspace to convert them, inspect their geometry, and save findings. The standalone Quick Review upload path on this release pair cannot process STEP files.
+If you cannot reach the site or sign in, inspect the service status and recent logs.
 
-Caddy serves the static app and proxies the Kyumi API, sign-in, and blob services on the same origin. The official PostgreSQL image holds accounts, sessions, application data, and file metadata. The API and the CAD workers use the same signed file URLs as the browser. Compose publishes only the web ports. Cloudflare presence, hosted analytics, AI, and social sign-in are disabled in this deployment. DWG previews are unavailable.
+```sh
+docker compose ps -a
+docker compose logs --tail 100 web auth migrate geometry
+```
+
+For an existing deployment, use the same origin spelling as the browser in `.env`. For example, use `KYUMI_PUBLIC_URL=https://kyumi.example.com` and `KYUMI_PUBLIC_HOST=kyumi.example.com` for the default HTTPS port. Recreate services together with `docker compose up -d --wait --force-recreate` after correcting those values. The stock Compose file publishes ports 80 and 443. A custom public port needs a matching Compose port mapping.
+
+Caddy serves the static app and proxies the Kyumi API, sign-in, and blob services on the same origin. The official PostgreSQL image holds accounts, sessions, application data, and file metadata. Anyone who can reach the site can register an account and create an organization. For a private team deployment, restrict access to the intended network.
+
+STEP conversion runs in project workspaces. The first-party self-hosted stack disables Cloudflare presence, hosted analytics, AI, social sign-in, and DWG previews.
 
 ## Upgrade
 
-These steps apply to installs already using Kyumi sign-in and blob storage. Keep earlier private previews with their matching bundle and backup. The first release uses new volume names to protect previous preview data.
+These steps apply to Kyumi 1.0 and later. Keep earlier private previews with their matching bundle and backup. The first public release uses separate volumes from the previews.
 
-Take a backup. Verify the new bundle's `SHA256SUMS` and load its `images.tar.gz`. Copy its `compose.yaml`, `provider-roles.sql`, `auth-schema.sql`, and `blob-schema.sql` into the existing install directory. Keep the existing `.env` and use the same Compose project name. Recreate the services together so the workers rejoin Caddy's network namespace.
+For a source install, check out the new release tag in a separate directory. Keep the old deployment directory and exact image versions, including the `:local` images if used by the old install. Take a backup before building or changing the deployment. Use the new checkout's backup script to back up a Kyumi 1.0 install. These example paths point at each checkout's `self-host` directory. Set `project` to your existing Compose project name.
 
 ```sh
-docker compose up -d --wait --force-recreate
-docker compose ps -a
-docker compose logs migrate
+project=kyumi
+old_install=/srv/kyumi-v1.0.0/self-host
+new_install=/srv/kyumi-v1.1.0/self-host
+backup_dir="$HOME/kyumi-before-v1.1.0"
+sh "$new_install/backup.sh" "$project" "$old_install" "$backup_dir"
+
+(umask 077 && set -C && cat "$old_install/.env" > "$new_install/.env")
 ```
 
-The migration runner records applied versions and applies only pending migrations. Check the migration result and run an upload and review before reopening the instance. For rollback after a schema change, restore the pre-upgrade backup with its matching bundle.
+In the new `.env`, add or replace these three image settings. Keep the old deployment's remaining settings and secrets. Use the tag of the release you checked out.
+
+```dotenv
+KYUMI_API_IMAGE=kyumi-api:v1.1.0
+KYUMI_WEB_IMAGE=kyumi-web:v1.1.0
+KYUMI_MIGRATE_IMAGE=kyumi-migrate:v1.1.0
+```
+
+```sh
+cd "$new_install"
+docker compose --env-file .env -p "$project" -f compose.build.yaml build
+docker compose --env-file .env -p "$project" up -d --wait --force-recreate
+docker compose --env-file .env -p "$project" logs migrate
+```
+
+For an upgrade from a bundle, verify its checksums and load its images instead of building from source. Stage the bundle's Compose and SQL files in a separate directory with a copy of the existing `.env`. Remove or update any old `KYUMI_*_IMAGE` overrides in the copy so Compose uses the new bundle's images. Recreate the services with the same project name.
+
+The migration runner applies pending migrations. Check the migration logs and test an upload and review before reopening the instance. To roll back, stop the upgraded project and restore the pre-upgrade backup to a new Compose project using its original images.
 
 ## Storage
 
@@ -57,64 +99,72 @@ Choose a dedicated prefix for each installation. The database records the config
 
 ## Back up and restore
 
-For the disk backend, a cold backup keeps the database and files at the same point in time. Stop the services and archive the named volumes. These commands write a private backup directory in your home directory. Run them from the install directory.
+For local disk storage, `backup.sh` stops Kyumi long enough to archive PostgreSQL and the blob volume at the same point in time. It starts the services that were running. Check the service status and open Kyumi after the command returns. Use a new backup path outside the checkout and all Docker build contexts. Keep a single operator working on the Compose project during backups, restores, and upgrades, and leave deployment settings in `.env`.
+
+The script verifies the existing containers against the installation directory, its single `compose.yaml`, and the saved environment. Keep those containers in place for backup. Running `docker compose stop` preserves their records for an offline backup.
 
 ```sh
-umask 077
-backup_dir=$(mktemp -d "$HOME/kyumi-backup.XXXXXX")
-cp .env "$backup_dir/deployment.env"
-docker compose stop
-docker compose run --rm --no-deps -T -u 0 --entrypoint tar db \
-  -C /var/lib/postgresql/data -cpf - . > "$backup_dir/postgres.tar"
-docker compose run --rm --no-deps -T -u 0 --entrypoint tar storage \
-  -C /var/lib/storage -cpf - . > "$backup_dir/storage.tar"
-(cd "$backup_dir" && sha256sum postgres.tar storage.tar > SHA256SUMS)
-docker compose up -d
+project=kyumi
+install_dir=$PWD
+backup_dir="$HOME/kyumi-backup-$(date +%Y%m%d-%H%M%S)"
+sh backup.sh "$project" "$install_dir" "$backup_dir"
 ```
 
-Check every command for success. Keep the archive and its deployment secrets together in protected off-host storage, along with the matching release bundle. Caddy obtains a new certificate when you restore onto a different host with the same DNS name.
+The backup includes deployment secrets and the matching Compose and SQL files. Keep it in protected off-host storage along with every image recorded in `images.txt`. Use `docker image save` to preserve the exact images if you might need to restore on another host, including the PostgreSQL image. A failed backup discards the incomplete output. If Kyumi fails to restart after a complete backup, the backup remains usable and the command returns an error.
 
-Load the matching bundle on a fresh host, or restore to a **new** Compose project after stopping the original. For the commands below, the new project name is `kyumi-restored`. Check that no volumes exist for it before starting.
+Load the exact images from a trusted backup using `docker image load`. Run the restore script from a release checkout or bundle. Give it a **new** Compose project name and a **new** installation directory. When restoring on the same host, stop the original project before starting the restored instance so it can bind HTTP and HTTPS. Point the original DNS name at the restore host so Caddy can obtain a new certificate.
 
 ```sh
-docker volume ls --filter label=com.docker.compose.project=kyumi-restored
-# The command above should show only the header.
-(cd "$backup_dir" && sha256sum -c SHA256SUMS)
-docker compose --env-file "$backup_dir/deployment.env" -p kyumi-restored run --rm --no-deps -T -u 0 --entrypoint tar db \
-  -C /var/lib/postgresql/data --numeric-owner -xpf - < "$backup_dir/postgres.tar"
-docker compose --env-file "$backup_dir/deployment.env" -p kyumi-restored run --rm --no-deps -T -u 0 --entrypoint tar storage \
-  -C /var/lib/storage --numeric-owner -xpf - < "$backup_dir/storage.tar"
-docker compose --env-file "$backup_dir/deployment.env" -p kyumi-restored up -d --wait
+restored="$HOME/kyumi-restored"
+sh restore.sh kyumi-restored "$backup_dir" "$restored"
+cd "$restored"
+docker compose -p kyumi-restored ps
 ```
 
-Sign in, open a known review, and download its source and converted files. This verifies that both the database and Storage data came back.
+The script checks the entire backup, including `.env`, before writing any volumes. If extraction or startup fails, inspect the named project and retry with a new name and directory. Sign in, open a known review, and download its source and converted files to verify the restore. Use the new project name in future Compose commands.
 
-For an S3-backed deployment, stop Kyumi before taking a PostgreSQL backup and a snapshot or copy of the configured bucket prefix. Keep the access settings and a matching bundle. Recover the same object keys at the same configured location before starting the restored stack.
+For S3-backed deployments, take coordinated backups manually. Stop Kyumi, archive the PostgreSQL volume, and snapshot or copy the configured S3 prefix while the app remains stopped. Keep `.env`, the release configuration, and the matching images. Restore PostgreSQL and the original object keys at the same endpoint, region, bucket, and prefix before starting Kyumi.
 
 ## Run from source
 
-Use a host with Docker BuildKit and Compose v2. From the repository root, build the images:
+Clone a tagged release on a Docker BuildKit host and initialize the deployment.
 
 ```sh
-cd self-host
-docker compose -f compose.build.yaml build
-python3 init.py https://kyumi.example.com
+git clone --branch v1.1.0 --single-branch https://github.com/evencewang/Kyumi.git
+cd Kyumi/self-host
+python3 init.py https://kyumi.example.com --image-tag v1.1.0
 ```
 
-Set the SMTP values in `.env` as described in [Install](#install), then start the deployment:
+Follow [Configure SMTP](#configure-smtp), then check the required settings before building.
 
 ```sh
-docker compose up -d --wait
+docker compose config --quiet && docker compose -f compose.build.yaml build
 ```
 
-The frontend, API, and viewport source are all in this checkout. Docker pulls the provider images and uses public dependency registries for the build.
+Follow [Start and verify Kyumi](#start-and-verify-kyumi). The build uses the frontend, API, and viewport source in this checkout and pulls dependencies from their public registries.
+
+## Try Kyumi locally
+
+From the release checkout, start the trial on the machine running Docker. Use Docker Engine 28 or newer for private loopback ports and Docker Compose 2.24.4 or newer for the port override.
+
+```sh
+python3 self-host/try.py
+```
+
+Open [Kyumi](http://localhost:18080), sign up with a test email address, and open the confirmation message in the [local inbox](http://localhost:18025). Create a project and upload the [sample STEP file](../backend/packages/kyumi-cad-service/kyumi_cad_service/tests/fixtures/box-mm.step). Each checkout gets its own Compose project, images, database, file storage, and `.env.try`. Reserve the `kyumi-try-` project prefix for trials. Only one trial can bind the two loopback ports on a host at a time. Mailpit captures signup, password-reset, and invitation emails in the local inbox.
+
+Stop the trial while keeping its database and uploaded files.
+
+```sh
+python3 self-host/try.py down
+```
 
 ## Build a bundle for another host
 
 From `self-host`, choose a tag and build on the architecture the bundle should support:
 
 ```sh
-version=v1-preview
+version=v1.1.0
 KYUMI_API_IMAGE="kyumi-api:$version" \
 KYUMI_WEB_IMAGE="kyumi-web:$version" \
 KYUMI_MIGRATE_IMAGE="kyumi-migrate:$version" \

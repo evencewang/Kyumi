@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import contextlib
 import email.policy
+import os
 import smtplib
 import ssl
 from dataclasses import dataclass, field
@@ -17,7 +18,7 @@ from email.message import EmailMessage
 from email.parser import Parser
 from email.utils import formatdate, make_msgid
 
-from app.core.smtp_recipients import normalize_mailbox
+from app.core.smtp_recipients import normalize_mailbox, parse_smtp_recipients
 
 SMTP_TIMEOUT_SECONDS = 10.0
 MESSAGE_ID_DOMAIN = "trykyumi.com"
@@ -39,6 +40,24 @@ class SmtpSettings:
 
     def __repr__(self) -> str:
         return f"SmtpSettings(host={self.host!r}, port={self.port!r}, security={self.security!r})"
+
+
+def smtp_settings_from_env() -> SmtpSettings:
+    host = os.environ["KYUMI_SMTP_HOST"]
+    port = int(os.environ.get("KYUMI_SMTP_PORT", "587"))
+    security = os.environ.get("KYUMI_SMTP_SECURITY", "starttls")
+    if not host.strip() or not 1 <= port <= 65535:
+        raise ValueError("SMTP requires a relay hostname and a valid port")
+    if security not in {"ssl", "starttls", "none"}:
+        raise RuntimeError("Invalid SMTP security setting")
+    return SmtpSettings(
+        host=host,
+        port=port,
+        security=security,
+        username=os.environ.get("KYUMI_SMTP_USERNAME", ""),
+        password=os.environ.get("KYUMI_SMTP_PASSWORD", ""),
+        allowed_recipients=parse_smtp_recipients(os.environ.get("KYUMI_SMTP_ALLOWED_RECIPIENTS", "")),
+    )
 
 
 class SmtpRecipientPolicyError(smtplib.SMTPDataError):

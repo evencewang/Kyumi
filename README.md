@@ -4,7 +4,7 @@
 
 Open a STEP model in your browser, inspect its geometry, and leave findings on the file version you reviewed. Invite teammates into the same project so they can see the model, read the review, and reply in context.
 
-[Self-host Kyumi](self-host/README.md) · [Run from source](self-host/README.md#run-from-source) · [Back up and restore](self-host/README.md#back-up-and-restore)
+[Self-host Kyumi](self-host/README.md) · [Try Kyumi locally](self-host/README.md#try-kyumi-locally) · [Back up and restore](self-host/README.md#back-up-and-restore)
 
 ## What you can do
 
@@ -14,17 +14,28 @@ Open a STEP model in your browser, inspect its geometry, and leave findings on t
 
 ## Get started
 
-Build and run Kyumi on a Linux AMD64 server. You need Docker with Compose, Python 3, a hostname, and an SMTP relay. Use your server's hostname in the following commands.
+Use an AMD64 Linux server with at least 8 GB of RAM and 40 GB of free disk, Git, Docker with Compose, and Python 3. Point a DNS hostname at the server, allow inbound TCP 80 and 443, and have an SMTP relay and an authorized sender address ready.
+
+Clone the release and use your own HTTPS hostname when initializing the setup.
 
 ```sh
-cd self-host
-docker compose -f compose.build.yaml build
-python3 init.py https://kyumi.example.com
+git clone --depth 1 --branch v1.1.0 https://github.com/evencewang/Kyumi.git kyumi
+cd kyumi/self-host
+python3 init.py https://kyumi.example.com --image-tag v1.1.0
 ```
 
-Set the [SMTP values](self-host/README.md#install) in `.env`, then run `docker compose up -d --wait`. Open your hostname, create an organization, invite a teammate, and upload a STEP file from a project.
+Set your SMTP values in the generated `.env`. The commands validate the configuration before building and check your SMTP connection before starting Kyumi. [SMTP settings](self-host/README.md#configure-smtp)
 
-Files use local disk by default. Operators can configure an S3-compatible bucket. Try the [sample STEP model](backend/packages/kyumi-cad-service/kyumi_cad_service/tests/fixtures/box-mm.step) from a project workspace. This release omits DWG previews and Cloudflare live presence.
+```sh
+docker compose config --quiet \
+  && docker compose -f compose.build.yaml build \
+  && docker compose run --rm --no-deps -T auth /opt/conda/bin/python -m app.smtp_check \
+  && docker compose up -d --wait
+```
+
+Open `https://kyumi.example.com/auth/v1/health` on your hostname. When it returns `{"status":"ok"}`, open your Kyumi site and choose **Create account**. Follow the emailed link, finish setting up your account, then create an organization and a project. Download the [sample STEP model](backend/packages/kyumi-cad-service/kyumi_cad_service/tests/fixtures/box-mm.step), upload it in the project workspace, and wait for the 3D preview. You can then inspect the geometry and leave a finding.
+
+Files use local disk by default. Operators can configure an S3-compatible bucket. This release omits DWG previews and Cloudflare live presence.
 
 ## Repository layout
 

@@ -1,0 +1,16 @@
+name: ${KYUMI_TRY_PROJECT:?use python3 self-host/try.py}
+
+services:
+  web:
+    ports: !override
+      - "127.0.0.1:18080:18080"
+
+  auth:
+    depends_on:
+      mailpit:
+        condition: service_started
+
+  mailpit:
+    image: axllent/mailpit:v1.28.4
+    ports:
+      - "127.0.0.1:18025:8025"
