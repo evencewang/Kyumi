@@ -4,7 +4,27 @@
 
 Open a STEP model in your browser, inspect its geometry, and leave findings on the file version you reviewed. Invite teammates into the same project so they can see the model, read the review, and reply in context.
 
-[Self-host Kyumi](self-host/README.md) · [Try Kyumi locally](self-host/README.md#try-kyumi-locally) · [Back up and restore](self-host/README.md#back-up-and-restore)
+[Try Kyumi locally](#try-kyumi-locally) · [Install for a team](self-host/README.md#install) · [Build from source](self-host/README.md#run-from-source) · [Upgrade](self-host/README.md#upgrade)
+
+## Try Kyumi locally
+
+The [Linux AMD64 bundle](https://github.com/evencewang/Kyumi/releases/download/v1.2.0/kyumi-v1.2.0-linux-amd64.tar) includes prebuilt Kyumi images, a sample STEP model, and a launcher that sets up a local email inbox. You can try a review without a domain, SMTP account, or source build.
+
+Use an x86-64 Linux machine with Docker Engine 28+, Docker Compose 2.24.4+, Python 3, and curl. Allow 8 GB of RAM and 40 GB of free disk. From an empty directory, run the following commands. Docker downloads PostgreSQL and Mailpit on first use.
+
+```sh
+release=https://github.com/evencewang/Kyumi/releases/download/v1.2.0
+bundle=kyumi-v1.2.0-linux-amd64
+curl -fLO "$release/$bundle.tar.sha256" && curl -fLO "$release/$bundle.tar" &&
+  sha256sum -c "$bundle.tar.sha256" && tar -xpf "$bundle.tar" &&
+  cd "$bundle" && python3 try.py
+```
+
+1. Open [Kyumi](http://localhost:18080) on the Docker host and choose **Create account**. Use a test address such as `alex@example.com`.
+2. Open the confirmation email in the [local inbox](http://localhost:18025) and finish setting up your account.
+3. Create an organization and a project. Upload `box-mm.step` from the extracted folder in the project workspace. Open the converted model and leave a finding.
+
+Stop with `python3 try.py down`. Run `python3 try.py` again from the same folder to reopen your trial with its saved files and reviews. [Trial details and source instructions](self-host/README.md#try-kyumi-locally)
 
 ## What you can do
 
@@ -12,28 +32,9 @@ Open a STEP model in your browser, inspect its geometry, and leave findings on t
 - **Keep feedback with the file.** Save findings on a specific version and discuss them with teammates who have project access.
 - **Run it on your infrastructure.** One Docker Compose deployment runs the web app, API, CAD services, standard PostgreSQL, and Kyumi's sign-in and file services. Sign-in, invitations, and password resets use your SMTP relay. The deployment runs without a Supabase instance or Kyumi credentials.
 
-## Get started
+## Install for a team
 
-Use an AMD64 Linux server with at least 8 GB of RAM and 40 GB of free disk, Git, Docker with Compose, and Python 3. Point a DNS hostname at the server, allow inbound TCP 80 and 443, and have an SMTP relay and an authorized sender address ready.
-
-Clone the release and use your own HTTPS hostname when initializing the setup.
-
-```sh
-git clone --depth 1 --branch v1.1.0 https://github.com/evencewang/Kyumi.git kyumi
-cd kyumi/self-host
-python3 init.py https://kyumi.example.com --image-tag v1.1.0
-```
-
-Set your SMTP values in the generated `.env`. The commands validate the configuration before building and check your SMTP connection before starting Kyumi. [SMTP settings](self-host/README.md#configure-smtp)
-
-```sh
-docker compose config --quiet \
-  && docker compose -f compose.build.yaml build \
-  && docker compose run --rm --no-deps -T auth /opt/conda/bin/python -m app.smtp_check \
-  && docker compose up -d --wait
-```
-
-Open `https://kyumi.example.com/auth/v1/health` on your hostname. When it returns `{"status":"ok"}`, open your Kyumi site and choose **Create account**. Follow the emailed link, finish setting up your account, then create an organization and a project. Download the [sample STEP model](backend/packages/kyumi-cad-service/kyumi_cad_service/tests/fixtures/box-mm.step), upload it in the project workspace, and wait for the 3D preview. You can then inspect the geometry and leave a finding.
+Use the same bundle on a Linux server with a DNS hostname, ports 80 and 443, and an SMTP relay. The [self-hosting guide](self-host/README.md#install) covers HTTPS, email, and the first review. For an existing deployment, [back up and upgrade](self-host/README.md#upgrade).
 
 Files use local disk by default. Operators can configure an S3-compatible bucket. This release omits DWG previews and Cloudflare live presence.
 

@@ -39,6 +39,7 @@ function labFixtures(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
+  build: { license: { fileName: 'licenses/frontend.md' } },
   // cadEngine(): the engine in packages/cad-engine is compiled from its source with the app; the plugin keeps its
   // stylesheet imports inert and takes three-cad-viewer's inlined three.js out (adopt-cad-engine-source).
   plugins: [react(), tailwindcss(), labFixtures(), cadEngine()],

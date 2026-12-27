@@ -5,6 +5,7 @@ import argparse
 from hashlib import sha256
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -12,6 +13,35 @@ import sys
 DIRECTORY = Path(__file__).resolve().parent
 ORIGIN = "http://localhost:18080"
 INBOX = "http://localhost:18025"
+
+
+def load_bundle(env: dict, platform: str) -> None:
+    images = (DIRECTORY / "images.txt").read_text().splitlines()
+    if len(images) != 3:
+        sys.exit("Incomplete image list. Extract a fresh copy of the Kyumi bundle.")
+    missing = False
+    for service, line in zip(("api", "web", "migrate"), images):
+        if not re.fullmatch(rf"kyumi-{service}:[\w.-]+ sha256:[a-f0-9]{{64}}", line):
+            sys.exit("Invalid image list. Extract a fresh copy of the Kyumi bundle.")
+        image, expected = line.split()
+        current = subprocess.run(
+            ["docker", "image", "inspect", "--format", "{{.Id}}", image],
+            cwd=DIRECTORY, env=env, capture_output=True, text=True,
+        )
+        if current.returncode:
+            missing = True
+        elif current.stdout.strip() != expected:
+            sys.exit(f"{image} points to another image. Free that tag before starting Kyumi.")
+    if missing:
+        subprocess.run(["sha256sum", "-c", "SHA256SUMS"], cwd=DIRECTORY, env=env, check=True)
+        subprocess.run(["docker", "image", "load", "-i", "images.tar.gz"], cwd=DIRECTORY, env=env, check=True)
+    loaded = subprocess.run(
+        ["docker", "image", "inspect", "--format", "{{.Id}} {{.Os}}/{{.Architecture}}",
+         *(line.split()[0] for line in images)],
+        cwd=DIRECTORY, env=env, check=True, stdout=subprocess.PIPE, text=True,
+    )
+    if loaded.stdout.splitlines() != [f"{line.split()[1]} {platform}" for line in images]:
+        sys.exit(f"Image IDs or platform differ. Use the Kyumi bundle for {platform} or build from source.")
 
 
 def main() -> int:
@@ -57,9 +87,10 @@ def main() -> int:
     try:
         if args.action == "up":
             version = subprocess.run(
-                ["docker", "version", "--format", "{{.Server.Version}}"],
+                ["docker", "version", "--format", "{{.Server.Version}} {{.Server.Os}}/{{.Server.Arch}}"],
                 cwd=DIRECTORY, env=docker_env, check=True, stdout=subprocess.PIPE, text=True,
             ).stdout.strip()
+            version, _, platform = version.partition(" ")
             major = version.partition(".")[0]
             if not major.isdecimal() or int(major) < 28:
                 parser.error("Try Kyumi requires Docker Engine 28 or newer for private loopback ports")
@@ -69,15 +100,18 @@ def main() -> int:
                     check=True,
                     stdout=subprocess.DEVNULL,
                 )
-            subprocess.run([*compose, "-f", "compose.build.yaml", "build"],
-                           cwd=DIRECTORY, env=docker_env, check=True)
+            if (DIRECTORY / "images.txt").is_file():
+                load_bundle(docker_env, platform)
+            else:
+                subprocess.run([*compose, "-f", "compose.build.yaml", "build"],
+                               cwd=DIRECTORY, env=docker_env, check=True)
             subprocess.run([*compose, *runtime, "up", "-d", "--wait"],
                            cwd=DIRECTORY, env=docker_env, check=True)
             print(f"Open Kyumi at {ORIGIN}\nRead trial emails at {INBOX}")
         else:
             subprocess.run([*compose, *runtime, "down"], cwd=DIRECTORY, env=docker_env, check=True)
-    except FileNotFoundError:
-        parser.exit(1, "Docker Engine and Compose are required to run Try Kyumi.\n")
+    except FileNotFoundError as error:
+        parser.exit(1, f"Try Kyumi requires {error.filename}. Check the installation guide.\n")
     except subprocess.CalledProcessError as error:
         return error.returncode
     return 0
