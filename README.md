@@ -21,8 +21,8 @@ curl -fLO "$release/$bundle.tar.sha256" && curl -fLO "$release/$bundle.tar" &&
 ```
 
 1. Open [Kyumi](http://localhost:18080) on the Docker host and choose **Create account**. Use a test address such as `alex@example.com`.
-2. Open the confirmation email in the [local inbox](http://localhost:18025) and finish setting up your account.
-3. Create an organization and a project. Upload `box-mm.step` from the extracted folder in the project workspace. Open the converted model and leave a finding.
+2. Open the confirmation link in the [local inbox](http://localhost:18025), choose **Continue**, and finish setting up your account.
+3. Create an organization and choose **New project**. Enter a name, choose **Next**, and add `box-mm.step` from the extracted folder. Choose **Next** and **Create project**. Open the converted model and leave a finding.
 
 Stop with `python3 try.py down`. Run `python3 try.py` again from the same folder to reopen your trial with its saved files and reviews. [Trial details and source instructions](self-host/README.md#try-kyumi-locally)
 

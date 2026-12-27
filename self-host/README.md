@@ -25,7 +25,7 @@ Use Docker Engine 28 or newer for private loopback ports and Docker Compose 2.24
 python3 try.py
 ```
 
-Open [Kyumi](http://localhost:18080) on the Docker host. Sign up with a test address, then open the confirmation message in the [local inbox](http://localhost:18025). Create an organization and a project. Upload `box-mm.step` from the bundle in the project workspace, open the converted model, and save a finding. Mailpit captures signup, password-reset, and invitation emails.
+Open [Kyumi](http://localhost:18080) on the Docker host. Sign up with a test address, open the confirmation link in the [local inbox](http://localhost:18025), and choose **Continue**. Create an organization and choose **New project**. Enter a name, choose **Next**, and add `box-mm.step` from the bundle on the **Files** step. Choose **Next** and **Create project**. Open the converted model and save a finding. Mailpit captures signup, password-reset, and invitation emails.
 
 Each directory gets a separate Compose project, database, file storage, and `.env.try`. Keep the directory in place to reuse the same trial. Reserve the `kyumi-try-` project prefix for trials. One trial at a time can bind the two loopback ports. Stop it with the following command and use `python3 try.py` to restart with your saved data.
 

@@ -16,32 +16,38 @@ INBOX = "http://localhost:18025"
 
 
 def load_bundle(env: dict, platform: str) -> None:
-    images = (DIRECTORY / "images.txt").read_text().splitlines()
-    if len(images) != 3:
+    lines = (DIRECTORY / "images.txt").read_text().splitlines()
+    if len(lines) != 3:
         sys.exit("Incomplete image list. Extract a fresh copy of the Kyumi bundle.")
-    missing = False
-    for service, line in zip(("api", "web", "migrate"), images):
-        if not re.fullmatch(rf"kyumi-{service}:[\w.-]+ sha256:[a-f0-9]{{64}}", line):
+    images = {}
+    for service, line in zip(("api", "web", "migrate"), lines):
+        if not re.fullmatch(rf"kyumi-{service}:[\w.-]+( sha256:[a-f0-9]{{64}}){{2}}", line):
             sys.exit("Invalid image list. Extract a fresh copy of the Kyumi bundle.")
-        image, expected = line.split()
-        current = subprocess.run(
-            ["docker", "image", "inspect", "--format", "{{.Id}}", image],
-            cwd=DIRECTORY, env=env, capture_output=True, text=True,
-        )
-        if current.returncode:
-            missing = True
-        elif current.stdout.strip() != expected:
-            sys.exit(f"{image} points to another image. Free that tag before starting Kyumi.")
-    if missing:
+        image, config, descriptor = line.split()
+        images[image] = (config, descriptor)
+
+    def installed() -> bool:
+        complete = True
+        for image, expected in images.items():
+            current = subprocess.run(
+                ["docker", "image", "inspect", "--format", "{{.Id}} {{.Os}}/{{.Architecture}}", image],
+                cwd=DIRECTORY, env=env, capture_output=True, text=True,
+            )
+            if current.returncode:
+                complete = False
+                continue
+            image_id, _, target = current.stdout.strip().partition(" ")
+            if image_id not in expected:
+                sys.exit(f"{image} points to another image. Free that tag before starting Kyumi.")
+            if target != platform:
+                sys.exit(f"{image} requires {target}. Use a {platform} bundle or build from source.")
+        return complete
+
+    if not installed():
         subprocess.run(["sha256sum", "-c", "SHA256SUMS"], cwd=DIRECTORY, env=env, check=True)
         subprocess.run(["docker", "image", "load", "-i", "images.tar.gz"], cwd=DIRECTORY, env=env, check=True)
-    loaded = subprocess.run(
-        ["docker", "image", "inspect", "--format", "{{.Id}} {{.Os}}/{{.Architecture}}",
-         *(line.split()[0] for line in images)],
-        cwd=DIRECTORY, env=env, check=True, stdout=subprocess.PIPE, text=True,
-    )
-    if loaded.stdout.splitlines() != [f"{line.split()[1]} {platform}" for line in images]:
-        sys.exit(f"Image IDs or platform differ. Use the Kyumi bundle for {platform} or build from source.")
+        if not installed():
+            sys.exit("Docker could not find all three Kyumi images after loading the bundle.")
 
 
 def main() -> int:

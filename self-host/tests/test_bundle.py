@@ -10,9 +10,11 @@ import unittest
 SELF_HOST = Path(__file__).resolve().parents[1]
 DOCKER = """
 from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 import sys
+import tarfile
 
 args = sys.argv[1:]
 with Path("calls").open("a") as log:
@@ -22,13 +24,31 @@ if args[0] == "version":
 elif args[:2] == ["image", "inspect"]:
     if not Path("loaded").exists():
         sys.exit(1)
-    for image in args[4:]:
-        digest = "sha256:" + sha256(image.encode()).hexdigest()
-        if Path("conflict").exists():
-            digest = "sha256:" + "0" * 64
-        print(digest + (" linux/amd64" if ".Os" in args[3] else ""))
+    image = args[-1]
+    if Path("containerd").exists():
+        image = "descriptor-" + image
+    digest = "sha256:" + sha256(image.encode()).hexdigest()
+    if Path("conflict").exists():
+        digest = "sha256:" + "0" * 64
+    print(digest + " linux/amd64")
 elif args[:2] == ["image", "save"]:
-    Path(args[3]).write_text("test images")
+    def add(name, content):
+        member = tarfile.TarInfo(name)
+        member.size = len(content)
+        archive.addfile(member, BytesIO(content))
+
+    with tarfile.open(args[3], "w") as archive:
+        manifest = []
+        descriptors = []
+        for image in args[4:]:
+            add(image, image.encode())
+            manifest.append({"Config": image, "RepoTags": [image]})
+            descriptors.append({
+                "digest": "sha256:" + sha256(("descriptor-" + image).encode()).hexdigest(),
+                "annotations": {"io.containerd.image.name": "docker.io/library/" + image},
+            })
+        add("manifest.json", json.dumps(manifest).encode())
+        add("index.json", json.dumps({"manifests": descriptors}).encode())
 elif args[:2] == ["image", "load"]:
     Path("loaded").touch()
 else:
@@ -81,3 +101,10 @@ class BundleTest(unittest.TestCase):
         (self.bundle / "conflict").touch()
         self.assertIn("another image", self.launch().stderr)
         self.assertFalse(any(c[0] == "compose" or "load" in c for c in self.calls()))
+
+    def test_containerd_reports_the_descriptor_on_load_and_restart(self):
+        (self.bundle / "containerd").touch()
+        for _ in range(2):
+            result = self.launch()
+            self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.calls().count(["image", "load", "-i", "images.tar.gz"]), 1)
